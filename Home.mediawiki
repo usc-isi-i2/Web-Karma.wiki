@@ -20,4 +20,4 @@ The idea is to enable users to select a subset of rows. Need to think how we wou
 ## Restricting the number of columns exported
 The idea here is to enable the user to specify which columns should be published. A simple way would be to implement the ability to hide/show columns, which we want anyway, and to enable users to publish "all columns" or "only columns shown".
 
-Link to [[ThisIsIt]] yes?
+Link to [[ThisIsIt]] yes? and [[This Is It]] is another page?
