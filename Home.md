@@ -1,4 +1,4 @@
-Welcome to the Karma Wiki. 
+Welcome to the Karma Wiki. On October 4 2013 we changed our repo from Web-Karma-Public to Web-Karma.
 Here you will find information about installing and using Karma.
 Technical information (publications, videos, applications) is on our research web site  http://www.isi.edu/integration/karma/
 
