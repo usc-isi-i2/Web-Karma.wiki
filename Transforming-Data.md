@@ -8,9 +8,10 @@ You invoke both commands from the menu of commands available on all columns:
 ##Transformations Using Python
 
 The screenshot below illustrates the use of the `PyTransform` command.
-Suppose you want to transform the `Measurements` column to extract the measurements of artwork frames (e.g., `f 14 1/2 x 32 1/4`).
-In the `PyTransform` dialogue, you 
+Suppose you want to transform the `Measurements` column to extract the measurements of artwork frames. These are the parts of the string following the letter `f` (e.g., `f 14 1/2 x 32 1/4`).
+You select `PyTransform` in the menu of the `Measurements` column, and Karma shows you the following dialogue where you specify how to perform the transformation: 
 [[images/python-transform.png|center|frame|Python transformation dialogue]]
 
+The main part of the dialogue is the area where you can enter the Python code.
 
 ##Transformations Using Examples
