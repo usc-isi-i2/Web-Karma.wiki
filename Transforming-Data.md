@@ -1,6 +1,5 @@
 Under construction ...
 
-<img src="images/column-menu.png" width="600" style="border:1px solid #D3D3D3;padding:5px">
+[[images/column-menu.png|center|frame|View available tables]]
 
-
-<img src="images/python-transform.png" width="600" style="border:1px solid #D3D3D3;padding:5px">
+[[images/python-transform.png|center|frame|View available tables]]
