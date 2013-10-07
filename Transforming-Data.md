@@ -13,5 +13,17 @@ You select `PyTransform` in the menu of the `Measurements` column, and Karma sho
 [[images/python-transform.png|center|frame|Python transformation dialogue]]
 
 The main part of the dialogue is the area where you enter your Python code.
+Here you enter code that specifies how to compute the value of a cell in the new column as a function of the values of the cells in the same row.
+Using the `getValue` function you can access the value of any cell in a row.
+For example `getValue("Measurements")` gets the value of the cell in the `Measurements` column.
+The sample code in the screenshot above shows how to find the index of the string `f` and then extract all characters from that index to the end of the string.
+
+You can test your code by clicking on the `Preview Results for Top 5 Rows` button.
+If your code has errors, you can click on the `View Errors` button to see the errors that the Python interpreter generates for the top 5 rows.
+
+You can access the values of cells in all columns by calling `getValue` using the name of the column.
+For example, you can easily combine the values of two columns, e.g., `first` and `last` to create a new column `name` using the code `return getValue("first")+" "+getValue("last")`.
+
+###Hierarchical Sources (e.g., XML or JSON)
 
 ##Transformations Using Examples
