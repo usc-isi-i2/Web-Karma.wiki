@@ -6,7 +6,7 @@
 
 [[Importing Data]]
 
-[[Transforming Data]] (under construction)
+[[Transforming Data]]
 
 [[Modeling Data]]
 
