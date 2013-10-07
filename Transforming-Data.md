@@ -32,6 +32,8 @@ You can access the value of the `nationality` column using `getValue("nationalit
 
 Now, if you invoke `PyTransform` on the `nationality`, you cannot access the value of the `id` or `relatedArtworksTitle` columns because they are in tables one level of nesting deeper than the `nationality` column. You can, of course, access values in columns at the same level of `nationality` or above.
 
+If you are not familiar with Python, you can learn the basics in a few minutes at [http://www.learnpython.org](http://www.learnpython.org).
+
 ##Transformations Using Examples
 Karma also provides an experimental feature where you can define transformations by providing examples of how you want to transform the data (use the `Transform` command in the column menu).
 
