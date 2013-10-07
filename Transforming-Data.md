@@ -24,6 +24,11 @@ If your code has errors, you can click on the `View Errors` button to see the er
 You can access the values of cells in all columns by calling `getValue` using the name of the column.
 For example, you can easily combine the values of two columns, e.g., `first` and `last` to create a new column `name` using the code `return getValue("first")+" "+getValue("last")`.
 
-**Hierarchical Sources (e.g., XML or JSON):** if your source has nested columns, you can access the values of the cells using pathnames consisting of the names of the columns separated by `/` (e.g., `columnA/columnB`). There is a restriction of which columns you can access
+**Hierarchical Sources (e.g., XML or JSON):** if your source has nested columns, you can access the values of the cells using pathnames consisting of the names of the columns separated by `/` (e.g., `columnA/columnB`). There is a restriction of which columns you can access. 
+[[images/transform-nested-columns.png|center|frame|Column menu]]
+
+For example, if you invoke `PyTransform` on the `relatedArtworksTitle` column, you can access the value of the `id` column using `getValue("artwork/relatedArtworks/id")` and the value of the `nationality` column using `getValue("artwork/nationality")`.
+
+Now, if you invoke `PyTransform` on the `nationality`, you cannot access the value of the `id` or `relatedArtworksTitle` columns because they are in tables one level of nesting deeper than the `nationality` column. You can, of course, access values in columns at the same level of `nationality` or above.
 
 ##Transformations Using Examples
