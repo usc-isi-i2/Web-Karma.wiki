@@ -50,3 +50,5 @@ Code needs to evolve, and people need to change existing code. Make it easy for 
 ### Test all the "wrong" ways of using your GUIs
 Users will do all kinds of strange things. Make sure that your GUIs are robust to all bad things that users can do, explain to them what is expected, and never let users do anything that results in them inadvertently losing their work. This makes them very unhappy and makes us unpopular with users. We are trying to become popular with users.
 
+### SLF4J Loggers
+In a class that needs logging, a static logger should be created that gets its name from the full hierarchical name of the enclosing class.  Using this hierarchical naming convention allows us to take advantage of hierarchical loggers.  It effectively lets us selectively enable different logging behaviors for different packages including logging to files in addition to the console, enable debugging for a single class, or disable logging for given loggers all together.  If a logger is created using only the simple name for a class, we lose this hierarchy and could potential suffer from logging collisions.
