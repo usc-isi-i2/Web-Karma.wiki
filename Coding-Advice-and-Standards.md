@@ -59,5 +59,4 @@ Correct way to get a logger
 
 Wrong way to get a logger
 
-`private static Logger logger = LoggerFactory
-			.getLogger(GetDataPropertiesForClassCommand.class.getSimpleName());`
+`private static Logger logger = Logger.getLogger(GetDataPropertiesForClassCommand.class.getSimpleName());`
