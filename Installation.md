@@ -11,7 +11,7 @@ Karma is written in Java and will run on Mac, Linux and Windows. To install Karm
 
 ## Downloading
 
-If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma-Public/archive/master.zip. If you know GitHub, you know that you can also clone the repository.
+If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma/archive/master.zip. If you know GitHub, you know that you can also clone the repository.
 
 ## Building Karma
 
