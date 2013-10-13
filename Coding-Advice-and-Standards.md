@@ -1,5 +1,10 @@
 This page contains coding advice and coding standards for our main developers, students and anyone who is kind enough to contribute. Additions to this page are welcome.
 
+Good software to have:
+
+* http://brew.sh makes it easy to install software
+* http://hub.github.com nice command line interface for git
+
 ## Fast is good, but good is essential
 This is probably the most important thing. It is good to get things implemented quickly, but it is essential that they be implemented correctly in nicely structured code. 
 
