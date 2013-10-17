@@ -65,3 +65,11 @@ Correct way to get a logger
 Wrong way to get a logger
 
 `private static Logger logger = Logger.getLogger(GetDataPropertiesForClassCommand.class.getSimpleName());`
+
+### Commented out code and debugging code
+
+Commented out code should be removed.  If it was committed at any point and is then needed in the future, it'll still be in the git history.  Debugging code should not be committed either unless it's in the form of logging statements. Debugging code should not run during regular program execution.  
+
+### Arbitrary classes should not have main methods
+
+Main methods should be used only for specific purposes. If there's a main method in something like edu.isi.karma.cleaning.features.RecordClassifier2, chances are it shouldn't be there. Sometimes they seem to be relied on as a means for testing functionality.  If tests are needed, they should be codified in the form of unit tests, preferably JUnit tests.  
