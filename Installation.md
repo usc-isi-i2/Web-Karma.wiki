@@ -4,8 +4,8 @@ Karma is a Web-based application. You can run Karma on a single machine, running
 
 Karma is written in Java and will run on Mac, Linux and Windows. To install Karma you need:
 
-* Java
-* Maven
+* Java 1.7, download from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+* Maven 3.0
 * An internet connection so that Maven can download the needed libraries
 * A Web browser: we recommend Safari or Firefox, but Karma will also run on Internet Explorer.
 
