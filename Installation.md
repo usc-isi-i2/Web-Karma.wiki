@@ -66,7 +66,9 @@ The following warning is also normal:
     2013-05-13 23:31:17.278:INFO:oejs.Server:jetty-8.0.3.v20111011
     2013-05-13 23:31:19.202:INFO:oejpw.PlusConfiguration:No Transaction manager found - if your webapp requires one, please configure one.
 
+
 ## TroubleShooting
+
 1. I get Fatal error compiling: invalid target release: 1.7 when I try to run Karma
   * Make sure you have JDK 1.7 and JAVA_HOME environment variable points to it.
 
