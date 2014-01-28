@@ -16,8 +16,6 @@
 
 [[Batch Mode]] (under construction)
 
-[[Troubleshooting]] (under construction)
-
 [[Coding Advice and Standards]] 
 
 [[Auxiliary Services]]
