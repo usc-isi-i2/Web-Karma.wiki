@@ -134,3 +134,10 @@ The curation process consists of two steps:
 1. Selecting the rows to operate on (this is a topic of another design note)
 2. Deleting the selected rows (also a topic of another design note)
 
+###Reusing Previous Extraction Results
+The Information Extraction command will be saved in the command history as part of the R2RML model, and Karma will replay it every time the user applies the model to a worksheet.
+Extraction is expensive, so we don't want to re-run the extraction process each time a user loads the same worksheet again (we do this all the time when working on an application).
+
+The Information Extraction command should cache the extraction results in a local database.
+MongoDB is appropriate as it is a document database optimized to store JSON documents.
+The database should be indexed by `rowHash` to enable quick loading of results.
