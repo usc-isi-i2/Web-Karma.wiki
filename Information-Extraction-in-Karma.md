@@ -114,4 +114,12 @@ For each type of entity, there is an array containing all the extractions:
 When Karma receives the results, it incorporates them in the worksheet by joining based on `rowHash`.
 This joining operation will be implemented reusing the code that Frank is implementing for adding JSON values to a worksheet.
 The results will look as follows:
-[[images/design/info-extraction-results-01.png|center|frame|Worksheet updated to show extraction results]]
+[[images/design/info-extraction-results-1.png|center|frame|Worksheet updated to show extraction results]]
+
+###Modeling the Results of Extraction
+In the first version, the user can model the results of extraction to integrate the results.
+In future versions we may be able to model the results automatically.
+In general this is not easy.
+For example, there are many ontologies for modeling people, so Karma needs to use the one that the user is using in his or her application.
+The following is an example of how the user may model the results:
+[[images/design/info-extraction-results-2.png|center|frame|Modeling the extracted data]]
