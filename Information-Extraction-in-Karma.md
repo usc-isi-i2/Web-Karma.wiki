@@ -26,3 +26,85 @@ Each object has a `rowHash` attribute, a Karma generated hash id for the workshe
 	}
 ]
 ```
+
+###Information Extraction Service
+The Information Extraction Service is a REST service that accepts POST requests to perform information extraction. 
+The body of the POST request is a JSON document such as the one listed above.
+
+TBD: service arguments to control what it extracts and other aspects of its behavior.
+
+####Synchronous Behavior
+In synchronous mode, the service performs information extraction on the data POSTed to it and returns a new JSON document with the following structure:
+```
+[
+	{
+		rowHash: "5f0266c4c326",
+		extractions: 
+		{
+			people:
+			[
+				{ extraction: "Berninghaus", score: 1.0 },
+				{ extraction: "Rober Florez", score: 0.9 }
+			]
+			,
+			places:
+			[
+				{ extraction: "Saint Louis School of Fine Arts", score: 1.0 }
+			]
+			,
+			dates:
+			[
+				{ extraction: "1873", score: 1.0 }
+			]
+		}
+	}
+	,
+	{
+		rowHash: "c326b9a1ef9e",
+		extractions: 
+		{
+			people:
+			[
+				{ extraction: "Robert Stein", score: 1.0 }
+			]
+			,
+			places:
+			[
+				{ extraction: "Paris", score: 1.0 }, 
+				{ extraction: "Stockholm", score: 1.0 }
+			]
+			,
+			dates:
+			[
+				{ extraction: "20th century", score: 0.7 },
+				{ extraction: "1921", score: 1.0 },
+			]
+		}
+	}
+	,
+	{
+		rowHash: "1ef9e39cb78c3",
+		extractions: 
+		{
+			people:
+			[
+				{ extraction: "Anni Albers", score: 1.0 },
+				{ extraction: "Fleischmann", score: 0.9 },
+				{ extraction: "Rosenthal", score: 0.8 }
+			]
+			,
+			places:
+			[
+				{ extraction: "New York", score: 1.0 }
+			]
+			,
+			dates:
+			[
+				{ extraction: "1932", score: 1.0 }
+			]
+		}
+	}
+]
+```
+
+####Asynchronous Behavior
