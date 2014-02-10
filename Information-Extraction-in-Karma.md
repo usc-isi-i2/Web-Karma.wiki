@@ -123,3 +123,14 @@ In general this is not easy.
 For example, there are many ontologies for modeling people, so Karma needs to use the one that the user is using in his or her application.
 The following is an example of how the user may model the results:
 [[images/design/info-extraction-results-2.png|center|frame|Modeling the extracted data]]
+
+###Curating the Results of Extraction
+Information extraction is noisy, so users must be able to curate the results of the extraction process.
+Even when the extraction is correct, the user may want to curate the results as the extracted data may be irrelevant.
+For example, in the first row the system correctly extracted `Berninghaus` from the bio, but the user is only interested in references to other people, so wishes to delete this self-reference.
+Similarly, the user may want to delete the `20th century` extraction as the user is only interested in specific dates.
+
+The curation process consists of two steps:
+1. Selecting the rows to operate on (this is a topic of another design note)
+2. Deleting the selected rows (also a topic of another design note)
+
