@@ -34,7 +34,11 @@ The body of the POST request is a JSON document such as the one listed above.
 TBD: service arguments to control what it extracts and other aspects of its behavior.
 
 ####Synchronous Behavior
-In synchronous mode, the service performs information extraction on the data POSTed to it and returns a new JSON document with the following structure:
+In synchronous mode, the service performs information extraction on the data POSTed to it and returns a new JSON document as shown below. 
+The document has an array containing an object for each of the objects POSTed to it.
+The `rowHash` is the key to relate the results to the input.
+The `extractions` object contains an attribute for each type of entity extracted.
+For each type of entity, there is an array containing all the extractions:
 ```
 [
 	{
@@ -108,3 +112,6 @@ In synchronous mode, the service performs information extraction on the data POS
 ```
 
 ####Asynchronous Behavior
+In the asynchronous behavior, to be implemented in a later phase, the service returns immediately and schedules an extraction process that will record the extractions in a database where Karma can get them later.
+
+###Receiving the Results in Karma
