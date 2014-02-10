@@ -1,6 +1,7 @@
 This page presents the design to support information extraction in Karma. Suppose the user loads a worksheet that contains a column with text data, such as the biographies of artists.
 [[images/design/info-extraction-01.png|center|frame|Sample dataset with a text field]]
 
+###Invoking Information Extraction
 To extract entities, the user invokes the Information Extraction command:
 [[images/design/info-extraction-02.png|center|frame|Invoking the information extraction service]]
 
