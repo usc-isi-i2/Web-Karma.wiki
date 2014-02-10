@@ -1,0 +1,143 @@
+@prefix ns1: <rdf> .
+@prefix ns2: <skos> .
+@prefix ns3: <foaf> .
+@prefix ns4: <vs> .
+@prefix ns5: <wot> .
+@prefix ns6: <owl> .
+@prefix ns7: <dcterms> .
+@prefix ns8: <dc> .
+@prefix ns9: <xsd> .
+@prefix ns10: <dcam> .
+@prefix ns11: <rdfs> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix km-dev: <http://isi.edu/integration/karma/dev#> .
+
+_:node18gd26eqmx1 a km-dev:R2RMLMapping ;
+	km-dev:sourceName "info-extraction-results-1.json" ;
+	km-dev:modelPublicationTime "1392007920486"^^<http://www.w3.org/2001/XMLSchema#long> ;
+	km-dev:modelVersion "1.0" ;
+	km-dev:hasWorksheetHistory "[{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Bio\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://purl.org/dc/terms/description\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Name\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/name\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"extractions\"},{\"columnName\":\"people\"},{\"columnName\":\"extraction\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/name\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"extractions\"},{\"columnName\":\"places\"},{\"columnName\":\"extraction\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://purl.org/dc/terms/title\",\"Domain\":\"http://purl.org/dc/terms/Location1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"initialEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/page\",\"edgeLabel\":\"foaf:page\",\"edgeSource\":\"dcterms:Location1\",\"direction\":\"outgoing\",\"edgeTarget\":\"foaf:Image1\",\"edgeSourceId\":\"http://purl.org/dc/terms/Location1\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Image1\"}],\"type\":\"other\"},{\"name\":\"alignmentId\",\"value\":\"WSP10:WS1AL\",\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"newEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/based_near\",\"edgeTargetId\":\"http://purl.org/dc/terms/Location1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"}],\"commandName\":\"ChangeInternalNodeLinksCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"initialEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/knows\",\"edgeLabel\":\"foaf:knows\",\"edgeSource\":\"foaf:Person2\",\"direction\":\"outgoing\",\"edgeTarget\":\"foaf:Person1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person2\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"},{\"name\":\"alignmentId\",\"value\":\"WSP10:WS1AL\",\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"newEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/knows\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person2\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"}],\"commandName\":\"ChangeInternalNodeLinksCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"extractions\"},{\"columnName\":\"dates\"},{\"columnName\":\"extraction\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://purl.org/dc/terms/date\",\"Domain\":\"http://www.w3.org/2002/07/owl#Thing1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"initialEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/made\",\"edgeLabel\":\"foaf:made\",\"edgeSource\":\"foaf:Person1\",\"direction\":\"incoming\",\"edgeTarget\":\"owl:Thing1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person1\",\"edgeTargetId\":\"http://www.w3.org/2002/07/owl#Thing1\"}],\"type\":\"other\"},{\"name\":\"alignmentId\",\"value\":\"WSP10:WS1AL\",\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"newEdges\",\"value\":[{\"edgeId\":\"http://purl.org/dc/terms/date\",\"edgeTargetId\":\"http://www.w3.org/2002/07/owl#Thing1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"}],\"commandName\":\"ChangeInternalNodeLinksCommand\"}]" .
+
+km-dev:TriplesMap_1 a rr:TriplesMap .
+
+_:node18gd26eqmx1 km-dev:hasTriplesMap km-dev:TriplesMap_1 .
+
+_:node18gd26eqmx2 rr:tableName "info-extraction-results-1.json" .
+
+km-dev:TriplesMap_1 rr:logicalTable _:node18gd26eqmx2 ;
+	rr:subjectMap _:node18gd26eqmx3 .
+
+_:node18gd26eqmx3 km-dev:alignmentNodeId "http://purl.org/dc/terms/Location1" ;
+	rr:class <http://purl.org/dc/terms/Location> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "dcterms:Location1" .
+
+_:node18gd26eqmx4 rr:predicate <http://purl.org/dc/terms/title> .
+
+_:node18gd26eqmx5 rr:column "[\"extractions\",\"places\",\"extraction\"]" .
+
+_:node18gd26eqmx4 rr:objectMap _:node18gd26eqmx5 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18gd26eqmx4 .
+
+km-dev:TriplesMap_2 a rr:TriplesMap .
+
+_:node18gd26eqmx1 km-dev:hasTriplesMap km-dev:TriplesMap_2 .
+
+_:node18gd26eqmx6 rr:tableName "info-extraction-results-1.json" .
+
+km-dev:TriplesMap_2 rr:logicalTable _:node18gd26eqmx6 ;
+	rr:subjectMap _:node18gd26eqmx7 .
+
+_:node18gd26eqmx7 km-dev:alignmentNodeId "http://www.w3.org/2002/07/owl#Thing1" ;
+	rr:class <http://www.w3.org/2002/07/owl#Thing> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "owl:Thing1" ;
+	a km-dev:steinerTreeRootNode .
+
+_:node18gd26eqmx8 rr:predicate <http://purl.org/dc/terms/date> .
+
+_:node18gd26eqmx9 rr:column "[\"extractions\",\"dates\",\"extraction\"]" .
+
+_:node18gd26eqmx8 rr:objectMap _:node18gd26eqmx9 .
+
+km-dev:TriplesMap_2 rr:predicateObjectMap _:node18gd26eqmx8 .
+
+km-dev:TriplesMap_3 a rr:TriplesMap .
+
+_:node18gd26eqmx1 km-dev:hasTriplesMap km-dev:TriplesMap_3 .
+
+_:node18gd26eqmx10 rr:tableName "info-extraction-results-1.json" .
+
+km-dev:TriplesMap_3 rr:logicalTable _:node18gd26eqmx10 ;
+	rr:subjectMap _:node18gd26eqmx11 .
+
+_:node18gd26eqmx11 km-dev:alignmentNodeId "http://xmlns.com/foaf/0.1/Person1" ;
+	rr:class <http://xmlns.com/foaf/0.1/Person> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "foaf:Person1" .
+
+_:node18gd26eqmx12 rr:predicate <http://purl.org/dc/terms/date> .
+
+km-dev:RefObjectMap_1 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_2 .
+
+_:node18gd26eqmx12 rr:objectMap km-dev:RefObjectMap_1 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18gd26eqmx12 .
+
+_:node18gd26eqmx13 rr:predicate <http://purl.org/dc/terms/description> .
+
+_:node18gd26eqmx14 rr:column "Bio" .
+
+_:node18gd26eqmx13 rr:objectMap _:node18gd26eqmx14 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18gd26eqmx13 .
+
+_:node18gd26eqmx15 rr:predicate <http://xmlns.com/foaf/0.1/based_near> .
+
+km-dev:RefObjectMap_2 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_1 .
+
+_:node18gd26eqmx15 rr:objectMap km-dev:RefObjectMap_2 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18gd26eqmx15 .
+
+_:node18gd26eqmx16 rr:predicate <http://xmlns.com/foaf/0.1/knows> .
+
+km-dev:RefObjectMap_3 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_4 .
+
+_:node18gd26eqmx16 rr:objectMap km-dev:RefObjectMap_3 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18gd26eqmx16 .
+
+_:node18gd26eqmx17 rr:predicate <http://xmlns.com/foaf/0.1/name> .
+
+_:node18gd26eqmx18 rr:column "Name" .
+
+_:node18gd26eqmx17 rr:objectMap _:node18gd26eqmx18 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18gd26eqmx17 .
+
+km-dev:TriplesMap_4 a rr:TriplesMap .
+
+_:node18gd26eqmx1 km-dev:hasTriplesMap km-dev:TriplesMap_4 .
+
+_:node18gd26eqmx19 rr:tableName "info-extraction-results-1.json" .
+
+km-dev:TriplesMap_4 rr:logicalTable _:node18gd26eqmx19 ;
+	rr:subjectMap _:node18gd26eqmx20 .
+
+_:node18gd26eqmx20 km-dev:alignmentNodeId "http://xmlns.com/foaf/0.1/Person2" ;
+	rr:class <http://xmlns.com/foaf/0.1/Person> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "foaf:Person2" .
+
+_:node18gd26eqmx21 rr:predicate <http://xmlns.com/foaf/0.1/name> .
+
+_:node18gd26eqmx22 rr:column "[\"extractions\",\"people\",\"extraction\"]" .
+
+_:node18gd26eqmx21 rr:objectMap _:node18gd26eqmx22 .
+
+km-dev:TriplesMap_4 rr:predicateObjectMap _:node18gd26eqmx21 .
