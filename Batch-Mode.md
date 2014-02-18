@@ -1,7 +1,7 @@
 Karma provides 2 APIs to generate RDFs in Batch mode. The Batch mode is meany for bulk use and can handle very large datasets.
 
 ## OfflineRDFGenerator: 
-This API can load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
+This is a command line utility to load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
 
 To generate RDF when the source is a file, go the the root directory of Karma and execute the following command:
 ```
