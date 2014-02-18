@@ -13,8 +13,8 @@ Example invocation for a JSON file:
 ```	
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
 --sourcetype JSON 
---filepath \"/Users/shubhamgupta/Documents/wikipedia.json\" 
---modelfilepath \"/Users/shubhamgupta/Documents/model-wikipedia.n3\" 
+--filepath \"/files/data/wikipedia.json\" 
+--modelfilepath \"/files/models/model-wikipedia.n3\" 
 --outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
 
@@ -32,7 +32,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcetype DB --dbtype SQLServer 
 --hostname example.com --username root --password secret 
 --portnumber 1433 --dbname Employees --tablename Person 
---modelfilepath \"/Users/shubhamgupta/Documents/db-r2rml-model.ttl\"
+--modelfilepath \"/files/models/db-r2rml-model.ttl\"
 --outputfile db-rdf.n3" -Dexec.classpathScope=compile
 ```
 
