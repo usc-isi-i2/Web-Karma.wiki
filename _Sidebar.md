@@ -14,7 +14,7 @@
 
 [[Publishing Data]] (under construction)
 
-[[Batch Mode]] (under construction)
+[[Batch Mode]]
 
 [[Coding Advice and Standards]] 
 
