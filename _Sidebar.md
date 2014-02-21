@@ -23,3 +23,5 @@
 [[TroubleShooting]]
 
 [[Working with GitHub]]
+
+[[Quick Start Guide for Developers]]
