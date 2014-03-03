@@ -2,7 +2,7 @@ This page presents the design to support reorganizing columns in Karma.
 The goal is to enable users to reorder and to hide/un-hide columns.
 The tricky part is dealing with the hierarchy because the columns of a nested table can be reordered, but only within its containing table.
 
-## Interface Design
+### Interface Design
 
 Adobe Illustrator (AI) has a good interface to reorder and to hide/un-hide layers, which maps exactly to our problem. 
 The following figure shows the AI interface for working with layers.
@@ -13,9 +13,9 @@ In Karma, we don't need the white rectangle, so our design should not have it.
 
 [[images/design/organizing-columns/organizing-columns-layout.png|center|frame|Screenshot of AI layer reordering toolbar]]
 
-### Behavior for hiding/un-hiding columns
+#### Behavior for hiding/un-hiding columns
 * Expand/Collapse icon: the user can click the icon to expand or collapse the contents of nested tables.
-* Show/Hide icon: the user can toggle the visibility of a column by clickin on the eye icon.
+* Show/Hide icon: the user can toggle the visibility of a column by clicking on the eye icon.
 The eye icon actually has three states:
     * Visible: means that the column is visible on the screen.
     * Not visible: means that the column will be hidden.
@@ -24,7 +24,7 @@ For example, in the figure below, the eye for `Layer 9` is greyed out because `L
 
 [[images/design/organizing-columns/organizing-columns-hierarchy.png|center|frame|Example of a greyed out eye icon]]
 
-### Behavior for reordering columns
+#### Behavior for reordering columns
 To reorder columns, the user can drag the columns up or down.
 When the user starts dragging a column, a line appears (see figure below) to show where the column will be moved if the user releases the mouse.
 
@@ -44,7 +44,7 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 
 [[images/design/organizing-columns/organizing-columns-drag2.png|center|frame|Dragging a column to change the order]]
 
-## JSON Data Structure
+### JSON Data Structure
 
 ```
 [
