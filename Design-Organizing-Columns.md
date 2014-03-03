@@ -17,11 +17,14 @@ In Karma, we don't need the white rectangle, so our design should not have it.
 The eye icon actually has three states:
     * Visible: means that the column is visible on the screen.
     * Not visible: means that the column will be hidden.
-    * Greyed out: means that parent column is not visible, but if it was, the current column would be visible (e.g. `Layer 9` in the figure below)
+    * Greyed out: means that parent column is not visible, but if it was, the current column would be visible.
+For example, in the figure below, the eye for `Layer 9` is greyed out because `Layer 5` is hidden.
 
 [[images/design/organizing-columns/organizing-columns-hierarchy.png|center|frame|Example of a greyed out eye icon]]
 
 ### Behavior for reordering columns
+To reorder columns, the user can drag the columns up or down.
+When the user starts dragging a column, a line appears (see figure below) to show where the column will be moved if the user releases the mouse.
 
 [[images/design/organizing-columns/organizing-columns-drag.png|center|frame|Screenshot of AI layer reordering toolbar]]
 
