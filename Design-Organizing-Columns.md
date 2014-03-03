@@ -26,7 +26,21 @@ For example, in the figure below, the eye for `Layer 9` is greyed out because `L
 To reorder columns, the user can drag the columns up or down.
 When the user starts dragging a column, a line appears (see figure below) to show where the column will be moved if the user releases the mouse.
 
-[[images/design/organizing-columns/organizing-columns-drag.png|center|frame|Screenshot of AI layer reordering toolbar]]
+The figure below illustrates the dragging behavior.
+In this case, the user is dragging `Layer 12`. 
+As the cursor moves, a white line appears to indicate the place where the layer will appear if the user releases the mouse.
+In the example, `Layer 12` will appear between `Layer 4` and `Layer 3`.
+
+[[images/design/organizing-columns/organizing-columns-drag1.png|center|frame|Dragging a column to change the order]]
+
+Users cannot change the nesting of the columns.
+So, if the user drags a column over a nested table, the white line should appear in the closest legal location.
+For example, in the figure above, the white line will stay above `Layer 3` even if the user drags the mouse inside `Layer 3`, e.g., over `Layer 10`.
+As the user continues to drag the mouse down, the white line will eventually appear below `Layer 11`, to indicate that if the user releases the mouse, `Layer 12` will appear just above `Layer 2`.
+
+When the user drags a column contained within a nested table, such as `Layer 10`, the white line will always appear within `Layer 3`, i.e., below `Layer 3` and above `Layer 2`.
+
+[[images/design/organizing-columns/organizing-columns-drag1.png|center|frame|Dragging a column to change the order]]
 
 This command creates a JSON document containing the input data for the Information Extraction service. 
 The JSON document consists of an array of objects. 
