@@ -2,6 +2,8 @@ This page presents the design to support reorganizing columns in Karma.
 The goal is to enable users to reorder and to hide/un-hide columns.
 The tricky part is dealing with the hierarchy because the columns of a nested table can be reordered, but only within its containing table.
 
+## Interface Design
+
 Adobe Illustrator (AI) has a good interface to reorder and to hide/un-hide layers, which maps exactly to our problem. 
 The following figure shows the AI interface for working with layers.
 
@@ -40,11 +42,10 @@ As the user continues to drag the mouse down, the white line will eventually app
 
 When the user drags a column contained within a nested table, such as `Layer 10`, the white line will always appear within `Layer 3`, i.e., below `Layer 3` and above `Layer 2`.
 
-[[images/design/organizing-columns/organizing-columns-drag1.png|center|frame|Dragging a column to change the order]]
+[[images/design/organizing-columns/organizing-columns-drag2.png|center|frame|Dragging a column to change the order]]
 
-This command creates a JSON document containing the input data for the Information Extraction service. 
-The JSON document consists of an array of objects. 
-Each object has a `rowHash` attribute, a Karma generated hash id for the worksheet row containing the text and a `text` attribute, which contains the text where we want to run extraction:
+## JSON Data Structure
+
 ```
 [
 	{
