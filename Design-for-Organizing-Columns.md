@@ -49,41 +49,41 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 ```
 [
 	{
-		name: "Layer 1",
+		name: "Layer 12",
 		id: "l1",
 		visible: true,
 		hideable: true
 	}
 	,
 	{
-		name: "Layer 1",
+		name: "Layer 4",
 		id: "l1",
-		visible: true,
+		visible: false,
 		hideable: true
 	}
 	,
 	{
-		name: "Layer 1",
+		name: "Layer 3",
 		id: "l1",
 		visible: true,
 		hideable: true,
 		nestedColumns: [
 	                 {
-		                 name: "Layer 1",
+		                 name: "Layer 5",
 		                 id: "l1",
 		                 visible: true,
 		                 hideable: true
 	                 }
 	                 ,
 	                 {
-		                 name: "Layer 1",
+		                 name: "Layer 9",
 		                 id: "l1",
 		                 visible: true,
 		                 hideable: true
 	                 }
 	                 ,
 	                 {
-		                 name: "Layer 1",
+		                 name: "Layer 8",
 		                 id: "l1",
 		                 visible: true,
 		                 hideable: true
@@ -92,7 +92,7 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 	}
 	,
 	{
-		name: "Layer 1",
+		name: "Layer 2",
 		id: "l1",
 		visible: true,
 		hideable: true
