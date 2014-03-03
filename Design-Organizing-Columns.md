@@ -5,14 +5,23 @@ The tricky part is dealing with the hierarchy because the columns of a nested ta
 Adobe Illustrator (AI) has a good interface to reorder and to hide/un-hide layers, which maps exactly to our problem. 
 The following figure shows the AI interface for working with layers.
 
-[[images/design/organizing-columns/organizing-columns-layout.png|center|frame|Screenshot of AI layer reordering toolbar]]
-
 Each layer represents a column.
 When a column contains a nested table, then it contains nested entries (e.g., `Layer 3`).
 In Karma, we don't need the white rectangle, so our design should not have it.
 
+[[images/design/organizing-columns/organizing-columns-layout.png|center|frame|Screenshot of AI layer reordering toolbar]]
 
-[[images/design/organizing-columns/organizing-columns-hierarchy.png|center|frame|Screenshot of AI layer reordering toolbar]]
+### Behavior for hiding/un-hiding columns
+* Expand/Collapse icon: the user can click the icon to expand or collapse the contents of nested tables.
+* Show/Hide icon: the user can toggle the visibility of a column by clickin on the eye icon.
+The eye icon actually has three states:
+    * Visible: means that the column is visible on the screen.
+    * Not visible: means that the column will be hidden.
+    * Greyed out: means that parent column is not visible, but if it was, the current column would be visible (e.g. `Layer 9` in the figure below)
+
+[[images/design/organizing-columns/organizing-columns-hierarchy.png|center|frame|Example of a greyed out eye icon]]
+
+### Behavior for reordering columns
 
 [[images/design/organizing-columns/organizing-columns-drag.png|center|frame|Screenshot of AI layer reordering toolbar]]
 
