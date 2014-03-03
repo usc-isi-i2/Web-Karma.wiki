@@ -44,7 +44,24 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 
 [[images/design/organizing-columns/organizing-columns-drag2.png|center|frame|Dragging a column to change the order]]
 
-### JSON Data Structure
+### Implementation
+This interface needs to be implemented in Javascript, HTML5 and Twitter Bootstrap version 3.
+Preferred implementation is in jQuery version 2, but if it is hard to do it, then it is OK to do it in D3.js.
+
+The HTML component should be placed inside a DIV and it's size should be dependent on the DIV. Scrollbars should appear if the component does not fit in the containing DIV.
+
+The component should take as input a JSON data structure as defined below, and produce as output a JSON data structure with identical structure.
+The meaning of the attributes is the following:
+* `name`: the label displayed on the screen
+* `id`: not used in the GUI
+* `visible`: mapped to the eye icon
+* `hideable`: if false, the label should be greyed out and the eye icon should be dimmed.
+
+When the user changes the order on the screen, the corresponding objects should be rearranged in the array.
+
+The `hideable` attribute is used to prevent columns that have semantic types to become hidden (this would mess up our display) 
+
+#### JSON Data Structure
 
 ```
 [
@@ -59,7 +76,7 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 		name: "Layer 4",
 		id: "l1",
 		visible: false,
-		hideable: true
+		hideable: false
 	}
 	,
 	{
@@ -79,13 +96,13 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 		                 name: "Layer 9",
 		                 id: "l1",
 		                 visible: true,
-		                 hideable: true
+		                 hideable: false
 	                 }
 	                 ,
 	                 {
 		                 name: "Layer 8",
 		                 id: "l1",
-		                 visible: true,
+		                 visible: false,
 		                 hideable: true
 	                 }
 		]
