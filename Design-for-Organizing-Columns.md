@@ -50,6 +50,11 @@ Preferred implementation is in jQuery version 2, but if it is hard to do it, the
 
 The HTML component should be placed inside a DIV and it's size should be dependent on the DIV. Scrollbars should appear if the component does not fit in the containing DIV.
 
+#### Appearance
+Do not imitate the appearance of the screenshots shown above. The screenshots are from Adobe Illustrator and we want to control the appearance using CSS.
+The default appearance should be defined using Bootstrap.
+
+#### JSON Data Structure
 The component should take as input a JSON data structure as defined below, and produce as output a JSON data structure with identical structure.
 The meaning of the attributes is the following:
 * `name`: the label displayed on the screen
@@ -61,11 +66,7 @@ When the user changes the order on the screen, the corresponding objects should 
 
 The `hideable` attribute is used to prevent columns that have semantic types to become hidden (this would mess up our display) 
 
-#### Appearance
-Do not imitate the appearance of the screenshots shown above. The screenshots are from Adobe Illustrator and we want to control the appearance using CSS.
-The default appearance should be defined using Bootstrap.
 
-#### JSON Data Structure
 ```
 [
 	{
