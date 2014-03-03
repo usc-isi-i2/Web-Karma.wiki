@@ -1,0 +1,138 @@
+@prefix ns1: <rdf> .
+@prefix ns2: <skos> .
+@prefix ns3: <foaf> .
+@prefix ns4: <wot> .
+@prefix ns5: <vs> .
+@prefix ns6: <owl> .
+@prefix ns7: <dcterms> .
+@prefix ns8: <dc> .
+@prefix ns9: <xsd> .
+@prefix ns10: <dcam> .
+@prefix ns11: <krl> .
+@prefix ns12: <rdfs> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix km-dev: <http://isi.edu/integration/karma/dev#> .
+
+_:node18h4b1ctvx1 a km-dev:R2RMLMapping ;
+	km-dev:sourceName "record-linkage-2.json" ;
+	km-dev:modelPublicationTime "1392788943807"^^<http://www.w3.org/2001/XMLSchema#long> ;
+	km-dev:modelVersion "1.0" ;
+	km-dev:hasWorksheetHistory "[{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Birth\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/birthday\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Name\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/name\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"links\"},{\"columnName\":\"Birth\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/birthday\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"links\"},{\"columnName\":\"Name\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/name\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person2\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"alignmentId\",\"value\":\"WSP2:WS30AL\",\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"newEdges\",\"value\":[{\"edgeId\":\"http://www.w3.org/2002/07/owl#sameAs\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person2\"}],\"type\":\"other\"},{\"name\":\"initialEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/knows\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person1\",\"edgeSourceId\":\"http://xmlns.com/foaf/0.1/Person2\"}],\"type\":\"other\"}],\"commandName\":\"ChangeInternalNodeLinksCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"links\"},{\"columnName\":\"Birth Feature\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://karma.isi.edu/owl/record-linkage/hasFeature\",\"Domain\":\"http://karma.isi.edu/owl/record-linkage/RecordLinkage\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"links\"},{\"columnName\":\"Name Feature\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://karma.isi.edu/owl/record-linkage/hasFeature\",\"Domain\":\"http://karma.isi.edu/owl/record-linkage/RecordLinkage1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"initialEdges\",\"value\":[{\"edgeId\":\"http://xmlns.com/foaf/0.1/page\",\"edgeLabel\":\"foaf:page\",\"edgeSource\":\"krl:RecordLinkage1\",\"direction\":\"outgoing\",\"edgeTarget\":\"foaf:Image1\",\"edgeSourceId\":\"http://karma.isi.edu/owl/record-linkage/RecordLinkage1\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Image1\"}],\"type\":\"other\"},{\"name\":\"alignmentId\",\"value\":\"WSP2:WS30AL\",\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"newEdges\",\"value\":[{\"edgeId\":\"http://karma.isi.edu/owl/record-linkage/hasSourceEntity\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person1\",\"edgeSourceId\":\"http://karma.isi.edu/owl/record-linkage/RecordLinkage1\"},{\"edgeId\":\"http://karma.isi.edu/owl/record-linkage/hasTargetEntity\",\"edgeTargetId\":\"http://xmlns.com/foaf/0.1/Person2\",\"edgeSourceId\":\"http://karma.isi.edu/owl/record-linkage/RecordLinkage1\"}],\"type\":\"other\"}],\"commandName\":\"ChangeInternalNodeLinksCommand\"}]" .
+
+km-dev:TriplesMap_1 a rr:TriplesMap .
+
+_:node18h4b1ctvx1 km-dev:hasTriplesMap km-dev:TriplesMap_1 .
+
+_:node18h4b1ctvx2 rr:tableName "record-linkage-2.json" .
+
+km-dev:TriplesMap_1 rr:logicalTable _:node18h4b1ctvx2 ;
+	rr:subjectMap _:node18h4b1ctvx3 .
+
+_:node18h4b1ctvx3 km-dev:alignmentNodeId "http://karma.isi.edu/owl/record-linkage/RecordLinkage1" ;
+	rr:class <http://karma.isi.edu/owl/record-linkage/RecordLinkage> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "krl:RecordLinkage1" ;
+	a km-dev:steinerTreeRootNode .
+
+_:node18h4b1ctvx4 rr:predicate <http://karma.isi.edu/owl/record-linkage/hasFeature> .
+
+_:node18h4b1ctvx5 rr:column "[\"links\",\"Birth Feature\"]" .
+
+_:node18h4b1ctvx4 rr:objectMap _:node18h4b1ctvx5 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h4b1ctvx4 .
+
+_:node18h4b1ctvx6 rr:predicate <http://karma.isi.edu/owl/record-linkage/hasFeature> .
+
+_:node18h4b1ctvx7 rr:column "[\"links\",\"Name Feature\"]" .
+
+_:node18h4b1ctvx6 rr:objectMap _:node18h4b1ctvx7 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h4b1ctvx6 .
+
+_:node18h4b1ctvx8 rr:predicate <http://karma.isi.edu/owl/record-linkage/hasTargetEntity> .
+
+km-dev:RefObjectMap_1 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_2 .
+
+_:node18h4b1ctvx8 rr:objectMap km-dev:RefObjectMap_1 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h4b1ctvx8 .
+
+_:node18h4b1ctvx9 rr:predicate <http://karma.isi.edu/owl/record-linkage/hasSourceEntity> .
+
+km-dev:RefObjectMap_2 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_3 .
+
+_:node18h4b1ctvx9 rr:objectMap km-dev:RefObjectMap_2 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h4b1ctvx9 .
+
+km-dev:TriplesMap_2 a rr:TriplesMap .
+
+_:node18h4b1ctvx1 km-dev:hasTriplesMap km-dev:TriplesMap_2 .
+
+_:node18h4b1ctvx10 rr:tableName "record-linkage-2.json" .
+
+km-dev:TriplesMap_2 rr:logicalTable _:node18h4b1ctvx10 ;
+	rr:subjectMap _:node18h4b1ctvx11 .
+
+_:node18h4b1ctvx11 km-dev:alignmentNodeId "http://xmlns.com/foaf/0.1/Person2" ;
+	rr:class <http://xmlns.com/foaf/0.1/Person> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "foaf:Person2" .
+
+_:node18h4b1ctvx12 rr:predicate <http://www.w3.org/2002/07/owl#sameAs> .
+
+km-dev:RefObjectMap_3 a rr:RefObjectMap ;
+	rr:parentTriplesMap km-dev:TriplesMap_3 .
+
+_:node18h4b1ctvx12 rr:objectMap km-dev:RefObjectMap_3 .
+
+km-dev:TriplesMap_2 rr:predicateObjectMap _:node18h4b1ctvx12 .
+
+_:node18h4b1ctvx13 rr:predicate <http://xmlns.com/foaf/0.1/birthday> .
+
+_:node18h4b1ctvx14 rr:column "[\"links\",\"Birth\"]" .
+
+_:node18h4b1ctvx13 rr:objectMap _:node18h4b1ctvx14 .
+
+km-dev:TriplesMap_2 rr:predicateObjectMap _:node18h4b1ctvx13 .
+
+_:node18h4b1ctvx15 rr:predicate <http://xmlns.com/foaf/0.1/name> .
+
+_:node18h4b1ctvx16 rr:column "[\"links\",\"Name\"]" .
+
+_:node18h4b1ctvx15 rr:objectMap _:node18h4b1ctvx16 .
+
+km-dev:TriplesMap_2 rr:predicateObjectMap _:node18h4b1ctvx15 .
+
+km-dev:TriplesMap_3 a rr:TriplesMap .
+
+_:node18h4b1ctvx1 km-dev:hasTriplesMap km-dev:TriplesMap_3 .
+
+_:node18h4b1ctvx17 rr:tableName "record-linkage-2.json" .
+
+km-dev:TriplesMap_3 rr:logicalTable _:node18h4b1ctvx17 ;
+	rr:subjectMap _:node18h4b1ctvx18 .
+
+_:node18h4b1ctvx18 km-dev:alignmentNodeId "http://xmlns.com/foaf/0.1/Person1" ;
+	rr:class <http://xmlns.com/foaf/0.1/Person> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "foaf:Person1" .
+
+_:node18h4b1ctvx19 rr:predicate <http://xmlns.com/foaf/0.1/birthday> .
+
+_:node18h4b1ctvx20 rr:column "Birth" .
+
+_:node18h4b1ctvx19 rr:objectMap _:node18h4b1ctvx20 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18h4b1ctvx19 .
+
+_:node18h4b1ctvx21 rr:predicate <http://xmlns.com/foaf/0.1/name> .
+
+_:node18h4b1ctvx22 rr:column "Name" .
+
+_:node18h4b1ctvx21 rr:objectMap _:node18h4b1ctvx22 .
+
+km-dev:TriplesMap_3 rr:predicateObjectMap _:node18h4b1ctvx21 .

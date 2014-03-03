@@ -1,0 +1,50 @@
+@prefix ns1: <rdf> .
+@prefix ns2: <skos> .
+@prefix ns3: <foaf> .
+@prefix ns4: <vs> .
+@prefix ns5: <wot> .
+@prefix ns6: <owl> .
+@prefix ns7: <dcterms> .
+@prefix ns8: <dc> .
+@prefix ns9: <xsd> .
+@prefix ns10: <dcam> .
+@prefix ns11: <rdfs> .
+@prefix rr: <http://www.w3.org/ns/r2rml#> .
+@prefix km-dev: <http://isi.edu/integration/karma/dev#> .
+
+_:node18h48u3uux1 a km-dev:R2RMLMapping ;
+	km-dev:sourceName "record-linkage-1.json" ;
+	km-dev:modelPublicationTime "1392786739182"^^<http://www.w3.org/2001/XMLSchema#long> ;
+	km-dev:modelVersion "1.0" ;
+	km-dev:hasWorksheetHistory "[{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Name\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/name\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"},{\"tags\":[\"Modeling\"],\"inputParameters\":[{\"name\":\"metaPropertyName\",\"type\":\"other\"},{\"name\":\"hNodeId\",\"value\":[{\"columnName\":\"Birth\"}],\"type\":\"hNodeId\"},{\"name\":\"SemanticTypesArray\",\"value\":[{\"isPrimary\":true,\"FullType\":\"http://xmlns.com/foaf/0.1/birthday\",\"Domain\":\"http://xmlns.com/foaf/0.1/Person1\"}],\"type\":\"other\"},{\"name\":\"worksheetId\",\"value\":\"W\",\"type\":\"worksheetId\"},{\"name\":\"isKey\",\"value\":false,\"type\":\"other\"},{\"name\":\"trainAndShowUpdates\",\"value\":false,\"type\":\"other\"},{\"name\":\"rdfLiteralType\",\"value\":\"\",\"type\":\"other\"}],\"commandName\":\"SetSemanticTypeCommand\"}]" .
+
+km-dev:TriplesMap_1 a rr:TriplesMap .
+
+_:node18h48u3uux1 km-dev:hasTriplesMap km-dev:TriplesMap_1 .
+
+_:node18h48u3uux2 rr:tableName "record-linkage-1.json" .
+
+km-dev:TriplesMap_1 rr:logicalTable _:node18h48u3uux2 ;
+	rr:subjectMap _:node18h48u3uux3 .
+
+_:node18h48u3uux3 km-dev:alignmentNodeId "http://xmlns.com/foaf/0.1/Person1" ;
+	rr:class <http://xmlns.com/foaf/0.1/Person> ;
+	rr:termType rr:BlankNode ;
+	km-dev:namePrefix "foaf:Person1" ;
+	a km-dev:steinerTreeRootNode .
+
+_:node18h48u3uux4 rr:predicate <http://xmlns.com/foaf/0.1/birthday> .
+
+_:node18h48u3uux5 rr:column "Birth" .
+
+_:node18h48u3uux4 rr:objectMap _:node18h48u3uux5 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h48u3uux4 .
+
+_:node18h48u3uux6 rr:predicate <http://xmlns.com/foaf/0.1/name> .
+
+_:node18h48u3uux7 rr:column "Name" .
+
+_:node18h48u3uux6 rr:objectMap _:node18h48u3uux7 .
+
+km-dev:TriplesMap_1 rr:predicateObjectMap _:node18h48u3uux6 .
