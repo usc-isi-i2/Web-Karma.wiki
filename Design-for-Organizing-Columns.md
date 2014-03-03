@@ -49,19 +49,55 @@ When the user drags a column contained within a nested table, such as `Layer 10`
 ```
 [
 	{
-		rowHash: "5f0266c4c326",
-		text: "... Berninghaus attended the Saint Louis School of Fine Arts at night. ..."
+		name: "Layer 1",
+		id: "l1",
+		visible: true,
+		hideable: true
 	}
 	,
 	{
-		rowHash: "c326b9a1ef9e",
-		text: "Paris was where the 20th century was. ... attributed to Gertrude Stein prove apocryphal ..."
+		name: "Layer 1",
+		id: "l1",
+		visible: true,
+		hideable: true
 	}
 	,
 	{
-		rowHash: "1ef9e39cb78c3",
-		text: "The daughter of a furniture manufacturer, Anni Albers (Fleischmann) was born in Berlin. ..."
+		name: "Layer 1",
+		id: "l1",
+		visible: true,
+		hideable: true,
+		nestedColumns: [
+	                 {
+		                 name: "Layer 1",
+		                 id: "l1",
+		                 visible: true,
+		                 hideable: true
+	                 }
+	                 ,
+	                 {
+		                 name: "Layer 1",
+		                 id: "l1",
+		                 visible: true,
+		                 hideable: true
+	                 }
+	                 ,
+	                 {
+		                 name: "Layer 1",
+		                 id: "l1",
+		                 visible: true,
+		                 hideable: true
+	                 }
+		]
 	}
+	,
+	{
+		name: "Layer 1",
+		id: "l1",
+		visible: true,
+		hideable: true
+	}
+	,
 ]
 ```
 
