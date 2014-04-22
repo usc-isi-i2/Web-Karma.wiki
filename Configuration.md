@@ -34,7 +34,7 @@ If you are using MS Windows, then [[**to be filled in**]]
 
 ## <a id="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
 
-When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be <user.home>/karma. To change this default location, you can set the KARMA_USER_HOME environment variable.
+When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. To change this default location, you can set the KARMA_USER_HOME environment variable.
 Here is an example with 6 ontology files that Karma loads each time it starts:
 
 ```shell
