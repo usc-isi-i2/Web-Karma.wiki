@@ -5,6 +5,7 @@ This is a command line utility to load a model and a source, and then generate R
 
 To generate RDF when the source is a file, go the the root directory of Karma and execute the following command:
 ```
+cd karma-offline
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
 <sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --outputfile <outputfile>" -Dexec.classpathScope=compile
 ```
