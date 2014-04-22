@@ -21,7 +21,8 @@ You need to compile Karma, but this is easy to do with Maven:
 
 1. Unpack your zip file in whatever directory you want (use one that you can easily get to from your command line).
 1. Open a shell (command prompt) and go to the directory where you put Karma.
-1. On the shell prompt type `mvn jetty:run`. This will compile and run Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). If all goes well the last line in your your shell will say `[INFO] Started Jetty Server`
+1. On the shell prompt type `mvn clean install`. This will compile and run Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). 
+1. If all goes well, it will say [INFO] BUILD SUCCESS near the end.
 1. Note: you only need an internet connection to compile Karma after you download it. 
 Once it is compiled, you can run it without an internet connection.
 
@@ -29,9 +30,10 @@ Once it is compiled, you can run it without an internet connection.
 
 To run Karma:
 
+1. Change to the karma-web sub-directory. `cd karma-web`
 1. Start the server part by typing `mvn jetty:run` in the shell (command prompt).
 1. Wait until you see the `[INFO] Started Jetty Server` in the shell.
-1. Open a Web Browser and go to page `http://localhost:8080/web-karma.html`.
+1. Open a Web Browser and go to page `http://localhost:8080`.
 Note: once the server is running, you can also reload the Karma web page to start a fresh copy of Karma.
 
 You should see a page that looks like this (your version number will be different):
