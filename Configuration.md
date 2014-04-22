@@ -34,12 +34,12 @@ If you are using MS Windows, then [[**to be filled in**]]
 
 ## <a id="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
 
-When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma home directory.
+When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be <user.home>/karma. To change this default location, you can set the KARMA_USER_HOME environment variable.
 Here is an example with 6 ontology files that Karma loads each time it starts:
 
 ```shell
-szeke:~ szekely> cd Web-Karma
-szeke:Web-Karma szekely> ls preloaded-ontologies
+szeke:~ szekely> cd karma
+szeke:karma szekely> ls preloaded-ontologies
 dcterms.rdf	dublincore.owl	foaf.rdf	skos-xl.rdf	skos.rdf	vp-basic.owl
 ```
 
@@ -51,12 +51,12 @@ dcterms.rdf	dublincore.owl	foaf.rdf	skos-xl.rdf	skos.rdf	vp-basic.owl
 ## <a id="user_preferences"></a>User Preferences
 
 User preferences enable you to control how much information Karma shows on the screen.
-To specify your preferences you need to enter them in a JSON file in the `src/main/webapp/UserPrefs` subdirectory of the Karma home directory.
+To specify your preferences you need to enter them in a JSON file in the `<user.home>/karma/UserPrefs` directory. If your KARMA_USER_HOME environment variable is set, this would be `in KARMA_USER_HOME/UserPrefs` directory.
 Here is an example of preferences stored in `WSP1.json`:
 
 ```shell
 szeke:UserPrefs szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/UserPrefs
+/Users/szekely/karma/UserPrefs
 szeke:UserPrefs szekely> cat WSP1.json 
 {
     "ViewPreferences": {
@@ -106,12 +106,12 @@ Karma copies the preferences for each workspace from this template file, so you 
 
 Karma automatically saves a history file containing all the commands you perform in the user interface.
 This is why there is no **Save** button in Karma, it saves your work behind the scenes as you go.
-The history files are stored in the `src/main/webapp/publish/History` subdirectory of your Karma home directory.
+The history files are stored in the `KARMA_USER_HOME/History` directory.
 Here is an example of of a `History` directory:
 
 ```shell
 szeke:History szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/publish/History
+/Users/szekely/karma/History
 szeke:History szekely> ls
 WSP1_DMA American Dataset_DMA American Datasetcsv.json		WSP1_crystal-bridges-records_Sheet1.json
 WSP1_DMA-artist-labelscsv.json					WSP1_fis_departmentsdat.json
@@ -136,12 +136,12 @@ Karma has a `Reset` command that can delete all the history files.
 ## <a id="learning_files"></a>Information Karma Learns
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
+Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
 Here is an example:
 
 ```shell
 szeke:CRF_Models szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/CRF_Models
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/CRF_Models
 szeke:CRF_Models szekely> ls
 WSP1_CRFModel.txt
 ```
@@ -163,14 +163,14 @@ Karma publishes the following types of files:
 
 ### RDF files
 
-Karma stores the RDF files generated from worksheets in the `src/main/webapp/RDF` subdirectory of your Karma home directory.
+Karma stores the RDF files generated from worksheets in the `karma-web/src/main/webapp/RDF` subdirectory of your Karma home directory.
 The files do not have particularly descriptive names, but Karma shows them as links in the user interface.
 If you lose track of the files, you can look for them in this directory.
 Here is an example:
 
 ```shell
 szeke:RDF szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/RDF
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/RDF
 szeke:RDF szekely> ls -lt
 total 848
 -rw-r--r--  1 szekely  staff   78930 May 14 18:49 WSP1VW1.n3
@@ -182,17 +182,17 @@ total 848
 
 The model files contain the RDF representation of the models you build in Karma.
 You need these files if you want to use the batch RDF generation facility in Karma.
-in the `src/main/webapp/repository` subdirectory of your Karma home directory.
+in the `karma-web/src/main/webapp/repository` subdirectory of your Karma home directory.
 
 Karma generates model files for sources and services and puts them in separate subdirectories.
-The model files for sources are stored in `src/main/webapp/repository/sources`.
+The model files for sources are stored in `karma-web/src/main/webapp/repository/sources`.
 Karma generates a new file each time you publish a model.
 You can determine from the name of the file which source it corresponds to.
 Here is an example:
 
 ```shell
 szeke:sources szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/repository/sources
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/repository/sources
 szeke:sources szekely> ls
 AAT_CONTRIB_RELS_NOTE_2C213AAE-8A33-5BEF-6CBF-ABFF497A483C.n3
 DMA American Dataset_DMA American Dataset.csv_36DBBD9F-FDC8-AA9C-6AF5-16F8B43478F7.n3
@@ -208,12 +208,12 @@ See [Files Where Karma Saves Your Work](#history_files).
 ### CSV Files
 
 You can use Karma to publish CSV files of your worksheet data.
-The CSV are stored in the `src/main/webapp/publish/CSV` subdirectory of your Karma home directory.
+The CSV are stored in the `karma-web/src/main/webapp/publish/CSV` subdirectory of your Karma home directory.
 Here is an example:
 
 ```shell
 szeke:CSV szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/publish/CSV
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/publish/CSV
 szeke:CSV szekely> ls
 AAT_SUBJECT.csv						alignment-geonames-saam-jarowinkler-01-07a.xml.csv
 DMA American Dataset_DMA American Dataset.csv		all-met.json.csv
@@ -222,12 +222,12 @@ DMA American Dataset_DMA American Dataset.csv		all-met.json.csv
 ### KML and Shapefiles
 
 You can use Karma to publish KML and Shapefiles of your worksheet data that you model according to a geospatial ontology.
-These files are stored in the `src/main/webapp/publish/SpatialData` subdirectory of your Karma home directory.
+These files are stored in the `karma-web/src/main/webapp/publish/SpatialData` subdirectory of your Karma home directory.
 Here is an example: [[Need an example with KML and Shapefiles. I have none.]]
 
 ```shell
 szeke:SpatialData szekely> pwd
-/Users/szekely/Web-Karma/src/main/webapp/publish/SpatialData
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/publish/SpatialData
 ```
 
 ## <a id="reset"></a>Reset
