@@ -73,14 +73,15 @@ Note: you only need an internet connection to compile Karma after you download i
 Once it is compiled, you can run it without an internet connection.
 
 ## Running Karma
+Karma needs a lot of memory. We recommend at least 4GB when working with ontologies containing over 100 classes and properties. The [Configuration](https://github.com/InformationIntegrationGroup/Web-Karma/wiki/Configuration) page explains how to set up the memory for Karma.
 
 To run Karma:
 
-1. Change to the karma-web sub-directory. `cd karma-web`
-1. Start the server part by typing `mvn jetty:run` in the shell (command prompt).
+1. Change to the `karma-web` sub-directory by executing `cd karma-web` in the shell  (command prompt).
+1. Start the server part of Karma by typing `mvn jetty:run` in the shell.
 1. Wait until you see the `[INFO] Started Jetty Server` in the shell.
 1. Open a Web Browser and go to page `http://localhost:8080`.
-Note: once the server is running, you can also reload the Karma web page to start a fresh copy of Karma.
+Note: once the server is running, you can also reload the page to start a fresh copy of Karma (you don't need to restart the server part).
 
 You should see a page that looks like this (your version number will be different):
 [[images/welcome.png|center|frame|Welcome Screen]]
