@@ -4,7 +4,7 @@ Topics:
 Configuration topics:
 * [System Requirements](#reqs)
 * [Downloading](#downloading)
-* [Installation](#installation)
+* [Installation](#building)
 * [Running Karma](#running)
 * [Warnings](#warnings)
 * [Troubleshooting](#troubleshooting)
@@ -25,7 +25,7 @@ Karma is written in Java and will run on Mac, Linux and Windows. To install Karm
 
 If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma/archive/master.zip. If you know GitHub, you know that you can also clone or fork the repository.
 
-## <a id="installation"></a>Compiling and Installing Karma
+## <a id="building"></a>Compiling and Installing Karma
 
 You need to compile Karma, but this is easy to do with Maven:
 
