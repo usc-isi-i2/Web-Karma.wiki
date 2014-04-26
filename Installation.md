@@ -85,7 +85,7 @@ To run Karma:
 Note: once the server is running, you can also reload the page to start a fresh copy of Karma (you don't need to restart the server part).
 
 You should see a page that looks like this (your version number will be different):
-[[images/welcome.png|center|frame|Welcome Screen]]
+[[images/welcome.gif|center|frame|Welcome Screen]]
 
 Now that you know your Karma installation is working, you may want to configure it so that you can work with large sources without running out of memory, load ontologies automatically and understand where Karma saves your files. See [[Configuration]].
 
