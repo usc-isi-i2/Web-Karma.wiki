@@ -6,6 +6,7 @@ Karma needs **Maven 3.0** and **Java 1.7**, download from http://www.oracle.com/
 
 The normal Karma workflow:
 
+1. Install Karma [[Installation]]
 1. Configure Karma: setup your ontologies and other settings [[Configuration]]
 1. Import your data [[Importing Data]]
 1. Clean it and normalize it [[Transforming Data]]
