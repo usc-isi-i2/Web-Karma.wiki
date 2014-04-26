@@ -4,7 +4,7 @@ Topics:
 Configuration topics:
 * [System Requirements](#reqs)
 * [Downloading](#downloading)
-* [Installation](#building)
+* [Compiling](#building)
 * [Running Karma](#running)
 * [Warnings](#warnings)
 * [Troubleshooting](#troubleshooting)
