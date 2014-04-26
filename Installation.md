@@ -110,7 +110,7 @@ You can specify the port number in the command to start the Jetty server as in
 mvn -Djetty.port=9999 jetty:run
 ```
 
-## <a id="reqs"></a>Are the Warnings Normal?
+## <a id="warnings"></a>Are the Warnings Normal?
 
 The following warnings are normal and we have yet to eliminate them. If you see them, they are expected (your help fixing these would be greatly appreciated):
 
