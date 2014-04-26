@@ -81,7 +81,7 @@ You need to compile Karma, but this is easy to do with Maven:
 Note: you only need an internet connection to compile Karma after you download it. 
 Once it is compiled, you can run it without an internet connection.
 
-## <a id="running">Running Karma</a>
+## <a id="running"></a>Running Karma
 Karma needs a lot of memory. We recommend at least 4GB when working with ontologies containing over 100 classes and properties. The [Configuration](https://github.com/InformationIntegrationGroup/Web-Karma/wiki/Configuration) page explains how to set up the memory for Karma.
 
 To run Karma:
