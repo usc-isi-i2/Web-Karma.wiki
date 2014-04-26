@@ -110,6 +110,13 @@ You can specify the port number in the command to start the Jetty server as in
 mvn -Djetty.port=9999 jetty:run
 ```
 
+### Running Karma with Logging Turned On
+To start in logging mode (where all the logs are stored in the log folder), use the following command to start the server:
+```
+mvn -Dslf4j=false -Dlog4j.configuration=file:./config/log4j.properties jetty:run
+```
+
+
 ## <a id="warnings"></a>Are the Warnings Normal?
 
 The following warnings are normal and we have yet to eliminate them. If you see them, they are expected (your help fixing these would be greatly appreciated):
