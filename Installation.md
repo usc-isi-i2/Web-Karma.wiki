@@ -97,7 +97,9 @@ Now that you know your Karma installation is working, you may want to configure 
 ### Running Karma on a Different Port
 By default, Karma runs on port 8080.
 You can specify the port number in the command to start the Jetty server as in 
-`mvn -Djetty.port=9999 jetty:run`
+```
+mvn -Djetty.port=9999 jetty:run
+```
 
 ## Are the Warnings Normal?
 
