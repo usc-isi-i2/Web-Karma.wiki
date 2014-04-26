@@ -4,16 +4,17 @@ Karma is a Web-based application. You can run Karma on a single machine, running
 
 Karma is written in Java and will run on Mac, Linux and Windows. To install Karma you need:
 
-* Java 1.7, download from http://www.oracle.com/technetwork/java/javase/downloads/index.html
+* Java 1.7 
+   * Download from http://www.oracle.com/technetwork/java/javase/downloads/index.html
    * Make sure JAVA_HOME environment variable is pointing to JDK 1.7
 * Maven 3.0
    * Make sure that M2_HOME and M2 environment variables are set as described in Maven Installation Instructions: http://maven.apache.org/download.cgi
 * An internet connection so that Maven can download the needed libraries
-* A Web browser: we recommend Safari or Firefox, but Karma will also run on Internet Explorer.
+* A Web browser: we recommend Chrome, Safari or Firefox, but Karma will also run on Internet Explorer.
 
 ## Downloading
 
-If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma/archive/master.zip. If you know GitHub, you know that you can also clone the repository.
+If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma/archive/master.zip. If you know GitHub, you know that you can also clone or fork the repository.
 
 ## Building Karma
 
@@ -21,9 +22,54 @@ You need to compile Karma, but this is easy to do with Maven:
 
 1. Unpack your zip file in whatever directory you want (use one that you can easily get to from your command line).
 1. Open a shell (command prompt) and go to the directory where you put Karma.
-1. On the shell prompt type `mvn clean install`. This will compile and run Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). 
-1. If all goes well, it will say [INFO] BUILD SUCCESS near the end.
-1. Note: you only need an internet connection to compile Karma after you download it. 
+1. On the shell prompt type `mvn clean install`. This will compile and install Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). 
+1. If all goes well, your screen should look something like this:
+```
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] ISI Karma Maven Webapp ............................ SUCCESS [0.318s]
+[INFO] karma-util ........................................ SUCCESS [2.184s]
+[INFO] karma-crf ......................................... SUCCESS [0.406s]
+[INFO] karma-cleaning .................................... SUCCESS [1.395s]
+[INFO] karma-common ...................................... SUCCESS [2.426s]
+[INFO] karma-commands .................................... SUCCESS [0.010s]
+[INFO] commands-common ................................... SUCCESS [0.212s]
+[INFO] karma-jdbc ........................................ SUCCESS [0.172s]
+[INFO] karma-not-common .................................. SUCCESS [0.355s]
+[INFO] commands-update ................................... SUCCESS [0.278s]
+[INFO] commands-alignment ................................ SUCCESS [0.467s]
+[INFO] commands-worksheet ................................ SUCCESS [0.435s]
+[INFO] commands-python ................................... SUCCESS [0.727s]
+[INFO] commands-alignment-openrdf ........................ SUCCESS [0.305s]
+[INFO] commands-cleaning ................................. SUCCESS [0.187s]
+[INFO] commands-publish .................................. SUCCESS [0.192s]
+[INFO] commands-publish-jdbc ............................. SUCCESS [0.061s]
+[INFO] commands-publish-alignment-openrdf ................ SUCCESS [0.322s]
+[INFO] commands-update-jdbc .............................. SUCCESS [0.126s]
+[INFO] commands-import ................................... SUCCESS [0.013s]
+[INFO] import-common ..................................... SUCCESS [0.182s]
+[INFO] import-csv ........................................ SUCCESS [0.173s]
+[INFO] import-database ................................... SUCCESS [0.210s]
+[INFO] import-excel ...................................... SUCCESS [0.141s]
+[INFO] import-file ....................................... SUCCESS [0.050s]
+[INFO] import-ontology ................................... SUCCESS [0.122s]
+[INFO] import-json ....................................... SUCCESS [0.116s]
+[INFO] import-service .................................... SUCCESS [0.154s]
+[INFO] import-spatial .................................... SUCCESS [0.469s]
+[INFO] import-xml ........................................ SUCCESS [0.122s]
+[INFO] commands-include .................................. SUCCESS [0.014s]
+[INFO] karma-web ......................................... SUCCESS [14.025s]
+[INFO] karma-offline ..................................... SUCCESS [17.332s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 44.119s
+[INFO] Finished at: Fri Apr 25 23:07:55 PDT 2014
+[INFO] Final Memory: 62M/605M
+[INFO] ------------------------------------------------------------------------
+```
+Note: you only need an internet connection to compile Karma after you download it. 
 Once it is compiled, you can run it without an internet connection.
 
 ## Running Karma
