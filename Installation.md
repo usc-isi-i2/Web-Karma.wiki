@@ -81,6 +81,7 @@ To run Karma:
 1. Start the server part of Karma by typing `mvn jetty:run` in the shell.
 1. Wait until you see the `[INFO] Started Jetty Server` in the shell.
 1. Open a Web Browser and go to page `http://localhost:8080`.
+
 Note: once the server is running, you can also reload the page to start a fresh copy of Karma (you don't need to restart the server part).
 
 You should see a page that looks like this (your version number will be different):
