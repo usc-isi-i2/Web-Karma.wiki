@@ -40,7 +40,7 @@ The {user.home}/karma folder contains the following subfolders:
 - [`preloaded-ontologies`](#preloaded_ontologies): put here the `owl` and `rdf` files you want Karma to load each time you load the Karma Web page. 
 - `python`: for an upcoming feature that will allow you to define your own Python library.
 
-- All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
+All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
 
 
