@@ -1,5 +1,6 @@
 Configuration topics:
 * [Amount of Memory Karma Can Use](#maven_opts)
+* [The `KARMA_USER_HOME` Environment Variable](#karma_home)
 * [Automatically Loading Commonly-Used Ontologies](#preloaded_ontologies)
 * [User Preferences](#user_preferences)
 * [Files Where Karma Saves Your Work](#history_files)
@@ -27,15 +28,19 @@ alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run"
 
 If you are using MS Windows, then [[**to be filled in**]]
 
+## <a id="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
-<!--
-  -- #preloaded_ontologies
-  -->
+- Karma now stores all user settings in {user.home}/karma folder. You can change this default location by setting the KARMA_USER_HOME environment variable
+- The preloaded-ontologies and UserPrefs user settings are all under the {user.home}/karma folder
+- All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
+
+
 
 ## <a id="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
 
 When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. To change this default location, you can set the KARMA_USER_HOME environment variable.
-Here is an example with 6 ontology files that Karma loads each time it starts:
+
+Here is an example of a `preloaded-ontlogies` folder with 6 ontology files that Karma loads each time it starts, i.e., each time you load the Karma web page.
 
 ```shell
 szeke:~ szekely> cd karma
@@ -240,4 +245,3 @@ and the histories (more info: [Information Karma Learns](#learning_files)).
 **Warning** this command is not undoable and if you delete the histories you cannot get them back.
 
 [[images/reset-screen.png|center|frame|Reset Command]]
-
