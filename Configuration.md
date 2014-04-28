@@ -157,6 +157,14 @@ Karma has a `Reset` command that can delete all the history files.
 
 
 ## <a name="published_files"></a>Locations of Files Karma Publishes 
+The `Publish` commands in Karma publish different kinds of files. 
+Karma makes these files available as links in the Web browser, so they are not in your `KARMA_USER_HOME` folder.
+Instead, Karma puts these files in 
+```
+Web-Karma/karma-web/src/main/webapp/publish/
+```
+
+**27 April 2014**: need to review this part of the documentation given that the new release moved some of these files to other places.
 
 Karma publishes the following types of files:
 
