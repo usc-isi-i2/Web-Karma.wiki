@@ -8,7 +8,6 @@ Configuration topics:
 * [Locations of Files Karma Publishes](#published_files)
 * [Reset](#reset)
 
-
 <!--
   -- #maven_opts
   -->
@@ -30,8 +29,17 @@ If you are using MS Windows, then [[**to be filled in**]]
 
 ## <a id="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
-- Karma now stores all user settings in {user.home}/karma folder. You can change this default location by setting the KARMA_USER_HOME environment variable
-- The preloaded-ontologies and UserPrefs user settings are all under the {user.home}/karma folder
+Karma stores all user settings in {user.home}/karma folder. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
+The {user.home}/karma folder contains the following subfolders:
+- `AlignmentGraph`
+- `CRF_Models`
+- `JSON`
+- `UserPrefs`
+- `UserUploadedFiles`
+- `history`
+- `preloaded-ontologies`
+- `python`
+
 - All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
 
