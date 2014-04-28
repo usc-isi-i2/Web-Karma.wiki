@@ -12,7 +12,7 @@ Configuration topics:
   -- #maven_opts
   -->
 
-## <a id="maven_opts"></a>Amount of Memory Karma Can Use
+## <a name="maven_opts"></a>Amount of Memory Karma Can Use
 
 If you want to use Karma with files containing thousands of rows or ontologies containing hundreds of classes and properties, then you need to increase the amount of memory allocated to Karma.
 To do so, you need to define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m`
@@ -27,7 +27,7 @@ alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run"
 
 If you are using MS Windows, then **to be filled in**
 
-## <a id="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
+## <a name="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
 Karma stores all user settings in {user.home}/karma folder. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
 The {user.home}/karma folder contains the following subfolders:
@@ -44,7 +44,7 @@ The {user.home}/karma folder contains the following subfolders:
 
 
 
-## <a id="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
+## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
 
 When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. To change this default location, you can set the KARMA_USER_HOME environment variable.
 
@@ -56,12 +56,7 @@ szeke:karma szekely> ls preloaded-ontologies
 dcterms.rdf	dublincore.owl	foaf.rdf	skos-xl.rdf	skos.rdf	vp-basic.owl
 ```
 
-
-<!--
-  -- #user_preferences
-  -->
-
-## <a id="user_preferences"></a>User Preferences
+## <a name="user_preferences"></a>User Preferences
 
 User preferences enable you to control how much information Karma shows on the screen.
 To specify your preferences you need to enter them in a JSON file in the `<user.home>/karma/UserPrefs` directory. If your KARMA_USER_HOME environment variable is set, this would be `in KARMA_USER_HOME/UserPrefs` directory.
@@ -112,9 +107,6 @@ The `UserPrefs` directory also contains a `WorkspacePref.template` file.
 Karma copies the preferences for each workspace from this template file, so you can edit it to change the default preferences for all workspaces.
 
 
-<!--
-  -- #history_files
-  -->
 ## <a name="history_files"></a>Files Where Karma Saves Your Work
 
 Karma automatically saves a history file containing all the commands you perform in the user interface.
@@ -143,10 +135,7 @@ Karma has a `Reset` command that can delete all the history files.
 **Warning:** this is a pretty drastic measure to take so before hitting the `Reset` button try to move some of the history files to other directories.
 
 
-<!--
-  -- #learning_files
-  -->
-## <a id="crf_models"></a>Information Karma Learns `CRF Models`
+## <a name="crf_models"></a>Information Karma Learns `CRF Models`
 
 Karma includes a component that learns to assign semantic types to columns of data.
 Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
@@ -164,7 +153,7 @@ If you do, Karma will stop offering you suggestions when you assign semantic typ
 Karma will learn from subsequent assignments and start offering suggestions again.
 
 
-## <a id="published_files"></a>Locations of Files Karma Publishes 
+## <a name="published_files"></a>Locations of Files Karma Publishes 
 
 Karma publishes the following types of files:
 
@@ -243,7 +232,7 @@ szeke:SpatialData szekely> pwd
 /Users/szekely/Web-Karma/karma-web/src/main/webapp/publish/SpatialData
 ```
 
-## <a id="reset"></a>Reset
+## <a name="reset"></a>Reset
 
 The Karma `Reset` command is shown below.
 This command will delete 
