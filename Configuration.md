@@ -115,7 +115,7 @@ Karma copies the preferences for each workspace from this template file, so you 
 <!--
   -- #history_files
   -->
-## <a id="history_files"></a>Files Where Karma Saves Your Work
+## <a name="history_files"></a>Files Where Karma Saves Your Work
 
 Karma automatically saves a history file containing all the commands you perform in the user interface.
 This is why there is no **Save** button in Karma, it saves your work behind the scenes as you go.
