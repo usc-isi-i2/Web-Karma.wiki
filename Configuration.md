@@ -56,7 +56,7 @@ szeke:karma szekely> ls preloaded-ontologies
 dcterms.rdf	dublincore.owl	foaf.rdf	skos-xl.rdf	skos.rdf	vp-basic.owl
 ```
 
-## <a name="user_preferences"></a>User Preferences
+## <a name="user_preferences"></a>User Preferences `UserPrefs`
 
 User preferences enable you to control how much information Karma shows on the screen.
 To specify your preferences you need to enter them in a JSON file in the `<user.home>/karma/UserPrefs` directory. If your KARMA_USER_HOME environment variable is set, this would be `in KARMA_USER_HOME/UserPrefs` directory.
