@@ -4,7 +4,7 @@ Configuration topics:
 * [Automatically Loading Commonly-Used Ontologies](#preloaded_ontologies)
 * [User Preferences](#user_preferences)
 * [Files Where Karma Saves Your Work](#history_files)
-* [Information Karma Learns](#learning_files)
+* [Information Karma Learns](#crf_models)
 * [Locations of Files Karma Publishes](#published_files)
 * [Reset](#reset)
 
@@ -31,14 +31,14 @@ If you are using MS Windows, then [[**to be filled in**]]
 
 Karma stores all user settings in {user.home}/karma folder. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
 The {user.home}/karma folder contains the following subfolders:
-- `AlignmentGraph`
-- `CRF_Models`
-- `JSON`
-- `UserPrefs`
-- `UserUploadedFiles`
-- `history`
-- `preloaded-ontologies`
-- `python`
+- `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
+- [`CRF_Models`](#crf_models): stores the learned semantic types.
+- `JSON`: you can ignore this folder. It is for a new save as JSON feature.
+- [`UserPrefs`](#user_preferences): file to store your user preferences.
+- `UserUploadedFiles`: a copy of all the files you loaded in Karma from your local disk. You can delete them if you want.
+- `history`: files for internal Karma use.
+- [`preloaded-ontologies`](#preloaded_ontologies): put here the `owl` and `rdf` files you want Karma to load each time you load the Karma Web page. 
+- `python`: for an upcoming feature that will allow you to define your own Python library.
 
 - All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
@@ -146,7 +146,7 @@ Karma has a `Reset` command that can delete all the history files.
 <!--
   -- #learning_files
   -->
-## <a id="learning_files"></a>Information Karma Learns
+## <a id="crf_models"></a>Information Karma Learns `CRF Models`
 
 Karma includes a component that learns to assign semantic types to columns of data.
 Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
