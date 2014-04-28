@@ -43,6 +43,23 @@ The `{user.home}/karma` folder contains the following subfolders:
 All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
 
+## <a name="crf_models"></a>Information Karma Learns `CRF_Models`
+
+Karma includes a component that learns to assign semantic types to columns of data.
+Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
+Here is an example:
+
+```shell
+szeke:CRF_Models szekely> pwd
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/CRF_Models
+szeke:CRF_Models szekely> ls
+WSP1_CRFModel.txt
+```
+
+Your CRF model file can grow large and it's OK to remove it if it gets over a megabyte.
+If you do, Karma will stop offering you suggestions when you assign semantic types.
+Karma will learn from subsequent assignments and start offering suggestions again.
+
 
 ## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies `preloaded-ontologies`
 
@@ -107,6 +124,7 @@ The `UserPrefs` directory also contains a `WorkspacePref.template` file.
 Karma copies the preferences for each workspace from this template file, so you can edit it to change the default preferences for all workspaces.
 
 
+
 ## <a name="history_files"></a>Files Where Karma Saves Your Work
 
 Karma automatically saves a history file containing all the commands you perform in the user interface.
@@ -133,24 +151,6 @@ It may be that the history file got corrupted, so renaming it or deleting it may
 
 Karma has a `Reset` command that can delete all the history files.
 **Warning:** this is a pretty drastic measure to take so before hitting the `Reset` button try to move some of the history files to other directories.
-
-
-## <a name="crf_models"></a>Information Karma Learns `CRF_Models`
-
-Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
-Here is an example:
-
-```shell
-szeke:CRF_Models szekely> pwd
-/Users/szekely/Web-Karma/karma-web/src/main/webapp/CRF_Models
-szeke:CRF_Models szekely> ls
-WSP1_CRFModel.txt
-```
-
-Your CRF model file can grow large and it's OK to remove it if it gets over a megabyte.
-If you do, Karma will stop offering you suggestions when you assign semantic types.
-Karma will learn from subsequent assignments and start offering suggestions again.
 
 
 ## <a name="published_files"></a>Locations of Files Karma Publishes 
