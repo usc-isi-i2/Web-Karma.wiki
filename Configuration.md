@@ -29,8 +29,8 @@ If you are using MS Windows, then **to be filled in**
 
 ## <a name="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
-Karma stores all user settings in {user.home}/karma folder. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
-The {user.home}/karma folder contains the following subfolders:
+Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
+The `{user.home}/karma` folder contains the following subfolders:
 - `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
 - [`CRF_Models`](#crf_models): stores the learned semantic types.
 - `JSON`: you can ignore this folder. It is for a new save as JSON feature.
