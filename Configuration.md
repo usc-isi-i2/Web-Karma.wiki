@@ -1,10 +1,10 @@
 Configuration topics:
 * [Amount of Memory Karma Can Use](#maven_opts)
 * [The `KARMA_USER_HOME` Environment Variable](#karma_home)
-* [Automatically Loading Commonly-Used Ontologies](#preloaded_ontologies)
+* [Information Karma Learns](#crf_models)
 * [User Preferences](#user_preferences)
 * [Files Where Karma Saves Your Work](#history_files)
-* [Information Karma Learns](#crf_models)
+* [Automatically Loading Commonly-Used Ontologies](#preloaded_ontologies)
 * [Locations of Files Karma Publishes](#published_files)
 * [Reset](#reset)
 
@@ -126,6 +126,9 @@ Karma copies the preferences for each workspace from this template file, so you 
 
 
 ## <a name="history_files"></a>Files Where Karma Saves Your Work
+This feature is in transition as of 27 April 2014, and the system is not working as documented here.
+Karma does save the command history here, but there is currently no command to load it again. 
+We are transitioning the command history into the R2RML model file. We expect to have the auto-save feature working in May 2014.
 
 Karma automatically saves a history file containing all the commands you perform in the user interface.
 This is why there is no **Save** button in Karma, it saves your work behind the scenes as you go.
