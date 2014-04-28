@@ -25,7 +25,7 @@ export MAVEN_OPTS=-Xmx4096m
 alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
 ```
 
-If you are using MS Windows, then [[**to be filled in**]]
+If you are using MS Windows, then **to be filled in**
 
 ## <a id="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
