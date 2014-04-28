@@ -44,7 +44,7 @@ All published data (models, rdf) is under karma-web/src/main/webapp/publish fold
 
 
 
-## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies
+## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies `preloaded-ontologies`
 
 When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. To change this default location, you can set the KARMA_USER_HOME environment variable.
 
@@ -135,7 +135,7 @@ Karma has a `Reset` command that can delete all the history files.
 **Warning:** this is a pretty drastic measure to take so before hitting the `Reset` button try to move some of the history files to other directories.
 
 
-## <a name="crf_models"></a>Information Karma Learns `CRF Models`
+## <a name="crf_models"></a>Information Karma Learns `CRF_Models`
 
 Karma includes a component that learns to assign semantic types to columns of data.
 Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
