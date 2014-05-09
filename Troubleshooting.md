@@ -10,3 +10,6 @@ Make sure you have JDK 1.7 and JAVA_HOME environment variable points to it.
 
 3. ##### It says "Failed to execute goal org.eclipse.jetty:jetty-maven-plugin:9.0.5.v20130815:run (default-cli) on project webkarma: Failure: Address already in use"
 Karma uses the default port of 8080 which may already be in use by your system. Try a different port say 9999 using `mvn -Djetty.port=9999 jetty:run`
+
+4. ##### I get java.lang.ClassNotFoundException: com.mysql.jdbc.Driver when I load a table from MySQL
+[Download](http://dev.mysql.com/downloads/connector/j/) MySQL JDBC driver and place in your CLASSPATH
