@@ -14,10 +14,12 @@ Karma uses the default port of 8080 which may already be in use by your system. 
 4. ##### I get java.lang.ClassNotFoundException: com.mysql.jdbc.Driver when I load a table from MySQL
 [Download](http://dev.mysql.com/downloads/connector/j/) MySQL JDBC driver and place in your CLASSPATH and edit karma-jdbc/pom.xml to include a section such as:
 
-```<dependency>
+```
+<dependency>
      <groupId>mysql</groupId>
      <artifactId>mysql-connector-java</artifactId>
      <version>X.Y.Z</version>
-</dependency>```
+</dependency>
+```
 
 where X.Y.Z is the version of the library obtained from MySQL/Oracle
