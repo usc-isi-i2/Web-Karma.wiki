@@ -1,4 +1,4 @@
-Karma provides 2 APIs to generate RDFs in Batch mode. The Batch mode is meany for bulk use and can handle very large datasets.
+Karma provides 2 APIs to generate RDFs in Batch mode. The Batch mode is meant for bulk use and can handle very large datasets.
 
 ## OfflineRDFGenerator 
 This is a command line utility to load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
@@ -6,7 +6,7 @@ This is a command line utility to load a model and a source, and then generate R
 To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
 ```
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
-<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --outputfile <outputfile>" -Dexec.classpathScope=compile
+<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile>" -Dexec.classpathScope=compile
 ```
 
 Example invocation for a JSON file:
@@ -15,6 +15,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcetype JSON 
 --filepath \"/files/data/wikipedia.json\" 
 --modelfilepath \"/files/models/model-wikipedia.n3\" 
+--sourcename wikipedia
 --outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
 
