@@ -12,7 +12,7 @@ Make sure you have JDK 1.7 and JAVA_HOME environment variable points to it.
 Karma uses the default port of 8080 which may already be in use by your system. Try a different port say 9999 using `mvn -Djetty.port=9999 jetty:run`
 
 4. ##### I get java.lang.ClassNotFoundException: com.mysql.jdbc.Driver when I load a table from MySQL
-Add the dependency for the mysql connector to karma-jdbc/pom.xml:
+Add the dependency for the mysql connector to karma-jdbc/pom.xml, karma-web/pom.xml and karma-offline/pom.xml:
 
 ```
 <dependency>
