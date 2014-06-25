@@ -1,4 +1,3 @@
-# Configuration
 Configuration topics:
 * [Amount of Memory Karma Can Use](#maven_opts)
 * [The `KARMA_USER_HOME` Environment Variable](#karma_home)
