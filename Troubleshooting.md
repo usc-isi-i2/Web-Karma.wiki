@@ -1,3 +1,4 @@
+# Troubleshooting
 1. ##### Cannot Compile Karma
 Things to check:
   * You have the correct version of Java (see installation instructions)
