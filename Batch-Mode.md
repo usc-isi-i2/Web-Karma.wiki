@@ -1,4 +1,3 @@
-# Batch Mode 
 Karma provides 2 APIs to generate RDFs in Batch mode. The Batch mode is meant for bulk use and can handle very large datasets.
 
 ## OfflineRDFGenerator 
