@@ -1,4 +1,3 @@
-# Installation
 Karma is a Web-based application. You can run Karma on a single machine, running both the server and the client on the same machine (this is the usual way to run Karma). You can also install Karma on a server and use it on different machines.
 
 Topics:
