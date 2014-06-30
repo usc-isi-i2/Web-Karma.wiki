@@ -38,7 +38,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 ```
 
 ## JSONRDFGenerator
-_**This is deprecated. Please use GenericRDFGenerator**_
+_**This is deprecated. Please use [GenericRDFGenerator](#genericrdfgenerator)**_
 
 This API is meant for repeated RDF generation from the same model. In this setting we load the models at the beginning and then every time the user does a query we use the model to generate RDF. This API currently only takes JSON as an input source.
 
