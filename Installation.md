@@ -6,7 +6,7 @@ Topics:
 * [Compiling](#compiling-and-installing-karma)
 * [Compiling in Offline Mode](#compiling-and-installing-karma-in-offline-mode)
 * [Running Karma](#running-karma)
-* [Warnings](#are-the-warnings-normal?)
+* [Warnings](#are-the-warnings-normal)
 
 ## System Requirements
 
