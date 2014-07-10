@@ -3,10 +3,10 @@ Karma is a Web-based application. You can run Karma on a single machine, running
 Topics:
 * [System Requirements](#system-requirements)
 * [Downloading](#downloading)
-* [Compiling](#Compiling-and-Installing-Karma)
-* [Compiling in Offline Mode](#Compiling-and-Installing-Karma-in-Offline-Mode)
+* [Compiling](#compiling-and-installing-karma)
+* [Compiling in Offline Mode](#compiling-and-installing-karma-in-offline-mode)
 * [Running Karma](#running-karma)
-* [Warnings](#Are-the-Warnings-Normal?)
+* [Warnings](#are-the-warnings-normal?)
 
 ## System Requirements
 
