@@ -1,12 +1,12 @@
 Karma is a Web-based application. You can run Karma on a single machine, running both the server and the client on the same machine (this is the usual way to run Karma). You can also install Karma on a server and use it on different machines.
 
 Topics:
-* [System Requirements](#reqs)
+* [System Requirements](#system-requirements)
 * [Downloading](#downloading)
-* [Compiling](#building)
-* [Compiling in Offline Mode](#buildingOffline)
-* [Running Karma](#running)
-* [Warnings](#warnings)
+* [Compiling](#Compiling-and-Installing-Karma)
+* [Compiling in Offline Mode](#Compiling-and-Installing-Karma-in-Offline-Mode)
+* [Running Karma](#running-karma)
+* [Warnings](#Are-the-Warnings-Normal?)
 
 ## System Requirements
 
