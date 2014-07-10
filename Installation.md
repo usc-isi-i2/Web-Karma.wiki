@@ -8,7 +8,7 @@ Topics:
 * [Running Karma](#running)
 * [Warnings](#warnings)
 
-## <a id="reqs"></a>System Requirements
+## System Requirements
 
 Karma is written in Java and will run on Mac, Linux and Windows. To install Karma you need:
 
@@ -20,11 +20,11 @@ Karma is written in Java and will run on Mac, Linux and Windows. To install Karm
 * An internet connection so that Maven can download the needed libraries
 * A Web browser: we recommend Chrome, Safari or Firefox, but Karma will also run on Internet Explorer.
 
-## <a id="downloading"></a>Downloading
+## Downloading
 
 If you are new to GitHub and just want to download Karma, then get the zip file: https://github.com/InformationIntegrationGroup/Web-Karma/archive/master.zip. If you know GitHub, you know that you can also clone or fork the repository.
 
-## <a id="building"></a>Compiling and Installing Karma
+## Compiling and Installing Karma
 
 You need to compile Karma, but this is easy to do with Maven:
 
@@ -80,7 +80,7 @@ You need to compile Karma, but this is easy to do with Maven:
 Note: you only need an internet connection to compile Karma after you download it. 
 Once it is compiled, you can run it without an internet connection.
 
-## <a id="building"></a>Compiling and Installing Karma in Offline Mode
+## Compiling and Installing Karma in Offline Mode
 
 You can request ISI for a Karma DVD that include the Web-Karma zip and all the included libraries. You need to compile Karma, but this is easy to do with Maven:
 
@@ -136,7 +136,7 @@ You can request ISI for a Karma DVD that include the Web-Karma zip and all the i
 ```
 
 
-## <a id="running"></a>Running Karma
+## Running Karma
 Karma needs a lot of memory. We recommend at least 4GB when working with ontologies containing over 100 classes and properties. The [Configuration](https://github.com/InformationIntegrationGroup/Web-Karma/wiki/Configuration) page explains how to set up the memory for Karma.
 
 To run Karma:
@@ -172,7 +172,7 @@ mvn -Dslf4j=false -Dlog4j.configuration=file:./config/log4j.properties jetty:run
 ```
 
 
-## <a id="warnings"></a>Are the Warnings Normal?
+## Are the Warnings Normal?
 
 The following warnings are normal and we have yet to eliminate them. If you see them, they are expected (your help fixing these would be greatly appreciated):
 
