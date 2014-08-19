@@ -1,3 +1,5 @@
+# Batch Mode for Tomcat
+
 Karma provides 2 ways to generate RDFs in Batch mode. The Batch mode is meant for bulk use and can handle very large datasets.
 Copy the karma-offline.jar to a folder
 
