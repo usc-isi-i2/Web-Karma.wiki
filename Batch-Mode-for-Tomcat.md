@@ -15,9 +15,9 @@ Example invocation for a JSON file:
 java -jar karma-offline.jar --sourcetype JSON --filepath "/files/data/wikipedia.json" --modelfilepath "/files/models/model-wikipedia.n3" --sourcename wikipedia --outputfile wikipedia-rdf.n3
 ```
 
-To generate RDF of a database table, run the following command from terminal:
+To generate RDF of a database table, you need the JDBC driver for the database. Let the driver be db-connector.jar. Then run the following command from terminal:
 ```
-java -jar karma-offline.jar --sourcetype DB
+java -cp db-connector.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB
 --modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
 --username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>
 ```
@@ -25,7 +25,7 @@ Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
 
 Example invocation:
 ```
-java -jar karma-offline.jar --sourcetype DB --dbtype SQLServer --hostname example.com --username root --password secret --portnumber 1433 --dbname Employees --tablename Person --modelfilepath "/files/models/db-r2rml-model.ttl" --outputfile db-rdf.n3
+java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname example.com --username root --password secret --portnumber 3306 --dbname Employees --tablename Person --modelfilepath "/files/models/db-r2rml-model.ttl" --outputfile db-rdf.n3
 ```
 
 ## JSONRDFGenerator
