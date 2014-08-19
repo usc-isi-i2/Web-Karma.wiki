@@ -19,7 +19,7 @@ To generate RDF of a database table, run the following command from terminal:
 ```
 java -jar karma-offline.jar --sourcetype DB
 --modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
---username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>" -Dexec.classpathScope=compile
+--username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>
 ```
 Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
 
