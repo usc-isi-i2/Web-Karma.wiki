@@ -1,8 +1,10 @@
 Karma provides 2 ways to generate RDFs in Batch mode. The Batch mode is meant for bulk use and can handle very large datasets.
 
 ## OfflineRDFGenerator 
+
 This is a command line utility to load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
 
+### Using maven to run batch mode
 To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
 ```
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
@@ -36,7 +38,36 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --modelfilepath \"/files/models/db-r2rml-model.ttl\"
 --outputfile db-rdf.n3" -Dexec.classpathScope=compile
 ```
+### Using self-container JAR to run Batch Mode
+If instead of maven, you wish to use a JAR file, generate the jar file using the following commands:
+```
+cd karma-offline
+mvn assembly:assembly -DdescriptorId=jar-with-dependencies
+cp target/karma-offline-0.0.1-SNAPSHOT-jar-with-dependencies.jar ./karma-offline.jar
+```
+Now, To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
+```
+java -jar karma-offline.jar --sourcetype 
+<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile>
+```
 
+Example:
+```
+java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename wikipedia --outputfile person-rdf.n3
+``` 
+
+To generate RDF of a database table, go to the karma-offline subdirectory of Karma. Copy the database connector to this directory and run the following command from terminal:
+```
+java -cp <db-connector>.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB
+--modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
+--username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>
+```
+Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
+
+Example invocation:
+```
+java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname localhost --username root --password mypassword --portnumber 3306 --dbname karma --tablename offlineUsers --modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" --outputfile offlineUsers-rdf.n3
+```
 ## JSONRDFGenerator
 _**This is deprecated. Please use [GenericRDFGenerator](#genericrdfgenerator)**_
 
