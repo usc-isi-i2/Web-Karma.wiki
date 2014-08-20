@@ -145,8 +145,8 @@ history.store.old=false
 * `properties.with.only.domain`: some properties in the ontology that only have any domain definition (no range is specified). If this flag is set to true, for a particular class node A, Karma considers all object properties that have A (or its superclasses) in their domain as possible outgoing link from node A. 
 * `properties.with.only.range`: some properties in the ontology that only have any range definition (no domain is specified). If this flag is set to true, for a particular class node B, Karma considers all object properties that have B (or its superclasses) in their range as possible incoming link to node B. 
 * `properties.without.domain.range`: if this flag is set to true, all the object properties without domain and range could be used to connect the class nodes in the domain. The default value is false, because we do not want to establish a link between every pair of nodes in our graph structure.
-* `karma.source.prefix`
-* `karma.service.prefix`
+* `karma.source.prefix`: this is the prefix that Karma uses to publish source models in the Jena repository.
+* `karma.service.prefix`: this is the prefix that Karma uses to publish service models in the Jena repository.
 * `learner.enabled` can be modified to turn the Model Learner ON or OFF. It is by default ON. The following properties configure the Model Learner:
    * `models.json.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its JSON files
    * `models.graphviz.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its GraphViz files
