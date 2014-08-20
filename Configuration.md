@@ -1,7 +1,9 @@
 Configuration topics:
 * [Amount of Memory Karma Can Use](#maven_opts)
-* [The `KARMA_USER_HOME` Environment Variable](#karma_home)
+* [Karma User Home](#karma_home)
 * [Information Karma Learns](#crf_models)
+* [Modeling Configuration](#modeling_config)
+* [UI Configuration](#ui_config)
 * [User Preferences](#user_preferences)
 * [Files Where Karma Saves Your Work](#history_files)
 * [Automatically Loading Commonly-Used Ontologies](#preloaded_ontologies)
@@ -15,7 +17,8 @@ Configuration topics:
 ## <a name="maven_opts"></a>Amount of Memory Karma Can Use
 
 If you want to use Karma with files containing thousands of rows or ontologies containing hundreds of classes and properties, then you need to increase the amount of memory allocated to Karma.
-To do so, you need to define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m`
+
+* If using Jetty, define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m`
 
 If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
 BTW, you can also put in your .profile a convenient alias to invoke Karma by typing `karma`
@@ -25,45 +28,47 @@ export MAVEN_OPTS=-Xmx4096m
 alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
 ```
 
-If you are using MS Windows, then **to be filled in**
+* If using tomcat
+define the `CATALINA_OPTS` environment variable and set it to a value larger than `Xmx1024m`
 
-## <a name="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
+If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
+BTW, you can also put in your .profile a convenient alias to invoke Karma by typing `karma`
+: 
+```
+export CATALINA_OPTS="$CATALINA_OPTS -Xms2048m" 
+export CATALINA_OPTS="$CATALINA_OPTS -Xmx4096m"
+alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
+```
 
-Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
+## <a name="karma_home"></a>Karma User Home
+
+Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by changing it from the footer of Karma UI. Let this be called as the KARMA_USER_HOME
 The `{user.home}/karma` folder contains the following subfolders:
 - `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
-- [`CRF_Models`](#crf_models): stores the learned semantic types.
+- [`SemanticTypeModels`](#SemanticTypeModels): stores the learned semantic types.
 - `JSON`: you can ignore this folder. It is for a new save as JSON feature.
 - [`UserPrefs`](#user_preferences): file to store your user preferences.
 - `UserUploadedFiles`: a copy of all the files you loaded in Karma from your local disk. You can delete them if you want.
 - `history`: files for internal Karma use.
 - [`preloaded-ontologies`](#preloaded_ontologies): put here the `owl` and `rdf` files you want Karma to load each time you load the Karma Web page. 
-- `python`: for an upcoming feature that will allow you to define your own Python library.
+- `python`: Allows you to define your own Python library.
 
 All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
 
-## <a name="crf_models"></a>Information Karma Learns `CRF_Models`
+## <a name="SemanticTypeModels"></a>Information Karma Learns `Semantic Types`
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
-Here is an example:
+Each time you assign a semantic type, Karma stores information about the semantic type in in the `karma-web/src/main/webapp/SemanticTypeModels` subdirectory of your Karma home directory.
 
-```shell
-szeke:CRF_Models szekely> pwd
-/Users/szekely/Web-Karma/karma-web/src/main/webapp/CRF_Models
-szeke:CRF_Models szekely> ls
-WSP1_CRFModel.txt
-```
-
-Your CRF model file can grow large and it's OK to remove it if it gets over a megabyte.
+Your SemanticTypeModelsdirectory can grow large and it's OK to remove it if it gets over a megabyte.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
 Karma will learn from subsequent assignments and start offering suggestions again.
 
 
 ## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies `preloaded-ontologies`
 
-When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. To change this default location, you can set the KARMA_USER_HOME environment variable.
+When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. 
 
 Here is an example of a `preloaded-ontlogies` folder with 6 ontology files that Karma loads each time it starts, i.e., each time you load the Karma web page.
 
@@ -72,11 +77,84 @@ szeke:~ szekely> cd karma
 szeke:karma szekely> ls preloaded-ontologies
 dcterms.rdf	dublincore.owl	foaf.rdf	skos-xl.rdf	skos.rdf	vp-basic.owl
 ```
+## <a name="modeling_config"></a>Modeling Configuration
+
+Karma modeling behavior can be configured using the `KARMA_USER_HOME/Config/modeling.properties file`.
+Here is a sample `modeling.properties` file:
+```
+##########################################################################################
+#
+# Graph Builder
+#
+##########################################################################################
+manual.alignment=false
+
+node.closure=true
+
+properties.direct=true
+properties.indirect=true
+properties.subclass=true
+properties.with.only.domain=true
+properties.with.only.range=true
+properties.without.domain.range=false
+
+##########################################################################################
+#
+# Prefixes
+#
+##########################################################################################
+karma.source.prefix=http://isi.edu/integration/karma/sources/
+karma.service.prefix=http://isi.edu/integration/karma/services/
+
+##########################################################################################
+#
+# Model Learner
+#
+##########################################################################################
+learner.enabled=true
+
+max.queued.mappings=100
+max.candidate.models=5
+multiple.same.property.per.node=true
+
+# scoring coefficients, should be in range [0..1]
+scoring.confidence.coefficient=1.0
+scoring.coherence.coefficient=1.0
+scoring.size.coefficient=1.0
+
+models.json.dir=JSON/
+models.graphviz.dir=GRAPHVIZ/
+alignment.graph.dir=AlignmentGraph/
+##########################################################################################
+#
+# Other Settings
+#
+##########################################################################################
+models.display.nomatching=false
+history.store.old=false
+
+```
+
+## <a name="ui_config"></a>UI Configuration
+
+Karma UI can be configured using the `KARMA_USER_HOME/Config/ui.properties file`.
+Here is a sample `ui.properties` file:
+```
+google.earth.enabled=true
+max.loaded.classes=-1
+max.loaded.properties=-1
+d3.display.charts=true
+```
+
+* To disable google earth, set `google.earth.enabled=true`
+* The Karma UI by default loads all classes and properties as a list. This can slow the system if the size of the Ontologies is large. In those cases, you can set `max.loaded.classes` to a small number, example: `max.loaded.classes=100` so that if the number of classes increases beyond 100, it would not render the class list, but user will have to manually type in the class name. Karma does provide typeahead to assist the user as he enters the class name. The default value is `max.loaded.classes=-1` and will cause the class list to always show.
+* Similar to classes, you can also limit the properties list using `max.loaded.properties`
+* If the source is very large, generate the charts for the source can take a lot of time, leading to a very slow loading of the worksheet. To make it faster, you can disable the loading of the charts by setting `d3.display.charts=false`
 
 ## <a name="user_preferences"></a>User Preferences `UserPrefs`
 
 User preferences enable you to control how much information Karma shows on the screen.
-To specify your preferences you need to enter them in a JSON file in the `<user.home>/karma/UserPrefs` directory. If your KARMA_USER_HOME environment variable is set, this would be `in KARMA_USER_HOME/UserPrefs` directory.
+To specify your preferences you need to enter them in a JSON file in the `<user.home>/karma/UserPrefs` directory. 
 Here is an example of preferences stored in `WSP1.json`:
 
 ```shell
