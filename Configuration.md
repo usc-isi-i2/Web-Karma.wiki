@@ -61,7 +61,7 @@ All published data (models, rdf) is under karma-web/src/main/webapp/publish fold
 Karma includes a component that learns to assign semantic types to columns of data.
 Each time you assign a semantic type, Karma stores information about the semantic type in in the `karma-web/src/main/webapp/SemanticTypeModels` subdirectory of your Karma home directory.
 
-Your SemanticTypeModelsdirectory can grow large and it's OK to remove it if it gets over a megabyte.
+Your SemanticTypeModels directory can grow large and it's OK to remove it if it gets over a megabyte.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
 Karma will learn from subsequent assignments and start offering suggestions again.
 
