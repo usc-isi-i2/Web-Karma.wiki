@@ -42,8 +42,7 @@ alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run"
 
 ## <a name="karma_home"></a>Karma User Home
 
-Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by changing it from the footer of Karma UI. Let this be called as the KARMA_USER_HOME
-The `{user.home}/karma` folder contains the following subfolders:
+Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by changing it from the footer of Karma UI. Let this be called as the `KARMA_USER_HOME`. `KARMA_USER_HOME` folder contains the following subfolders:
 - `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
 - [`SemanticTypeModels`](#SemanticTypeModels): stores the learned semantic types.
 - `JSON`: you can ignore this folder. It is for a new save as JSON feature.
@@ -59,7 +58,7 @@ All published data (models, rdf) is under karma-web/src/main/webapp/publish fold
 ## <a name="SemanticTypeModels"></a>Information Karma Learns `Semantic Types`
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in in the `karma-web/src/main/webapp/SemanticTypeModels` subdirectory of your Karma home directory.
+Each time you assign a semantic type, Karma stores information about the semantic type in in the `KARMA_USER_HOME/SemanticTypeModels` subdirectory of your Karma home directory.
 
 Your SemanticTypeModels directory can grow large and it's OK to remove it if it gets over a megabyte.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
@@ -68,9 +67,9 @@ Karma will learn from subsequent assignments and start offering suggestions agai
 
 ## <a name="preloaded_ontologies"></a>Automatically Loading Commonly-Used Ontologies `preloaded-ontologies`
 
-When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the Karma user-home directory. By default the karma user-home directory will be `<user.home>/karma`. 
+When Karma starts, it automatically loads all the ontology files found in the `preloaded-ontologies` subdirectory of the `KARMA_USER_HOME` directory. 
 
-Here is an example of a `preloaded-ontlogies` folder with 6 ontology files that Karma loads each time it starts, i.e., each time you load the Karma web page.
+Here is an example of a `preloaded-ontologies` folder with 6 ontology files that Karma loads each time it starts, i.e., each time you load the Karma web page.
 
 ```shell
 szeke:~ szekely> cd karma
