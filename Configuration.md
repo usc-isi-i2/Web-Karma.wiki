@@ -222,31 +222,26 @@ Karma copies the preferences for each workspace from this template file, so you 
 
 
 ## <a name="history_files"></a>Files Where Karma Saves Your Work
-This feature is in transition as of 27 April 2014, and the system is not working as documented here.
-Karma does save the command history here, but there is currently no command to load it again. 
-We are transitioning the command history into the R2RML model file. We expect to have the auto-save feature working in May 2014.
-
-Karma automatically saves a history file containing all the commands you perform in the user interface.
+Karma automatically saves a R2RML model containing all the commands you perform in the user interface.
 This is why there is no **Save** button in Karma, it saves your work behind the scenes as you go.
-The history files are stored in the `KARMA_USER_HOME/History` directory.
-Here is an example of of a `History` directory:
+The auto saved R2RML files are stored in the `KARMA_USER_HOME/R2RML` directory.
+Here is an example of of a `R2RML` directory:
 
 ```shell
 szeke:History szekely> pwd
-/Users/szekely/karma/History
-szeke:History szekely> ls
-WSP1_DMA American Dataset_DMA American Datasetcsv.json		WSP1_crystal-bridges-records_Sheet1.json
-WSP1_DMA-artist-labelscsv.json					WSP1_fis_departmentsdat.json
-WSP1_DMA-artwork-labelscsv.json					WSP1_ima-artworks-demoxml.json
-WSP1_alignment-geonames-saam-jarowinkler-01-07axml.json		WSP1_npg-artist-deathjson.json
+/Users/szekely/karma/R2RML
+szeke:R2RML szekely> ls
+WSP1_DMA American Dataset_DMA American Dataset.csv-auto-model.ttl		WSP1_crystal-bridges-records_Sheet1.json-auto-model.ttl
+WSP1_DMA-artist-labels.csv-auto-model.ttl				WSP1_fis_departmentsdat-auto-model.ttl
+WSP1_DMA-artwork-labels.csv-auto-model.ttl					WSP1_ima-artworks-demo.xml-auto-model.ttl
+WSP1_alignment-geonames-saam-jarowinkler-01-07a.xml-auto-model.ttl		WSP1_npg-artist-death.json-auto-model.ttl
 ```
 
 The file names match the names of the files you load in Karma, and they contain all the state-changing commands that you performed on that file (e.g., publish commands are not in the history).
 You should not edit the content of these files, but you may want to make copies or rename them so that you can preserve the models or transformations you defined for a file.
 If you don't preserve copies of these files, Karma will overwrite them with whatever new commands you perform in the user interface.
 
-Sometimes, things get messed up and Karma keeps crashing when you try to import a file.
-It may be that the history file got corrupted, so renaming it or deleting it may allow you to load a file that worked fine before.
+Sometimes, things get messed up and in that case, you can save the auto-model and then after restarting karma, you can apply the auto-model to it to be in the same state as before.
 
 Karma has a `Reset` command that can delete all the history files.
 **Warning:** this is a pretty drastic measure to take so before hitting the `Reset` button try to move some of the history files to other directories.
