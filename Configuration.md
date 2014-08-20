@@ -125,6 +125,7 @@ scoring.size.coefficient=1.0
 models.json.dir=JSON/
 models.graphviz.dir=GRAPHVIZ/
 alignment.graph.dir=AlignmentGraph/
+
 ##########################################################################################
 #
 # Other Settings
@@ -134,6 +135,28 @@ models.display.nomatching=false
 history.store.old=false
 
 ```
+* If you have a large Ontology and do you wish Karma to generate datastructures to link the classes on its own, you can turn on Manual Alignment by setting `manual.alignment=true`
+* `node.closure`
+* `properties.direct`
+* `properties.indirect`
+* `properties.subclass`
+* `properties.with.only.domain`
+* `properties.with.only.range`
+* `properties.without.domain.range`
+* `karma.source.prefix`
+* `karma.service.prefix`
+* `learner.enabled` can be modified to turn the Model Learner ON or OFF. It is by default ON. The following properties configure the Model Learner:
+   * `max.queued.mappings`
+   * `max.candidate.models`
+   * `multiple.same.property.per.node`
+   * `scoring.confidence.coefficient`
+   * `scoring.coherence.coefficient`
+   * `scoring.size.coefficient`
+   * `models.json.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its JSON files
+   * `models.graphviz.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its GraphViz files
+   * `alignment.graph.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its learnings
+* By default when you Apply R2RML Models from Repository, it tries to match the column names of the worksheet with those of the models in the repository and shows only the models that contain overlapping columns. You can turn this feature off by setting `models.display.nomatching=true`. This is useful for older models that do not contain enough information to match the column names.
+* Setting `history.store.old=false` causes the uncompacted history to be written. This is the old way of writing the history that can be used for debugging purposes.
 
 ## <a name="ui_config"></a>UI Configuration
 
@@ -147,9 +170,9 @@ d3.display.charts=true
 ```
 
 * To disable google earth, set `google.earth.enabled=true`
-* The Karma UI by default loads all classes and properties as a list. This can slow the system if the size of the Ontologies is large. In those cases, you can set `max.loaded.classes` to a small number, example: `max.loaded.classes=100` so that if the number of classes increases beyond 100, it would not render the class list, but user will have to manually type in the class name. Karma does provide typeahead to assist the user as he enters the class name. The default value is `max.loaded.classes=-1` and will cause the class list to always show.
+* The Karma UI by default loads all classes and properties as a list. This can slow the system if the size of the Ontologies is large. In those cases, you can set `max.loaded.classes` to a small number, example: `max.loaded.classes=100` so that if the number of classes increases beyond 100, it would not render the class list, and user can manually type in the class name. Karma does provide typeahead to assist the user as he enters the class name. The default value is `max.loaded.classes=-1` and will cause the class list to always show.
 * Similar to classes, you can also limit the properties list using `max.loaded.properties`
-* If the source is very large, generate the charts for the source can take a lot of time, leading to a very slow loading of the worksheet. To make it faster, you can disable the loading of the charts by setting `d3.display.charts=false`
+* If the source is very large, generating the charts for the source can take a lot of time, leading to a very slow loading of the worksheet. To make it faster, you can disable the loading of the charts by setting `d3.display.charts=false`
 
 ## <a name="user_preferences"></a>User Preferences `UserPrefs`
 
