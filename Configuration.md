@@ -146,15 +146,10 @@ history.store.old=false
 * `karma.source.prefix`
 * `karma.service.prefix`
 * `learner.enabled` can be modified to turn the Model Learner ON or OFF. It is by default ON. The following properties configure the Model Learner:
-   * `max.queued.mappings`
-   * `max.candidate.models`
-   * `multiple.same.property.per.node`
-   * `scoring.confidence.coefficient`
-   * `scoring.coherence.coefficient`
-   * `scoring.size.coefficient`
    * `models.json.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its JSON files
    * `models.graphviz.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its GraphViz files
    * `alignment.graph.dir` configures the name of the directory under your KARMA_USER_HOME where the Model Learer stores its learnings
+   * `max.queued.mappings`, `max.candidate.models`, `multiple.same.property.per.node`, `scoring.confidence.coefficient`, `scoring.coherence.coefficient`, `scoring.size.coefficient` configure Model Learner details and should not be changed by the user
 * By default when you Apply R2RML Models from Repository, it tries to match the column names of the worksheet with those of the models in the repository and shows only the models that contain overlapping columns. You can turn this feature off by setting `models.display.nomatching=true`. This is useful for older models that do not contain enough information to match the column names.
 * Setting `history.store.old=false` causes the uncompacted history to be written. This is the old way of writing the history that can be used for debugging purposes.
 
