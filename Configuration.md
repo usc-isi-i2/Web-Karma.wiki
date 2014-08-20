@@ -88,6 +88,8 @@ Here is a sample `modeling.properties` file:
 ##########################################################################################
 manual.alignment=false
 
+thing.node=false
+
 node.closure=true
 
 properties.direct=true
@@ -134,7 +136,9 @@ models.display.nomatching=false
 history.store.old=false
 
 ```
-* If you have a large Ontology and do you wish Karma to generate datastructures to link the classes on its own, you can turn on Manual Alignment by setting `manual.alignment=true`
+* If you have a large Ontology and you do not wish Karma to generate datastructures to link the classes on its own, you can turn on Manual Alignment by setting `manual.alignment=true`
+* `thing.node`
+* In the automatic alignment mode, the suggested model may include disconnected components. If you set this flag to true, Karma creates one connected component by adding a root node called Thing and then establishing a rdfs:subClassOf link between the disconnected components and the Thing node.
 * `node.closure`
 * `properties.direct`
 * `properties.indirect`
