@@ -136,15 +136,15 @@ models.display.nomatching=false
 history.store.old=false
 
 ```
-* `manual.alignment`: If you have a large Ontology and you do not wish Karma to generate datastructures to link the classes on its own, you can turn on Manual Alignment by setting `manual.alignment=true`
-* `thing.node`: In the automatic alignment mode, the suggested model may include disconnected components. If you set this flag to true, Karma creates one connected component by adding a root node called Thing and then establishing a rdfs:subClassOf link between the disconnected components and the Thing node.
-* `node.closure`
-* `properties.direct`
-* `properties.indirect`
-* `properties.subclass`
-* `properties.with.only.domain`
-* `properties.with.only.range`
-* `properties.without.domain.range`
+* `manual.alignment`: if you have a large Ontology and you do not wish Karma to generate datastructures to link the classes on its own, you can turn on Manual Alignment by setting `manual.alignment=true`
+* `thing.node`: in the automatic alignment mode, the suggested model may include disconnected components. If you set this flag to true, Karma creates one connected component by adding a root node called Thing and then establishing a rdfs:subClassOf link between the disconnected components and the Thing node.
+* `node.closure`: in automatic alignment, once one node is added to the model, Karma finds the nodes that are connected to the new node in the ontology and adds them to its data structure. Setting this flag to false, prevents computing the node closure. In the manual alignment, this flag will be set to false in the code, and it is also not recommended to disable this flag in the automatic alignment. 
+* `properties.direct`: in automatic alignment, Karma tries to connect different nodes in the model. If this flag is true, for each pair of class nodes A and B, Karma takes into account the object properties that are have explicitly A (or B) in the domain and B (or A) in the range definitions. 
+* `properties.indirect`: if the flag is true, Karma considers inherited properties when connecting the class nodes in the model.
+* `properties.subclass`: if the flag is true, Karma considers rdfs:subClassOf definitions in the imported ontologies as possible links between class nodes in the model.
+* `properties.with.only.domain`: some properties in the ontology that only have any domain definition (no range is specified). If this flag is set to true, for a particular class node A, Karma considers all object properties that have A (or its superclasses) in their domain as possible outgoing link from node A. 
+* `properties.with.only.range`: some properties in the ontology that only have any range definition (no domain is specified). If this flag is set to true, for a particular class node B, Karma considers all object properties that have B (or its superclasses) in their range as possible incoming link to node B. 
+* `properties.without.domain.range`: if this flag is set to true, all the object properties without domain and range could be used to connect the class nodes in the domain. The default value is false, because we do not want to establish a link between every pair of nodes in our graph structure.
 * `karma.source.prefix`
 * `karma.service.prefix`
 * `learner.enabled` can be modified to turn the Model Learner ON or OFF. It is by default ON. The following properties configure the Model Learner:
