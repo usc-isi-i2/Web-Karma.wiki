@@ -20,10 +20,10 @@ If you want to use Karma with files containing thousands of rows or ontologies c
 
 * If using Jetty, define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m`
 
-If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
+  If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
 BTW, you can also put in your .profile a convenient alias to invoke Karma by typing `karma`
 : 
-```shell
+  ```shell
 export MAVEN_OPTS=-Xmx4096m
 alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
 ```
@@ -31,18 +31,16 @@ alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run"
 * If using tomcat
 define the `CATALINA_OPTS` environment variable and set it to a value larger than `Xmx1024m`
 
-If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
-BTW, you can also put in your .profile a convenient alias to invoke Karma by typing `karma`
+  If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
 : 
-```
+  ```
 export CATALINA_OPTS="$CATALINA_OPTS -Xms2048m" 
 export CATALINA_OPTS="$CATALINA_OPTS -Xmx4096m"
-alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
 ```
 
 ## <a name="karma_home"></a>Karma User Home
 
-Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by changing it from the footer of Karma UI. Let this be called as the `KARMA_USER_HOME`. `KARMA_USER_HOME` folder contains the following subfolders:
+Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by changing it from the **footer of Karma UI**. Let this be called as the `KARMA_USER_HOME`. `KARMA_USER_HOME` folder contains the following subfolders:
 - `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
 - [`SemanticTypeModels`](#SemanticTypeModels): stores the learned semantic types.
 - `JSON`: you can ignore this folder. It is for a new save as JSON feature.
@@ -58,7 +56,7 @@ All published data (models, rdf) is under karma-web/src/main/webapp/publish fold
 ## <a name="SemanticTypeModels"></a>Information Karma Learns `Semantic Types`
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in in the `KARMA_USER_HOME/SemanticTypeModels` subdirectory of your Karma home directory.
+Each time you assign a semantic type, Karma stores information about the semantic type in in the `KARMA_USER_HOME/SemanticTypeModels` directory.
 
 Your SemanticTypeModels directory can grow large and it's OK to remove it if it gets over a megabyte.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
@@ -166,10 +164,10 @@ max.loaded.properties=-1
 d3.display.charts=true
 ```
 
-* To disable google earth, set `google.earth.enabled=true`
-* The Karma UI by default loads all classes and properties as a list. This can slow the system if the size of the Ontologies is large. In those cases, you can set `max.loaded.classes` to a small number, example: `max.loaded.classes=100` so that if the number of classes increases beyond 100, it would not render the class list, and user can manually type in the class name. Karma does provide typeahead to assist the user as he enters the class name. The default value is `max.loaded.classes=-1` and will cause the class list to always show.
+* To disable google earth, set `google.earth.enabled=false`. By default it is enabled.
+* The Karma UI by default loads all classes and properties as a list. This can slow the system if the size of the Ontology is large. In those cases, you can set `max.loaded.classes` to a small number, example: `max.loaded.classes=100` so that if the number of classes increases beyond 100, it would not render the class list, and user can manually type in the class name. Karma does provide type-ahead to assist the user as he enters the class name. The default value is `max.loaded.classes=-1` and will cause the class list to always show.
 * Similar to classes, you can also limit the properties list using `max.loaded.properties`
-* If the source is very large, generating the charts for the source can take a lot of time, leading to a very slow loading of the worksheet. To make it faster, you can disable the loading of the charts by setting `d3.display.charts=false`
+* If the source is very wide, generating the charts for the source can take a lot of time, leading to a very slow loading of the worksheet. To make it faster, you can disable the loading of the charts by setting `d3.display.charts=false`
 
 ## <a name="user_preferences"></a>User Preferences `UserPrefs`
 
@@ -218,7 +216,7 @@ Examples include the URLs for database connections and default namespaces for RD
 You can edit the information in these commands so that Karma uses the values you enter in the future. 
 If you subsequently change the settings in the interface, those settings will be stored in your user preferences file, overwriting your edits.
 
-The `UserPrefs` directory also contains a `WorkspacePref.template` file.
+The `Config` directory under `KARMA_USER_HOME` also contains a `WorkspacePref.template` file.
 Karma copies the preferences for each workspace from this template file, so you can edit it to change the default preferences for all workspaces.
 
 
@@ -257,16 +255,18 @@ Instead, Karma puts these files in
 Web-Karma/karma-web/src/main/webapp/publish/
 ```
 
-**27 April 2014**: need to review this part of the documentation given that the new release moved some of these files to other places.
 
 Karma publishes the following types of files:
 
 * **RDF** files containing worksheet data converted to RDF according to a model
-* **Model** containing an RDF representation of the model
-* **Worksheet History** containing a JSON representation of all the commands done on a worksheet
-* **CSV** representations of worksheet data
+* **R2RML** containing an RDF representation of the model
+* **CSV** representations of worksheet data in case an Excel spreadsheet is imported
 * **KML and Shapefile** representations of worksheet data when data is modeled using a geospatial ontology
-
+* **GRAPHVIZ** contains dot files representing the model
+* **JSON** representations of worksheet data
+* **REPORT** contains a .MD file that gives a report of all transformations done on the date and all the Semantic types that were assigned. This is useful if one needs to document how the model was generated.
+* **AutoOntology** contains the Ontology that gets generated by Karma using the Worksheet Menu 
+-> Suggest Model -> Generate New Ontology
 ### RDF files
 
 Karma stores the RDF files generated from worksheets in the `karma-web/src/main/webapp/RDF` subdirectory of your Karma home directory.
@@ -288,28 +288,19 @@ total 848
 
 The model files contain the RDF representation of the models you build in Karma.
 You need these files if you want to use the batch RDF generation facility in Karma.
-in the `karma-web/src/main/webapp/repository` subdirectory of your Karma home directory.
+in the `karma-web/src/main/webapp/R2RML` subdirectory of your Karma home directory.
 
-Karma generates model files for sources and services and puts them in separate subdirectories.
-The model files for sources are stored in `karma-web/src/main/webapp/repository/sources`.
 Karma generates a new file each time you publish a model.
 You can determine from the name of the file which source it corresponds to.
 Here is an example:
 
 ```shell
-szeke:sources szekely> pwd
-/Users/szekely/Web-Karma/karma-web/src/main/webapp/repository/sources
-szeke:sources szekely> ls
+szeke:R2RML szekely> pwd
+/Users/szekely/Web-Karma/karma-web/src/main/webapp/R2RML
+szeke:R2RML szekely> ls
 AAT_CONTRIB_RELS_NOTE_2C213AAE-8A33-5BEF-6CBF-ABFF497A483C.n3
 DMA American Dataset_DMA American Dataset.csv_36DBBD9F-FDC8-AA9C-6AF5-16F8B43478F7.n3
 ```
-
-### Worksheet History Files
-
-You can explicitly ask Karma to publish the worksheet history and display a link to it.
-The files are stored where all history files are stored. 
-See [Files Where Karma Saves Your Work](#history_files).
-
 
 ### CSV Files
 
