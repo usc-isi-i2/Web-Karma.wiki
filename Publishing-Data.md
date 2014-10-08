@@ -65,6 +65,7 @@ You can do `mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerato
 --contextfile <path-to-@context-file>: the template file @context for JSON-LD generation
 
 5. Examples using @context to generate JSON-LD, using schedule.csv and schedule-model.ttl
+```
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
 --sourcetype json
 --sourcename language.json
