@@ -1,1 +1,78 @@
-Under construction ...
+# Generating Context From Model
+We want to support @context feature in JSON-LD, since the full URI will be too long. 
+## Steps to generate @context from model
+```
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args="
+--modelpath <path-to-model-file>
+--outputfile <optional, output-file-name>
+" -Dexec.classpathScope=compile
+```
+### Examples using schedule.csv and schedule-model.ttl from tutorial 
+```
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args="
+--modelpath language-model-1.txt
+--outputfile language-context.json
+" -Dexec.classpathScope=compile
+```
+#### Sample output
+```
+{"@context": {
+    "prefLabel": {"@id": "http://www.w3.org/2008/05/skos#prefLabel"},
+    "Concept": {"@id": "http://www.w3.org/2008/05/skos#Concept"}
+}}
+```
+
+
+# Offline RDF Generator
+```
+cd karma-offline
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
+<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile> --jsonoutputfile<outputJSON-LD>" -Dexec.classpathScope=compile
+```
+
+	Valid argument values for sourcetype are: CSV, JSON, XML. Also, you need to escape the double quotes that go inside argument values. Example invocation for a JSON file:
+```	
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype JSON 
+--filepath \"/Users/shubhamgupta/Documents/wikipedia.json\" 
+--modelfilepath \"/Users/shubhamgupta/Documents/model-wikipedia.n3\"
+--sourcename wikipedia
+--outputfile wikipedia-rdf.n3
+--jsonoutputfile wikipedia-rdf.json" -Dexec.classpathScope=compile
+```
+3. To generate RDF of a database table, go to the top level Karma directory and run the following command from terminal:
+```
+cd karma-offline
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype DB
+--modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
+--username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename> --jsonoutputfile<outputJSON-LD>" -Dexec.classpathScope=compile
+```
+	Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase. Example invocation:
+```
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype DB --dbtype SQLServer 
+--hostname example.com --username root --password secret 
+--portnumber 1433 --dbname Employees --tablename Person 
+--modelfilepath \"/Users/shubhamgupta/Documents/db-r2rml-model.ttl\"
+--outputfile db-rdf.n3
+--jsonoutputfile db-rdf.json" -Dexec.classpathScope=compile
+```
+
+You can do `mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--help"` to get information about required arguments.
+4. Other arguments
+--outputbloomfilter <output-bloomfilter-file-name>: the output file name of generated bloomfilter
+--baseuri <URI>: specifies the base URI
+--contextfile <path-to-@context-file>: the template file @context for JSON-LD generation
+
+5. Examples using @context to generate JSON-LD, using schedule.csv and schedule-model.ttl
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype json
+--sourcename language.json
+--filepath language.json
+--modelfilepath language-model-1.txt
+--outputfile language.ttl
+--jsonoutputfile language.json
+--contextfile language-context.json
+" -Dexec.classpathScope=compile
+```
+#### Sample output
