@@ -72,8 +72,60 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --filepath language.json
 --modelfilepath language-model-1.txt
 --outputfile language.ttl
---jsonoutputfile language.json
+--jsonoutputfile language_output.json
 --contextfile language-context.json
 " -Dexec.classpathScope=compile
 ```
 #### Sample output
+```
+[
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Ojibwa language",
+    "@id": "thesauri/language/ojibwalanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Undetermined",
+    "@id": "thesauri/language/undetermined"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Russian language",
+    "@id": "thesauri/language/russianlanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Siksika language",
+    "@id": "thesauri/language/siksikalanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "English language",
+    "@id": "thesauri/language/englishlanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "German language",
+    "@id": "thesauri/language/germanlanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Kiowa language",
+    "@id": "thesauri/language/kiowalanguage"
+},
+{
+    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
+    "@type": "Concept",
+    "prefLabel": "Dakota language",
+    "@id": "thesauri/language/dakotalanguage"
+}
+]
+```
