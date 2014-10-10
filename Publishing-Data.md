@@ -11,19 +11,23 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dex
 ### Examples using language-context.json and language-model-1.txt from karma-step-by-step 
 ```
 cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args="
---modelpath language-model-1.txt
---outputfile language-context.json
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args=" \
+--modelpath language-model-1.txt \
+--outputfile language-context.json \
 " -Dexec.classpathScope=compile
 ```
 #### Sample output
 ```
-{
-"@context": {
+{"@context": {
+    "a": "@type",
     "prefLabel": {"@id": "http://www.w3.org/2008/05/skos#prefLabel"},
-    "Concept": {"@id": "http://www.w3.org/2008/05/skos#Concept"}
-}
-}
+    "Concept": {
+        "@type": "@id",
+        "@id": "http://www.w3.org/2008/05/skos#Concept"
+    },
+    "url": "@id"
+}}
+
 ```
 
 
@@ -77,14 +81,14 @@ You can do `mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerato
 ### Examples using @context to generate JSON-LD, using language-context.json and language-model-1.txt from karma-step-by-step
 ```
 cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype json
---sourcename language.json
---filepath language.json
---modelfilepath language-model-1.txt
---outputfile language.ttl
---jsonoutputfile language_output.json
---contextfile language-context.json
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args=" \
+--sourcetype json \
+--sourcename language.json \
+--filepath language.json \
+--modelfilepath language-model-1.txt \
+--outputfile language.ttl \
+--jsonoutputfile language_output.json \
+--contextfile language-context.json \
 " -Dexec.classpathScope=compile
 ```
 #### Sample output
@@ -92,51 +96,51 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 [
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Ojibwa language",
-    "@id": "thesauri/language/ojibwalanguage"
+    "url": "thesauri/language/ojibwalanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Undetermined",
-    "@id": "thesauri/language/undetermined"
+    "url": "thesauri/language/undetermined"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Russian language",
-    "@id": "thesauri/language/russianlanguage"
+    "url": "thesauri/language/russianlanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Siksika language",
-    "@id": "thesauri/language/siksikalanguage"
+    "url": "thesauri/language/siksikalanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "English language",
-    "@id": "thesauri/language/englishlanguage"
+    "url": "thesauri/language/englishlanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "German language",
-    "@id": "thesauri/language/germanlanguage"
+    "url": "thesauri/language/germanlanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Kiowa language",
-    "@id": "thesauri/language/kiowalanguage"
+    "url": "thesauri/language/kiowalanguage"
 },
 {
     "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "@type": "Concept",
+    "a": "Concept",
     "prefLabel": "Dakota language",
-    "@id": "thesauri/language/dakotalanguage"
+    "url": "thesauri/language/dakotalanguage"
 }
 ]
 ```
