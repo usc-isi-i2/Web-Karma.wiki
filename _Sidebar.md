@@ -16,9 +16,11 @@
 
 [[Batch Mode]]
 
-[[Coding Advice and Standards]] 
+[[Karma As A Service]]
 
 [[Auxiliary Services]]
+
+[[Coding Advice and Standards]] 
 
 [[TroubleShooting]]
 
