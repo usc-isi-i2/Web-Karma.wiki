@@ -30,7 +30,7 @@ You need to compile Karma, but this is easy to do with Maven:
 
 1. Unpack your zip file in whatever directory you want (use one that you can easily get to from your command line).
 1. Open a shell (command prompt) and go to the directory where you put Karma.
-1. On the shell prompt type `mvn clean install [-DskipTests]`. This will compile and install Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). 
+1. On the shell prompt type `mvn clean install`. This will compile and install Karma. It may take a couple of minutes the first time because maven will download many libraries (you need an internet connection for this to work). You can also skip the tests by executing `mvn clean install -DskipTests` or `mvn clean install -Dmaven.test.skip=true`.
 1. If all goes well, your screen should look something like this:
 ```
 [INFO] ------------------------------------------------------------------------
