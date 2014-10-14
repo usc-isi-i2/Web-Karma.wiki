@@ -55,11 +55,29 @@ def testMyRdf2(rdf):
 ```
 
 It would be fairly easy to write tests that do strange things that users do such as adding semantic types, changing their mind, etc.:
-```
+``` python
 w = createWorksheet(json)
 w.setSemanticType('x', a)
 s1 = w.setSemanticType('x', b)
 # Later in the RDF we test that b took effect
+```
+
+If someone reports a bug in a karma zipped folder we could do the following:
+``` python
+loadKarmaZip('zip-file')
+w = createWorksheet('provided-file')
+w.applyModel('provided-model')
+
+# Testing something about the model
+s1 = w.getSemanticType('x', 'some class') # Gets expected semantic type
+assert(s1) # I invented to mean that we expect non null
+n1 = w.getIncoming(s1, 'another class', 'some property')
+assert(n1)
+
+# Testing something about the JSON it generates
+json = n1.generateJson()
+json[0].hasValue('abc', 'some value') # test something about the generated JSON
+rdf = w.generateRdf()
 ```
 
 We can create Python bindings for all the other constructs. We could use Groovy or Scala or something else if it makes it easier to interface with our current code. To test the transformation functions we write a `getJson` method for worksheets that returns the raw worksheet in JSON, and then use JSON testing functions.
