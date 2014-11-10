@@ -12,7 +12,7 @@
 
 [[Working with Geospatial Data]]
 
-[[Publishing Data]] (under construction)
+[[Publishing Data]]
 
 [[Batch Mode]]
 
