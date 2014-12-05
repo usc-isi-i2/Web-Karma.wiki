@@ -1,3 +1,5 @@
+Karma can be used in a batch mode to generate RDF for large datasets. This can be done using a command line Utility [OfflineRDFGenerator](#offlinerdfgenerator) or using the [Karma RDF Generation API](#genericrdfgenerator)
+
 ## OfflineRDFGenerator 
 
 This is a command line utility to load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
