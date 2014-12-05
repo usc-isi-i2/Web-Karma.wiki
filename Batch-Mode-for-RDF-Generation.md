@@ -7,8 +7,12 @@ This is a command line utility to load a model and a source, and then generate R
 ### Using maven to run batch mode
 To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
 ```
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
-<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile>" -Dexec.classpathScope=compile
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype <sourcetype> \
+--filepath <filepath> \
+--modelfilepath <modelfilepath> \
+--sourcename <sourcename> \
+--outputfile <outputfile>" -Dexec.classpathScope=compile
 ```
 
 Example invocation for a JSON file:
@@ -23,9 +27,17 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 
 To generate RDF of a database table, go to the karma-offline subdirectory of Karma and run the following command from terminal:
 ```
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype DB
---modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
---username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>" -Dexec.classpathScope=compile
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype DB \
+--modelfilepath <modelfilepath> \
+--outputfile <outputfile> \
+--dbtype <dbtype> \
+--hostname <hostname> \
+--username <username> \
+--password <password> \
+--portnumber <portnumber> \
+--dbname <dbname> \
+--tablename <tablename>" -Dexec.classpathScope=compile
 ```
 Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
 
@@ -53,7 +65,7 @@ java -jar karma-offline.jar --sourcetype
 
 Example:
 ```
-java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename wikipedia --outputfile person-rdf.n3
+java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename person --outputfile person-rdf.n3
 ``` 
 
 To generate RDF of a database table, go to the karma-offline subdirectory of Karma. Copy the database connector to this directory and run the following command from terminal:
