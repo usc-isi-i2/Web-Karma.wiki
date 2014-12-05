@@ -14,10 +14,10 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 Example invocation for a JSON file:
 ```	
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype JSON 
---filepath \"/files/data/wikipedia.json\" 
---modelfilepath \"/files/models/model-wikipedia.n3\" 
---sourcename wikipedia
+--sourcetype JSON \
+--filepath \"/files/data/wikipedia.json\" \
+--modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--sourcename wikipedia \
 --outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
 
@@ -32,10 +32,10 @@ Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
 Example invocation:
 ```
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype DB --dbtype SQLServer 
---hostname example.com --username root --password secret 
---portnumber 1433 --dbname Employees --tablename Person 
---modelfilepath \"/files/models/db-r2rml-model.ttl\"
+--sourcetype DB --dbtype SQLServer \
+--hostname example.com --username root --password secret \
+--portnumber 1433 --dbname Employees --tablename Person \
+--modelfilepath \"/files/models/db-r2rml-model.ttl\" \
 --outputfile db-rdf.n3" -Dexec.classpathScope=compile
 ```
 ### Using self-container JAR to run Batch Mode
