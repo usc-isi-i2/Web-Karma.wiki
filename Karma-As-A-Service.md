@@ -1,1 +1,1 @@
-Under construction
+Karma RDF Generation can be used as a REST Service. The detailed API is available [here](https://github.com/usc-isi-i2/Web-Karma/blob/master/karma-web-services/web-services-rdf/README.md)
