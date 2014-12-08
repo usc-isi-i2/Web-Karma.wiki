@@ -80,46 +80,18 @@ Example invocation:
 ```
 java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname localhost --username root --password mypassword --portnumber 3306 --dbname karma --tablename offlineUsers --modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" --outputfile offlineUsers-rdf.n3
 ```
-## JSONRDFGenerator
-_**This is deprecated. Please use [GenericRDFGenerator](#genericrdfgenerator)**_
 
-This API is meant for repeated RDF generation from the same model. In this setting we load the models at the beginning and then every time the user does a query we use the model to generate RDF. This API currently only takes JSON as an input source.
-
-**edu.isi.karma.rdf.JSONRDFGenerator**
-
-API to add a model to the RDF Generator
-```
-// modelIdentifier : Provides a name and location of the model file
-void addModel(R2RMLMappingIdentifier modelIdentifier); 
-```
-
-API to generate the RDF given a model name and json Data
-```
-//sourceName -> The name used for the model when added using the addModel API
-//jsonData   -> The input json data
-//addProvenance -> flag to indicate if provenance information should be added to the RDF
-//pw -> Writer for the RDF output
-void generateRDF(String sourceName, String jsonData, boolean addProvenance, PrintWriter pw)
-   
-```
-
-Example use:
-```
-JSONRDFGenerator rdfGenerator = JSONRDFGenerator.getInstance();
-
-//Construct a R2RMLMappingIdentifier that provides the location of the model and a name for the model and add the model to the JSONRDFGenerator. You can add multiple models using this API.
-R2RMLMappingIdentifier modelIdentifier = new R2RMLMappingIdentifier(
-				"people-model", new File("/files/models/people-model.ttl").toURI().toURL());
-rdfGenerator.addModel(modelIdentifier);
-
-String filename = "files/data/people.json";
-String jsonData = EncodingDetector.getString(new File(filename),
-					"utf-8");
-StringWriter sw = new StringWriter();
-PrintWriter pw = new PrintWriter(sw);
-rdfGenerator.generateRDF("people-model", jsonData, true, pw);
-String rdf = sw.toString();
-System.out.println("Generated RDF: " + rdf);
+### Using Selection Feature in Offline Mode
+If the model requires a selection, the selection name 'DEFAULT_TEST 'needs to be passed as a command line argument ```--selectionName``` to the OfflineRDFGenerator. This makes it possible to execute the same model with or without selection in offline mode.
+Example invocation:
+```	
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype JSON \
+--filepath \"/files/data/wikipedia.json\" \
+--modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--selectionName \"DEFAULT_TEST\" \
+--sourcename wikipedia \
+--outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
 
 ## GenericRDFGenerator
@@ -134,37 +106,44 @@ API to add a model to the RDF Generator
 void addModel(R2RMLMappingIdentifier modelIdentifier); 
 ```
 
-API to generate the RDF given a model name and json/csv/xml Data
+API to generate the RDF For a Request
 ```
-//modelName -> The name used for the model when added using the addModel API
-//sourceName -> The name of the file etc from which the data was read. This is used as a hint for dataType detection if dataType is passed as null.
-//data   -> The input data. This can be in json or csv or xml format
-//dataType -> The input data type if know. Values: InputType.CSV / InputType.JSON / InputType.XML. If set to null, karma will try to detect the dataType.
-//addProvenance -> flag to indicate if provenance information should be added to the RDF
-//pw -> Writer for the RDF output. This can be an N3KR2RMLRDFWriter or JSONKR2RMLRDFWriter or BloomFilterKR2RMLRDFWriter
-void generateRDF(String modelName, String sourceName, String data, InputType dataType, int maxNumLines, boolean addProvenance, KR2RMLRDFWriter writer)
-```
-API to generate the RDF given a model name and json/csv/xml File
-```
-//modelName -> The name used for the model when added using the addModel API
-//inputFile   -> The input file. This can be in json or csv or xml format
-//inputType -> The input file type if know. Values: InputType.CSV / InputType.JSON / InputType.XML. If set to null, karma will try to detect the inputType.
-//addProvenance -> flag to indicate if provenance information should be added to the RDF
-//pw -> Writer for the RDF output. This can be an N3KR2RMLRDFWriter or JSONKR2RMLRDFWriter or BloomFilterKR2RMLRDFWriter
-void generateRDF(String modelName, File inputFile, InputType inputType, boolean addProvenance, KR2RMLRDFWriter writer)
+//request : Provides all details for the Inputs to the RDF Generator like the input data, setting for provenance etc
+void generateRDF(RDFGeneratorRequest request)
 ```
 
+**edu.isi.karma.rdf.RDFGeneratorRequest**
 
-API to generate the RDF given a model name and an InputStream
+API to set the input data
 ```
-//modelName -> The name used for the model when added using the addModel API
-//sourceName -> The name of the file etc from which the data was read. This is used as a hint for dataType detection if dataType is passed as null.
-//data   -> The input data stream. This can be in json or csv or xml format
-//dataType -> The input data type if know. Values: InputType.CSV / InputType.JSON / InputType.XML. If set to null, karma will try to detect the dataType.
+//inputData : Input Data as String
+public void setInputData(String inputData)
+
+//inputStream: Input data as a Stream
+public void setInputStream(InputStream inputStream)
+
+//inputFile: Input data file
+public void setInputFile(File inputFile)
+```
+
+API to set the input data type
+```
+//dataType: Valid values: CSV,JSON,XML,AVRO
+public void setDataType(InputType dataType)
+```
+
+Setting to generate provenance information
+```
 //addProvenance -> flag to indicate if provenance information should be added to the RDF
-//pw -> Writer for the RDF output. This can be an N3KR2RMLRDFWriter or JSONKR2RMLRDFWriter or BloomFilterKR2RMLRDFWriter
-void generateRDF(String modelName, String sourceName, InputStream data, InputType dataType, boolean addProvenance, KR2RMLRDFWriter writer)
+public void setAddProvenance(boolean addProvenance) 
 ```
+
+The writer for RDF
+```
+//writer -> Writer for the RDF output. This can be an N3KR2RMLRDFWriter or JSONKR2RMLRDFWriter or BloomFilterKR2RMLRDFWriter
+public void addWriter(KR2RMLRDFWriter writer)
+```
+
 **Example use:**
 ```
 GenericRDFGenerator rdfGenerator = new GenericRDFGenerator();
@@ -177,9 +156,13 @@ rdfGenerator.addModel(modelIdentifier);
 String filename = "files/data/people.json";
 StringWriter sw = new StringWriter();
 PrintWriter pw = new PrintWriter(sw);
-URIFormatter uriFormatter = new URIFormatter();
-KR2RMLRDFWriter outWriter = new N3KR2RMLRDFWriter(uriFormatter, pw);
-rdfGenerator.generateRDF("people-model", new File(filename), InputType.JSON, true, outWriter);
+N3KR2RMLRDFWriter writer = new N3KR2RMLRDFWriter(new URIFormatter(), pw);
+RDFGeneratorRequest request = new RDFGeneratorRequest("people-model", filename);
+request.setInputFile(new File(getTestResource(filename).toURI()));
+request.setAddProvenance(true);
+request.setDataType(InputType.JSON);
+request.addWriter(writer);
+rdfGenerator.generateRDF(request);
 String rdf = sw.toString();
 System.out.println("Generated RDF: " + rdf);
 ```
