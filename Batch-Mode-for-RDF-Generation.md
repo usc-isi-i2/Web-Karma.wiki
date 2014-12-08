@@ -167,7 +167,7 @@ String rdf = sw.toString();
 System.out.println("Generated RDF: " + rdf);
 ```
 
-### Using Selection Feature using the API
+### Using Selection Feature in the API
 If the model requires a selection, GenericRDFGenerator provides a contructor that takes in the selection name 'DEFAULT_TEST 'as the argument.
 
 **Example use:**
