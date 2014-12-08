@@ -185,6 +185,6 @@ request.setAddProvenance(true);
 request.setDataType(InputType.JSON);
 request.addWriter(writer);
 rdfGenerator.generateRDF(request);
-String rdf = sw.toString();
-System.out.println("Generated RDF: " + rdf);
+String jsonld = sw.toString();
+System.out.println("Generated JSON-LD: " + jsonld);
 ```
