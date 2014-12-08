@@ -166,3 +166,29 @@ rdfGenerator.generateRDF(request);
 String rdf = sw.toString();
 System.out.println("Generated RDF: " + rdf);
 ```
+
+### Using Selection Feature using the API
+If the model requires a selection, GenericRDFGenerator provides a contructor that takes in the selection name 'DEFAULT_TEST 'as the argument.
+
+**Example use:**
+```
+GenericRDFGenerator rdfGenerator = new GenericRDFGenerator('DEAFULT_TEST');
+
+//Construct a R2RMLMappingIdentifier that provides the location of the model and a name for the model and add the model to the JSONRDFGenerator. You can add multiple models using this API.
+R2RMLMappingIdentifier modelIdentifier = new R2RMLMappingIdentifier(
+				"people-model", new File("/files/models/people-model.ttl").toURI().toURL());
+rdfGenerator.addModel(modelIdentifier);
+
+String filename = "files/data/people.json";
+StringWriter sw = new StringWriter();
+PrintWriter pw = new PrintWriter(sw);
+N3KR2RMLRDFWriter writer = new N3KR2RMLRDFWriter(new URIFormatter(), pw);
+RDFGeneratorRequest request = new RDFGeneratorRequest("people-model", filename);
+request.setInputFile(new File(getTestResource(filename).toURI()));
+request.setAddProvenance(true);
+request.setDataType(InputType.JSON);
+request.addWriter(writer);
+rdfGenerator.generateRDF(request);
+String rdf = sw.toString();
+System.out.println("Generated RDF: " + rdf);
+```
