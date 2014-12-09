@@ -1,5 +1,3 @@
-#Batch Mode for RDF Generation
-
 Karma can be used in a batch mode to generate RDF for large datasets. This can be done using a command line Utility [OfflineRDFGenerator](#offlinerdfgenerator) or using the [Karma RDF Generation API](#genericrdfgenerator)
 
 ## OfflineRDFGenerator 
