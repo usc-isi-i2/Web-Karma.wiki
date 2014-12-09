@@ -1,5 +1,3 @@
-#Batch Mode for JSON LD Generation
-
 Karma can be used in a batch mode to generate JSON-LD for large datasets. This can be done using a command line Utility [OfflineRDFGenerator](#offlinerdfgenerator) or using the [Karma JSON-LD Generation API](#genericrdfgenerator)
 
 ## OfflineRDFGenerator 
