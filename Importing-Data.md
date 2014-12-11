@@ -1,5 +1,3 @@
-#Importing Data
-
 Karma allows you to import data from a variety of sources using the buttons at the top of the Karma screen.
 [[images/import-screen.png|center|frame|Command to import data]]
 
