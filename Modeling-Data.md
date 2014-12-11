@@ -1,4 +1,3 @@
-#Modeling Data
 Data modeling is the process of mapping your data to an ontology so that Karma can integrate it with data from other sources and publish it in a new format. 
 To model your data you need to first import your data and the ontologies you want to use to model your data (see [[Importing Data]]).
 
