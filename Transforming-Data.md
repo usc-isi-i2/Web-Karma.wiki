@@ -1,4 +1,3 @@
-#Transforming Data
 Karma offers to commands to transform the values in cells to create new columns. 
 * `PyTransform` allows you to type expressions in Python to define data transformations
 * `Transform` allows you to define the tranformations by providing examples.
