@@ -1,5 +1,3 @@
-#Publishing Data
-
 # Generating Context From Model
 We want to support @context feature in JSON-LD, since the full URI will be too long. 
 ## Steps to generate @context from model
