@@ -16,7 +16,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --jsonoutputfile <json-outputfile> \
 [--contextfile <contextfile> | --contexturl <contextUrl>] \
 [--selection <selectionName] \
-[--root <rootClassForJsonLD>] \
+[--root <rootClassIDForJsonLD>] \
 [--killtriplemap <triplemapid to stop from expansion> ] \
 [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ] \
 " -Dexec.classpathScope=compile
@@ -31,7 +31,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcename wikipedia \
 --outputfile wikipedia-rdf.n3 \
 --contextfile wiki-context.json \
---root \"http://schema.org/Document\"
+--root \"http://schema.org/Document1\"
 --jsonoutputfile wikipedia.json" -Dexec.classpathScope=compile
 ```
 
@@ -44,7 +44,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --jsonoutputfile <json-outputfile> \
 [--contextfile <contextfile> | --contexturl <contextUrl>] \
 [--selection <selectionName] \
-[--root <rootClassForJsonLD>] \
+[--root <rootClassIDForJsonLD>] \
 [--killtriplemap <triplemapid to stop from expansion> ] \
 [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ] \
 --dbtype <dbtype> \
@@ -66,7 +66,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --modelfilepath \"/files/models/db-r2rml-model.ttl\" \
 --outputfile db-rdf.n3 \
 --contextfile db-context.json \
---root \"http://schema.org/Person\"
+--root \"http://schema.org/Person1\"
 --jsonoutputfile db.json" -Dexec.classpathScope=compile
 ```
 ### Using self-container JAR to run Batch Mode
@@ -79,25 +79,25 @@ cp target/karma-offline-0.0.1-SNAPSHOT-jar-with-dependencies.jar ./karma-offline
 Now, To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
 ```
 java -jar karma-offline.jar --sourcetype 
-<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <rdf-outputfile> --outputfile <rdf-outputfile> --jsonoutputfile <json-outputfile> [--contextfile <contextfile> | --contexturl <contextUrl>] [--selection <selectionName] [--root <rootClassForJsonLD>] [--killtriplemap <triplemapid to stop from expansion> ] [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ]
+<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <rdf-outputfile> --outputfile <rdf-outputfile> --jsonoutputfile <json-outputfile> [--contextfile <contextfile> | --contexturl <contextUrl>] [--selection <selectionName] [--root <rootClassIDForJsonLD>] [--killtriplemap <triplemapid to stop from expansion> ] [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ]
 ```
 
 Example:
 ```
-java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename person --outputfile person-rdf.n3 --contentfile person-context.json --jsonoutputfile person-jdonld.json --root "http://schema.org/Person"
+java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename person --outputfile person-rdf.n3 --contentfile person-context.json --jsonoutputfile person-jdonld.json --root "http://schema.org/Person1"
 ``` 
 
 To generate RDF of a database table, go to the karma-offline subdirectory of Karma. Copy the database connector to this directory and run the following command from terminal:
 ```
 java -cp <db-connector>.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB
 --modelfilepath <modelfilepath> --outputfile <rdf-outputfile> --dbtype <dbtype> --hostname <hostname> 
---username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename> --jsonoutputfile <json-outputfile> [--contextfile <contextfile> | --contexturl <contextUrl>] [--selection <selectionName] [--root <rootClassForJsonLD>] [--killtriplemap <triplemapid to stop from expansion> ] [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ]
+--username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename> --jsonoutputfile <json-outputfile> [--contextfile <contextfile> | --contexturl <contextUrl>] [--selection <selectionName] [--root <rootClassIDForJsonLD>] [--killtriplemap <triplemapid to stop from expansion> ] [--stoptriplemap <stop the rdf generation from this triplemapid onwards> ]
 ```
 Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
 
 Example invocation:
 ```
-java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname localhost --username root --password mypassword --portnumber 3306 --dbname karma --tablename offlineUsers --modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" --outputfile offlineUsers-rdf.n3 --contentfile person-context.json --jsonoutputfile offlineUsers-jdonld.json --root "http://schema.org/Person"
+java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname localhost --username root --password mypassword --portnumber 3306 --dbname karma --tablename offlineUsers --modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" --outputfile offlineUsers-rdf.n3 --contentfile person-context.json --jsonoutputfile offlineUsers-jdonld.json --root "http://schema.org/Person1"
 ```
 
 ### Using Selection Feature in Offline Mode
@@ -111,7 +111,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --modelfilepath \"/files/models/db-r2rml-model.ttl\" \
 --outputfile db-rdf.n3 \
 --contextfile db-context.json \
---root \"http://schema.org/Person\"
+--root \"http://schema.org/Person1\"
 --sourcename wikipedia \
 --jsonoutputfile db.json" -Dexec.classpathScope=compile
 ```
