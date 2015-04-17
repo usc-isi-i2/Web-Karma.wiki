@@ -142,6 +142,31 @@ Karma needs a lot of memory. We recommend at least 4GB when working with ontolog
 To run Karma:
 
 1. Change to the `karma-web` sub-directory by executing `cd karma-web` in the shell  (command prompt).
+1. If running Karma on a windows machine, edit src\main\webapp\WEB-INF\web.xml. Search "Uncomment this for Windows" and uncomment the `<servlet>` tag under the comment. This is how your web.xml should look like:
+```
+  <servlet>
+  	<servlet-name>R2RMLMappingTripleStoreServlet</servlet-name>
+  	<servlet-class>edu.isi.karma.webserver.R2RMLMappingTripleStoreServlet</servlet-class>
+  </servlet>
+  
+  <!-- Uncomment this for Windows, This is to fix an issue with
+  Jetty opening files using memory map in Windows that creates lock
+  and then Karma cannot overwrite those files -->
+  <servlet>
+     <servlet-name>default</servlet-name>
+     <servlet-class>org.eclipse.jetty.servlet.DefaultServlet</servlet-class>
+     <init-param>
+       <param-name>useFileMappedBuffer</param-name>
+       <param-value>false</param-value>
+     </init-param>
+     <load-on-startup>1</load-on-startup>
+   </servlet>
+      
+  <servlet-mapping>
+    <servlet-name>KarmaServlet</servlet-name>
+    <url-pattern>/KarmaServlet</url-pattern>
+  </servlet-mapping>
+```
 1. Start the server part of Karma by typing `mvn jetty:run` in the shell.
 1. Wait until you see the `[INFO] Started Jetty Server` in the shell.
 1. Open a Web Browser and go to page `http://localhost:8080`.
