@@ -1,11 +1,6 @@
 Data modeling is the process of mapping your data to an ontology so that Karma can integrate it with data from other sources and publish it in a new format. 
 To model your data you need to first import your data and the ontologies you want to use to model your data (see [[Importing Data]]).
 
-The first step to model data is to ask Karma to show the panel where you can specify the model for your data:
-click on the worksheet menu and select `Show Model`:
-
-<img src="images/show-model-screen.png" width="600" style="border:1px solid #D3D3D3;padding:5px">
-
 If you have not defined a model for this source yet, Karma will show an empty model as indicated by the small red circles above each column heading:
 [[images/empty-model-screen.png|center|frame|A source with an empty model]]
 
@@ -23,9 +18,8 @@ We can do this by mapping the `artist` column to the `foaf:name` of a `foaf:Pers
 (`foaf` is a popular ontology for modeling data about people http://xmlns.com/foaf/spec/).
 Karma is ontology agnostic, so you can use whatever ontology you want to model your data.
 
-To specify a semantic type click on the small red circles above the column headings
-(the circles turn black once you define a semantic type, but you can still click on them to change the semantic type).
-Clicking on the red circle for `artist` shows a panel such as the following.
+To specify a semantic type click on the column headings. A dropdown menu appears. Select `Set Semantic Type`.
+Clicking on `Set Semantic Type` for `artist` shows a panel such as the following.
 [[images/specify-semantic-type-1.png|center|frame|A source with an empty model]]
 
 Semantic types can be specified in several different ways and can combine multiple pieces of information.
