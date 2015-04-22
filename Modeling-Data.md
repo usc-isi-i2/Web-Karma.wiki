@@ -39,7 +39,7 @@ When you use Karma on multiple data sources related to the same domain (e.g., se
 [[images/semantic-type-suggestions.png|center|frame|Semantic type suggestions]]
 
 In this example, we had been using Karma to model several museum sources so Karma shows the top-ranked suggestions for the semantic type for the `artist` column.
-The first one is correct, so you can click on the check box to select it and click submit to assign it.
+Click on the check box to select `foaf:name of foaf.Person1` and click submit to assign it.
 Karma updates the model to show your semantic type assignment:
 [[images/semantic-type-person-name.png|center|frame|Semantic type assign to artist]]
 
@@ -50,34 +50,18 @@ For example, you can click on the first `Edit` button to edit the first `foaf:na
 [[images/edit-semantic-type.png|center|frame|Editing a semantic type]]
 
 You can type-in the name of a data property or a class name in the appropriate box. 
-Karma offers type-in completion; so keep typing until the menu shows the choice you want.
-If the menu is not showing a completion, Karma will reject your input.
+Karma provides the list of all classes and properties in the listboxes and you can select them to select the required class and property.
+Karma also offers type-in completion to narrow the results in the listboxes. The `green` results are the narrowed down results. If no results are found, Karma rejects the input and shows the entire list, which will be in the default black color.
 [[images/semantic-type-completion.png|center|frame|Editing a semantic type]]
-
-You can also click on the `Browse` button to call up a window where you can browse the full contents of your ontologies.
-The browser for the `Property` box allows you to browse the *data properties* in the ontology and the browser for `Class` allows you to browse the classes.
-The browsers have a search box to make it easy to find relevant properties and classes.
-For example, if you are unsure about which property to use to model the name of a person, you can search for all the data properties that match the keyword name in your loaded ontologies:
-[[images/data-property-browser.png|center|frame|Searching data properties with keyword 'name']]
-
-When you find the correct one, select it and click `Submit`.
-Karma will enter it in the appropriate box and you can continue editing other aspects of your semantic type.
 
 ### <a id="multiple-semantic-types"></a>Multiple Semantic Types For a Column
 Often you may want to assign multiple semantic types to a column.
 For example, you may want to model the `artist` column as the `foaf:name` of a `foaf:Person` and you also want to model it as the `rdfs:label` as the name is an appropriate label for people (it is good practice to define an `rdfs:label` for all classes in your models).
 
-The semantic box dialogue box allows you to define multiple semantic types for a column by selecting multiple checkboxes in the list of semantic type suggestions.
-You need to make on of the semantic types be the primary one by selecting the appropriate radio button in the `Primary` column.
-When you add more semantic types and relationships to your model, Karma will connect the primary semantic types to the other parts of your model.
-The non-primary semantic types will be used in the publishing phase.
-
-The following example shows how you can define `foaf:name` as the primary semantic type for `artist` and `rdfs:label` as a synonym or non-primary semantic type.
-Karma uses the `foaf:name` semantic type for connecting the various pieces of the model into a coherent whole, but your final RDF will also include an `rdfs:label`.
-[[images/multiple-semantic-types.png|center|frame|Multiple semantic types for a column]]
-
-You can click on the `Add synonym semantic type` button to add a new row of semantic types to the table of suggested semantic types.
-This is useful in the unlikely event that you want to define more semantic type synonyms than there are rows in the list of suggestions.
+To do this, you can create a duplicate of the column `artist_copy` and set the semantic type of `artist-copy` as `rdfs:label` of `foaf-Person`.
+Click on `artist` and select `PyTranform`. Enter the name of the column as `artist_copy` and then click `Save`. [[images/artist-py-copy.png|center|frame|Adding duplicate column]]
+This will create a column `artist_copy` with the same value as `artist`. Now, click on `artist_copy`, click `Set Semantic Type` and then select `rdfs:label` of `foaf-Person1`. This creates the following model
+[[images/artist-name-label-model.png|center|frame|Multiple Semantic Types For a Column]]
 
 ### <a id="class-copies"></a>Multiple Columns With the Same Semantic Type
 Sometimes you have a situation where a source contains two columns with the same type of data, but the data in one column refers to different individuals than the data in the other column.
