@@ -30,7 +30,6 @@ We explain each of these in turn:
 * [Multiple semantic types for a column](#multiple-semantic-types)
 * [Multiple columns with the same semantic type](#class-copies)
 * [URIs for classes](#class-uris)
-* [Per-row semantic types](#per-row-semantic-types)
 * [Literal types](#literal-types)
 
 ### <a id="basic-semantic-types"></a>Basic Semantic Types
@@ -74,14 +73,13 @@ It is important for the model to specify that the artist and the sitter are diff
 This is what the indices after the class names are for (e.g., the `1` in `Person1`).
 If the artist is `Person1`, we want the sitter to be a different person, say `Person2`.
 
-Here is the semantic types dialogue that Karma shows when you click on the red circle above `Sitter`:
+Here is the semantic types dialogue that Karma shows when you click on `Set Semantic Type` for `Sitter`:
 [[images/semantic-type-for-person-2.png|center|frame|Semantic types for two People, Person1 and Person2]]
 
-The last two entries are pertinent here.
-One, `foaf:name of arc-ont:Person1` is a suggestion that the `Sitter` column contains a `foaf:name` for `Person1`, the same person that we used to represent the artist.
+`foaf:name of foaf:Person1` is a suggestion that the `Sitter` column contains a `foaf:name` for `Person1`, the same person that we used to represent the artist.
 This is not what we want.
 
-The last entry, `foaf:name of arc-ont:Person2 (add)` suggests that you can add a new person to your model, `Person2`, to represent the sitter.
+The next entry, `foaf:name of foaf:Person2 (add)` suggests that you can add a new person to your model, `Person2`, to represent the sitter.
 This is precisely what we want.
 The following screen shows the resulting model when you select `Person2` for the sitter:
 [[images/artist-sitter-model.png|center|frame|Semantic types for two People, Person1 and Person2]]
@@ -102,46 +100,24 @@ This is especially important when we have multiple datasets that refer to the sa
 For example, we may have an "artworks" dataset that tells us that Alexander Archipenko created the bronze statue titled Concave of Standing Woman, and we may have an "artists" dataset that tell us that he was born in Kiev.
 We want our models to define a unique identifier to Alexander Archipenko so that all the data about him is tied to the same identifier.
 
-In Karma you can assign unique identifiers (URIs) to entities in two ways:
-
-1. Marking a combination of columns as defining keys that identify the entities in a class, or
-1. Explicitly assigning a URI to each entity.
-
-#### Marking Columns as Keys for a Class
-You can mark a column as key for a class by selecting the `Mark as key for the class` option in the semantic type dialogue box.
-In the model, Karma uses an asterisk to the semantic types where the `Mark as key for the class` option is selected.
-[[images/mark-as-key.png|center|frame|Marking a column as key for a class]]
-
-You can mark more than one column as key for the same bubble, and when you do that, Karma will use the combination of all attributes marked as key to construct the URI for the entities in the class.
-
-When you publish the data in RDF, Karma will generate URIs by concatenating the prefix for your dataset, with the class name and the values of each of the cells containing data that you marked as key for the class.
-For example, suppose that the prefix for your dataset is `http://ima.org`, then if you mark `artist` as key for `Person1`, the URI for Alexander Archipenko will be `http://ima.org/Person_Archipenko_Alexander`
-
-Note that the numeric suffix of the class (e.g., the `1` in `Person1`) is used only to label the bubbles in the model of a source, and they have no relationship to the URI and have no meaning across datasets (e.g., `Person1` in the "artworks" dataset is not the same person as `Person1` in the "artists" dataset).
-
-#### Explicitly Assigning URIs
 If you want absolute control over the URIs for entities, you can store them in a column in your dataset and tell Karma to use those URIs for the entities in your class.
-The following screenshot shows our "artworks" dataset transformed to add a column that explicitly provides the URI that we should use for each artist:
+The following screenshot shows our "artworks" dataset transformed using `PyTransform` to add a column that explicitly provides the URI that we should use for each artist:
 [[images/artist-uri-example.png|center|frame|A source with explicit URIs for entities]]
 
-You can tell Karma to use the URIs in column `artist_URI` as the URIs for `Person1` by using the `Advanced Options` in the semantic types dialogue box.
-First, click on `Advanced Options` to ask Karma to show you the advanced options.
-Then, select the `specifies class for node` and enter the name of the bubble for which you want to specify the URI:
+You can tell Karma to use the URIs in column `artist_uri` as the URIs for `Person1` by editing the `uri of Class` option in the semantic types dialogue box.
+Enter the class as `foaf:Person1`:
 [[images/specified-class-for-node-screen.png|center|frame|Explicitly assigning URIs]]
 
-When you click `Submit`, Karma will updates the model.
-The green, dashed arrow labelled `classLink` shows that a column is being used to specify the URI for a class.
-[[images/model-with-class-for-node-link.png|center|frame|Green dashed arrows show the column used to specify the URIs for a class.]]
+When you click `Save`, Karma will updates the model.
+The label `uri` shows that a column is being used to specify the URI for a class.
+[[images/model-with-class-for-node-link.png|center|frame|URI label to specify the URIs for a class.]]
 
-When you publish the data in RDF, Karma will use the URIs you specify in the `contains URI for node` options to define the URIs for your entities.
-For example, the URI for Alexander Archipenko will be `http://ima.org/people/lexander_Archipenko` instead of the automatically generated URI that Karma generates when you use the `Mark as key for class` option.
+When you publish the data in RDF, Karma will use the URIs you specify to define the URIs for your entities.
+For example, the URI for Alexander Archipenko will be `http://ima.org/people/lexander_Archipenko`.
 
 *Note*: if your model has a class for which you don't specify a URI, then Karma will generate a blank node for it. 
 All the data within a single dataset will be self consistent, but there will be now way to cross-reference the entities in that class with entities in the same class in other datasets.
 It makes sense to use blank nodes for classes that you use to group information together, but which don't correspond to an entity in the world.
-
-### <a id="per-row-semantic-types"></a>Per-Row Semantic Types
-*Note*: this advanced option will be documented in a future release of the documentation.
 
 ### <a id="literal-types"></a>Literal Types
 You can explicitly define the types of literals using the `Literal Type` option in the panel for specifying semantic types.
