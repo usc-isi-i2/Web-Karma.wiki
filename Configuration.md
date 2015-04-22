@@ -30,34 +30,28 @@ If you are using MS Windows, then **to be filled in**
 
 ## <a name="karma_home"></a>The `KARMA_USER_HOME` Environment Variable
 
-Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by setting the `KARMA_USER_HOME` environment variable.
+Karma stores all user settings in folder `{user.home}/karma`. You can change this default location by setting the `KARMA_USER_HOME` environment variable or by clicking on it in the footer of Karma UI and then modifying it.
 The `{user.home}/karma` folder contains the following subfolders:
-- `AlignmentGraph`: you can ignore this folder, it is for a new feature we have not released yet.
-- [`CRF_Models`](#crf_models): stores the learned semantic types.
-- `JSON`: you can ignore this folder. It is for a new save as JSON feature.
-- [`UserPrefs`](#user_preferences): file to store your user preferences.
-- `UserUploadedFiles`: a copy of all the files you loaded in Karma from your local disk. You can delete them if you want.
-- `history`: files for internal Karma use.
+- `alignment-graph`: you can ignore this folder, it is for a new feature we have not released yet.
+- `config`: contains properties files to configure Karma, to turn on/off certain Karma features
+- [`models-autosave`](#history_files): contains auto saved Karma models. If Karma crashes for any reason, you can restore your work by applying an auto-saved model
+- `models-graphviz`: is for internal Karma use and can be ignored by a user.
+- `models-json`: is for internal Karma use and can be ignored by user.
 - [`preloaded-ontologies`](#preloaded_ontologies): put here the `owl` and `rdf` files you want Karma to load each time you load the Karma Web page. 
-- `python`: for an upcoming feature that will allow you to define your own Python library.
+- `python`: for defining your own Python library that you can use in your Karma models
+- [`semantic-type-files`](#crf_models): stores the learned semantic types.
+- [`user-preferences`](#user_preferences): file to store your user preferences.
+- `user-uploaded-files`: a copy of all the files you loaded in Karma from your local disk. You can delete them if you want.
 
 All published data (models, rdf) is under karma-web/src/main/webapp/publish folder
 
 
-## <a name="crf_models"></a>Information Karma Learns `CRF_Models`
+## <a name="crf_models"></a>Semantic Information Karma Learns
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in a CRF model file in the `karma-web/src/main/webapp/CRF_Models` subdirectory of your Karma home directory.
-Here is an example:
+Each time you assign a semantic type, Karma stores information about the semantic type in an index in the `semantic-type-files` subdirectory of your Karma home directory.
 
-```shell
-szeke:CRF_Models szekely> pwd
-/Users/szekely/Web-Karma/karma-web/src/main/webapp/CRF_Models
-szeke:CRF_Models szekely> ls
-WSP1_CRFModel.txt
-```
-
-Your CRF model file can grow large and it's OK to remove it if it gets over a megabyte.
+If your index grows extremely large, or if for any reason to wish to reset the learnings, you can delete the folder.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
 Karma will learn from subsequent assignments and start offering suggestions again.
 
@@ -127,34 +121,26 @@ Karma copies the preferences for each workspace from this template file, so you 
 
 
 ## <a name="history_files"></a>Files Where Karma Saves Your Work
-This feature is in transition as of 27 April 2014, and the system is not working as documented here.
-Karma does save the command history here, but there is currently no command to load it again. 
-We are transitioning the command history into the R2RML model file. We expect to have the auto-save feature working in May 2014.
-
 Karma automatically saves a history file containing all the commands you perform in the user interface.
 This is why there is no **Save** button in Karma, it saves your work behind the scenes as you go.
-The history files are stored in the `KARMA_USER_HOME/History` directory.
-Here is an example of of a `History` directory:
+The history files are stored in the `KARMA_USER_HOME/models-autosave` directory.
+Here is an example of of a `models-autosave` directory:
 
 ```shell
 szeke:History szekely> pwd
-/Users/szekely/karma/History
-szeke:History szekely> ls
-WSP1_DMA American Dataset_DMA American Datasetcsv.json		WSP1_crystal-bridges-records_Sheet1.json
-WSP1_DMA-artist-labelscsv.json					WSP1_fis_departmentsdat.json
-WSP1_DMA-artwork-labelscsv.json					WSP1_ima-artworks-demoxml.json
-WSP1_alignment-geonames-saam-jarowinkler-01-07axml.json		WSP1_npg-artist-deathjson.json
+/Users/szekely/karma/models-autosave
+szeke:models-autosave szekely> ls
+WSP1_DMA American Dataset_DMA American Datasetcsv.json-auto-model.ttl		WSP1_crystal-bridges-records_Sheet1.json-auto-model.ttl
+WSP1_DMA-artist-labelscsv.json-auto-model.ttl					WSP1_fis_departmentsdat.json-auto-model.ttl
+WSP1_DMA-artwork-labelscsv.json	-auto-model.ttl				WSP1_ima-artworks-demoxml.json-auto-model.ttl
+WSP1_alignment-geonames-saam-jarowinkler-01-07axml.json-auto-model.ttl		WSP1_npg-artist-deathjson.json-auto-model.ttl
 ```
 
 The file names match the names of the files you load in Karma, and they contain all the state-changing commands that you performed on that file (e.g., publish commands are not in the history).
 You should not edit the content of these files, but you may want to make copies or rename them so that you can preserve the models or transformations you defined for a file.
 If you don't preserve copies of these files, Karma will overwrite them with whatever new commands you perform in the user interface.
 
-Sometimes, things get messed up and Karma keeps crashing when you try to import a file.
-It may be that the history file got corrupted, so renaming it or deleting it may allow you to load a file that worked fine before.
-
-Karma has a `Reset` command that can delete all the history files.
-**Warning:** this is a pretty drastic measure to take so before hitting the `Reset` button try to move some of the history files to other directories.
+If Karma crashes for any reason, you can restore your state by loading the dataset again and applying the auto saved model.
 
 
 ## <a name="published_files"></a>Locations of Files Karma Publishes 
