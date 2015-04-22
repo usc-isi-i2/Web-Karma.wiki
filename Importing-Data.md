@@ -1,15 +1,15 @@
-Karma allows you to import data from a variety of sources using the buttons at the top of the Karma screen.
+Karma allows you to import data from a variety of sources using the menu at the top of the Karma screen.
 [[images/import-screen.png|center|frame|Command to import data]]
 
 You can import data from
-* [Databases](#databases) using `Import Database Table`
-* [Files](#files) using `Import File ...`
+* [Databases](#databases) using `Import -> Database Table` and `Import -> Using SQL`
+* [Files](#files) using `Import -> From File ...`
   * [CSV and other delimited text files](#text-files) 
   * [JSON and XML](#xml-json)
   * [MS Excel](#excel)
   * [Ontologies](#ontology)
 * [Web APIs](#web-apis) directly from a Karma worksheet
-* [Specialized Services](#special-services) using `Import from Service`
+* [Specialized Services](#special-services) using `Import -> From Service`
 
 ## <a id="databases"></a>Importing Data from Databases
 
@@ -17,7 +17,7 @@ Karma can import data from relational databases (MySQL, SQL Server, Oracle and P
 When Karma imports data from a relational database it will load the first *1000* rows only.
 You can work with this sample of data to define and save a script that you can use later in batch mode (see [[Batch Mode]]).
 
-When you click the `Import Database Table` button, Karma shows a dialogue like the one below.
+When you click the `Import -> Database Table` button, Karma shows a dialogue like the one below.
 [[images/import-database-screen-1.png|center|frame|View available tables]]
 First, fill in the appropriate parameters to connect to your database and click the `OK` button.
 Then Karma will show you panel to browse the tables in your database where you can do the following:
