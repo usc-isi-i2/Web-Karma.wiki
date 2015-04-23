@@ -32,7 +32,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcetype CSV \
 --filepath \"/files/data/wikipedia.csv\" \
 --delimiter TAB \
---textqualifier \"\\\"\" \
+--textqualifier '\\\"' \
 --headerindex 1 \
 --dataindex 2 \
 --modelfilepath \"/files/models/model-wikipedia.ttl\" \
