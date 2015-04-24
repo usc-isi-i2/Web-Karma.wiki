@@ -35,6 +35,24 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --jsonoutputfile wikipedia.json" -Dexec.classpathScope=compile
 ```
 
+For a CSV file, you can specify additional parameters, such as the delimiter, text qualifier, header start index and the data start index. Example invocation for a JSON file with tab as delimiter and quotes as qualifier:
+
+Example invocation for a CSV file:
+```	
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype CSV \
+--filepath \"/files/data/wikipedia.csv\" \
+--delimiter TAB \
+--textqualifier '\\\"' \
+--headerindex 1 \
+--dataindex 2 \
+--modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--sourcename wikipedia \
+--outputfile wikipedia-rdf.n3 \
+--contextfile wiki-context.json \
+--root \"http://schema.org/Document1\"
+--jsonoutputfile wikipedia.json" -Dexec.classpathScope=compile
+```
 To generate JSON-LD of a database table, go to the karma-offline subdirectory of Karma and run the following command from terminal:
 ```
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
