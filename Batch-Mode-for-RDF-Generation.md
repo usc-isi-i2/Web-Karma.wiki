@@ -97,14 +97,14 @@ java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.
 ```
 
 ### Using Selection Feature in Offline Mode
-If the model requires a selection, the selection name 'DEFAULT_TEST 'needs to be passed as a command line argument ```--selectionName``` to the OfflineRDFGenerator. This makes it possible to execute the same model with or without selection in offline mode.
+If the model requires a selection, the selection name 'DEFAULT_TEST 'needs to be passed as a command line argument ```--selection``` to the OfflineRDFGenerator. This makes it possible to execute the same model with or without selection in offline mode.
 Example invocation:
 ```	
 mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
 --sourcetype JSON \
 --filepath \"/files/data/wikipedia.json\" \
 --modelfilepath \"/files/models/model-wikipedia.ttl\" \
---selectionName \"DEFAULT_TEST\" \
+--selection \"DEFAULT_TEST\" \
 --sourcename wikipedia \
 --outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
