@@ -16,6 +16,8 @@
 
 [[Batch Mode]]
 
+[[Working with JSON-LD]]
+
 [[Karma As A Service]]
 
 [[Auxiliary Services]]
