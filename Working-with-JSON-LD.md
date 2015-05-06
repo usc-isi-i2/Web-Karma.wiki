@@ -5,9 +5,11 @@
 
 ## Loading JSON-LD into Elastic Search
 
-   a. Change directory to ```<DIG-ES>/types/webpage/scripts```
+   a. git clone https://github.com/usc-isi-i2/dig-elasticsearch.git
+
+   b. Change directory to ```types/webpage/scripts```
    
-   b. Type ```python loadDataElasticSearch.py -h```. This will provide help for the script as below
+   c. Type ```python loadDataElasticSearch.py -h```. This will provide help for the script as below
    ```
    usage: loadDataElasticSearch.py [-h] [-hostname HOSTNAME] [-port PORT]
                                    [-mappingFilePath MAPPINGFILEPATH] dataFileType
@@ -33,7 +35,7 @@
     python loadDataElasticSearch.py <filepath> <index-name> WebPage
     
 
-If you don't have Elastic Search please download it from XXXX and follow the installation instructions.
+If you don't have Elastic Search please download it from https://www.elastic.co/products/elasticsearch and follow the installation instructions.
 
 Point to dig-elasticsearch
 
