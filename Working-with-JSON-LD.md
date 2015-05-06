@@ -29,7 +29,7 @@
       -mappingFilePath MAPPINGFILEPATH mapping/setting file for the index
    ```
 
-  Execute:
+   d. Execute:
 
     
     python loadDataElasticSearch.py <filepath> <index-name> WebPage
@@ -37,5 +37,5 @@
 
 If you don't have Elastic Search please download it from https://www.elastic.co/products/elasticsearch and follow the installation instructions.
 
-Point to dig-elasticsearch
+
 
