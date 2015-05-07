@@ -4,3 +4,4 @@ The Batch mode is meant for bulk use and can handle very large datasets. It can 
 
 [[Batch Mode for JSON-LD Generation]]
 
+[[Batch Mode for Processing Large CSV Files]]
