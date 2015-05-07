@@ -3,7 +3,7 @@
 
    a. Download and install jq from http://stedolan.github.io/jq/
 
-   b. To convert JSON Array to one json object per line
+   b. To convert JSON Array to one json object per line from command line
 
 ``` sh
    jq ".[]" -c <filepath> > <outputfilepath>
