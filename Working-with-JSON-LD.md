@@ -1,6 +1,14 @@
 
 ## Converting JSON-LD to One Object Per Line
 
+   a. Download and install jq from http://stedolan.github.io/jq/
+
+   b. To convert JSON Array to one json object per line
+
+``` sh
+   jq ".[]" -c <filepath> > <outputfilepath>
+```
+
 ## Merging JSON-LD Files
 
 ## Loading JSON-LD into Elastic Search
