@@ -9,6 +9,10 @@
 ```
 
 ## Merging JSON-LD Files
+Sometimes you model multiple sources and produce multiple JSON-LD files, and then you want to merge the JSON-LD files into a single file. There are two cases:
+* __Reducing__: this involves combining top-level JSON-LD objects by URI. 
+The reducer is smart so it first combines objects at the top level, and then proceeds recursively to combine objects at all levels of the tree.
+* __Joining__: Need to provide an example. 
 
 ## Loading JSON-LD into Elastic Search
 
