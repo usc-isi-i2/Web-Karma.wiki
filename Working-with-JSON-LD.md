@@ -51,7 +51,18 @@ export HADOOP_CLIENT_OPTS=-Xmx4196m
 ```
 
 #### Download and setup `hive-join-example`
-Download [hive-join-example.zip](scripts/hive-join-example.zip) and unpack the file.
+Download [hive-join-example.zip](scripts/hive-join-example.zip) and unpack the file, which will create a folder with the following files:
+```
+szeke (2):hive-join-example szekely> ls -1
+derby.log
+lib
+merged
+metastore_db
+scripts
+source
+target
+szeke (2):hive-join-example szekely> 
+```
 
 #### Run the `do-verything.sh` script
 
