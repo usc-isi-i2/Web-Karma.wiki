@@ -50,6 +50,10 @@ export HADOOP_HEAPSIZE=4096
 export HADOOP_CLIENT_OPTS=-Xmx4196m
 ```
 
+#### Download and setup `hive-join-example`
+
+
+#### Run the `do-verything.sh` script
 
 ## Loading JSON-LD into Elastic Search
 
