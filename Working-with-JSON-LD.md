@@ -64,7 +64,7 @@ target
 szeke (2):hive-join-example szekely> 
 ```
 
-#### Run the `do-verything.sh` script
+#### Run the `do-everything.sh` script
 
 ## Loading JSON-LD into Elastic Search
 
