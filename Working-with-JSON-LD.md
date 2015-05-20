@@ -14,6 +14,13 @@ Sometimes you model multiple sources and produce multiple JSON-LD files, and the
 The reducer is smart so it first combines objects at the top level, and then proceeds recursively to combine objects at all levels of the tree.
 * __Joining__: Need to provide an example. 
 
+### Reducing JSON-LD
+
+
+### Joining JSON-LD
+
+
+
 ## Loading JSON-LD into Elastic Search
 
 1. git clone https://github.com/usc-isi-i2/dig-elasticsearch.git
