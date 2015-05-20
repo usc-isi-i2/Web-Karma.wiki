@@ -27,7 +27,17 @@ To do joins of JSON-LD files you need to set up Hadoop and Hive on your machine,
 http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.6.0/hadoop-2.6.0.tar.gz
 http://www.apache.org/dyn/closer.cgi/hive/
 ```
-
+After you download the files, unpack them then copy them to a safe place. 
+My recommendation on a Mac is that you put them in `/usr/local`.
+My setup looks as follows:
+```
+szeke (2):local szekely> pwd
+/usr/local
+szeke (2):local szekely> ls -1
+apache-hive-1.1.0-bin
+hadoop-2.6.0
+# and many other files
+```
 
 ## Loading JSON-LD into Elastic Search
 
