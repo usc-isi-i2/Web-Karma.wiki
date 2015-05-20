@@ -39,6 +39,18 @@ hadoop-2.6.0
 # and many other files
 ```
 
+To make things convenient, I put the following in my `~/.profile`, which makes it convenient to run the hive command later.
+```
+# For HIVE
+export HADOOP_HOME=/usr/local/hadoop-2.6.0
+export HIVE_HOME=/usr/local/apache-hive-1.1.0-bin
+export PATH=${HIVE_HOME}/bin:$PATH
+
+export HADOOP_HEAPSIZE=4096
+export HADOOP_CLIENT_OPTS=-Xmx4196m
+```
+
+
 ## Loading JSON-LD into Elastic Search
 
 1. git clone https://github.com/usc-isi-i2/dig-elasticsearch.git
