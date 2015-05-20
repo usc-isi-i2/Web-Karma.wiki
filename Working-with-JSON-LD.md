@@ -51,7 +51,7 @@ export HADOOP_CLIENT_OPTS=-Xmx4196m
 ```
 
 #### Download and setup `hive-join-example`
-Download XXX and unpack the file.
+Download [hive-join-example.zip](scripts/hive-join-example.zip) and unpack the file.
 
 #### Run the `do-verything.sh` script
 
