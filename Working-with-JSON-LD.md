@@ -19,6 +19,14 @@ The reducer is smart so it first combines objects at the top level, and then pro
 
 ### Joining JSON-LD
 
+To do joins of JSON-LD files you need to set up Hadoop and Hive on your machine, and then you run a script to join your files.
+
+#### Hadoop and Hive Setup
+
+```
+http://www.apache.org/dyn/closer.cgi/hadoop/common/hadoop-2.6.0/hadoop-2.6.0.tar.gz
+http://www.apache.org/dyn/closer.cgi/hive/
+```
 
 
 ## Loading JSON-LD into Elastic Search
