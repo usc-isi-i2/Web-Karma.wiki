@@ -1,9 +1,8 @@
 
 ## Converting JSON-LD to One Object Per Line
 
-   a. Download and install jq from http://stedolan.github.io/jq/
-
-   b. To convert JSON Array to one json object per line from command line
+1. Download and install jq from http://stedolan.github.io/jq/
+1. To convert JSON Array to one json object per line from command line
 
 ``` sh
    jq ".[]" -c <filepath> > <outputfilepath>
@@ -13,12 +12,10 @@
 
 ## Loading JSON-LD into Elastic Search
 
-   a. git clone https://github.com/usc-isi-i2/dig-elasticsearch.git
-
-   b. Change directory to ```types/webpage/scripts```
-   
-   c. Type ```python loadDataElasticSearch.py -h```. This will provide help for the script as below
-   ```
+1. git clone https://github.com/usc-isi-i2/dig-elasticsearch.git
+1. Change directory to ```types/webpage/scripts```
+1. Type ```python loadDataElasticSearch.py -h```. This will provide help for the script as below
+```
    usage: loadDataElasticSearch.py [-h] [-hostname HOSTNAME] [-port PORT]
                                    [-mappingFilePath MAPPINGFILEPATH] dataFileType
                                 filepath indexname doctype
@@ -35,7 +32,7 @@
       -hostname HOSTNAME               Elastic Search Server hostname, defaults to 'localhost'
       -port PORT                       Elastic Search Server port,defaults to 9200
       -mappingFilePath MAPPINGFILEPATH mapping/setting file for the index
-   ```
+```
 
    d. Execute:
 
