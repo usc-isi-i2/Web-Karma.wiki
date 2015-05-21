@@ -64,6 +64,28 @@ target
 szeke (2):hive-join-example szekely> 
 ```
 
+##### Build karma-mr-0.0.1-SNAPSHOT-shaded.jar
+You need to create `karma-mr-0.0.1-SNAPSHOT-shaded.jar` using the following command:
+```
+Command to build it goes here.
+```
+Once you have `karma-mr-0.0.1-SNAPSHOT-shaded.jar`, copy it to the `lib` folder of your `hive-join-example`.
+
+##### Define the target
+The target is the file that will receive the JSON objects from the source.
+The target is a text file that contains one JSON object per line. 
+If you are starting with a file that contains a JSON array of objects, you first need to convert it to one JSON object per line (see Converting JSON-LD to One Object Per Line in this page).
+
+Once you have your target file, move it to the `target` folder.
+
+> Make sure that your `target` folder only has the files you want to join into as hive will use all the files you have there.
+
+##### Define the source
+The source is the file that contains the JSON objects that you want to insert into the target.
+Like the target, the source must be a text file that contains one JSON object per line.
+
+Move your source files into the `source` folder.
+
 #### Run the `do-everything.sh` script
 
 ## Loading JSON-LD into Elastic Search
