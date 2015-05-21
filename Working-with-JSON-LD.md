@@ -86,7 +86,15 @@ Like the target, the source must be a text file that contains one JSON object pe
 
 Move your source files into the `source` folder.
 
+##### Define `JSON_PATH_TO_MERGE`
+
+##### Define `JSON_PATH_FOR_MERGE_URIS`
+
+##### Define `ATID`
+
 #### Run the `do-everything.sh` script
+
+Explain how to run and where the results will be.
 
 ## Loading JSON-LD into Elastic Search
 
