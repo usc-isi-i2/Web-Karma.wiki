@@ -6,6 +6,6 @@ To convert data in a JSON array format to sequence files, use [Karma-MR](https:/
 
     mvn clean install
 
-    cd karma-mr
+    cd Web-Karma/karma-mr
 
     mvn exec:java -Dexec.mainClass="edu.isi.karma.mapreduce.function.CreateSequenceFile" -Dexec.args="--filepath <jsonFile> --outputpath <directory> --usekey false"
