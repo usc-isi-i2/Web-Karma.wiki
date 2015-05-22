@@ -18,6 +18,8 @@
 
 [[Working with JSON-LD]]
 
+[[Working with Karma using Map/Reduce]]
+
 [[Karma As A Service]]
 
 [[Auxiliary Services]]
