@@ -65,10 +65,11 @@ szeke (2):hive-join-example szekely>
 ```
 
 ##### Build karma-mr-0.0.1-SNAPSHOT-shaded.jar
-You need to create `karma-mr-0.0.1-SNAPSHOT-shaded.jar` using the following command:
+You need to create `karma-mr-0.0.1-SNAPSHOT-shaded.jar` using the following command in your Web-Karma directory:
 ```
-Command to build it goes here.
+mvn package -P shaded,cloudera
 ```
+'karma-mr-0.0.1-SNAPSHOT-shaded.jar' is created in 'Web-Karma/karma-mr/target'.
 Once you have `karma-mr-0.0.1-SNAPSHOT-shaded.jar`, copy it to the `lib` folder of your `hive-join-example`.
 
 ##### Define the target
