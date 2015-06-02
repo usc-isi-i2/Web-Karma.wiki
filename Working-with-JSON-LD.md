@@ -69,7 +69,7 @@ You need to create `karma-mr-0.0.1-SNAPSHOT-shaded.jar` using the following comm
 ```
 mvn package -P shaded,cloudera
 ```
-'karma-mr-0.0.1-SNAPSHOT-shaded.jar' is created in 'Web-Karma/karma-mr/target'.
+`karma-mr-0.0.1-SNAPSHOT-shaded.jar` is created in `Web-Karma/karma-mr/target`.
 Once you have `karma-mr-0.0.1-SNAPSHOT-shaded.jar`, copy it to the `lib` folder of your `hive-join-example`.
 
 ##### Define the target
