@@ -2,7 +2,7 @@ Karma can be used in a batch mode to generate JSON-LD for large datasets. This c
 
 ## OfflineRDFGenerator 
 
-This is a command line utility to load a model and a source, and then generate RDF and JSON-LD. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.  Karma home setting (KARMA_USER_HOME) should be set appropriately: see [https://github.com/usc-isi-i2/Web-Karma/wiki/Configuration#karma_home]
+This is a command line utility to load a model and a source, and then generate RDF and JSON-LD. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.  Karma home setting (KARMA_USER_HOME) should be set appropriately: see [https://github.com/usc-isi-i2/Web-Karma/wiki/Configuration](#karma_home)
 
 ### Using maven to run batch mode
 To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
