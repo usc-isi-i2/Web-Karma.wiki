@@ -108,6 +108,20 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcename wikipedia \
 --outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
 ```
+### Using encoding feature in Offline Mode
+If Karma cannot accurately detect the encoding, the user must specify it using the ```--encoding``` option.
+Example invocation:
+```	
+mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+--sourcetype JSON \
+--filepath \"/files/data/wikipedia.json\" \
+--modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--selection \"DEFAULT_TEST\" \
+--sourcename wikipedia \
+--encoding \"UTF-8\" \
+--outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
+```
+
 
 ## GenericRDFGenerator
 
