@@ -16,13 +16,13 @@ Configuration topics:
 ## <a name="maven_opts"></a>Amount of Memory Karma Can Use
 
 If you want to use Karma with files containing thousands of rows or ontologies containing hundreds of classes and properties, then you need to increase the amount of memory allocated to Karma.
-To do so, you need to define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m`
+To do so, you need to define the `MAVEN_OPTS` environment variable and set it to a value larger than `Xmx1024m` and `XX:MaxPermSize` larger than `128m`
 
 If you are using `bash` (e.g., on the Mac), put the following in the `.profile` file found in your home directory. The example shows how to give Karma 4GB of memory. 
 BTW, you can also put in your .profile a convenient alias to invoke Karma by typing `karma`
 : 
 ```shell
-export MAVEN_OPTS=-Xmx4096m
+export MAVEN_OPTS="-Xmx4096m -XX:MaxPermSize=128m"
 alias karma="cd ~/Web-Karma/karma-web;mvn jetty:run" 
 ```
 
