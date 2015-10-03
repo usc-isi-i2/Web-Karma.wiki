@@ -13,4 +13,4 @@ The normal Karma workflow:
 1. Model it so the system understands your data [[Modeling Data]]
 1. Get additional help to work with geospatial data [[Working with Geospatial Data]]
 1. Publish it in the structure appropriate for your analysis [[Publishing Data]]
-1. Automate the process so you can ran it repeatedly in large datasets [[Batch Mode]]
+1. Automate the process so you can run it repeatedly in large datasets [[Batch Mode]]
