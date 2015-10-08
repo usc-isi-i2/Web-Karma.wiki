@@ -31,7 +31,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcename wikipedia \
 --outputfile wikipedia-rdf.n3 \
 --contextfile wiki-context.json \
---root \"http://schema.org/Document1\"
+--root \"http://schema.org/Document1\" \
 --jsonoutputfile wikipedia.json" -Dexec.classpathScope=compile
 ```
 
@@ -50,7 +50,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --sourcename wikipedia \
 --outputfile wikipedia-rdf.n3 \
 --contextfile wiki-context.json \
---root \"http://schema.org/Document1\"
+--root \"http://schema.org/Document1\" \
 --jsonoutputfile wikipedia.json" -Dexec.classpathScope=compile
 ```
 To generate JSON-LD of a database table, go to the karma-offline subdirectory of Karma and run the following command from terminal:
@@ -84,7 +84,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --modelfilepath \"/files/models/db-r2rml-model.ttl\" \
 --outputfile db-rdf.n3 \
 --contextfile db-context.json \
---root \"http://schema.org/Person1\"
+--root \"http://schema.org/Person1\" \
 --jsonoutputfile db.json" -Dexec.classpathScope=compile
 ```
 ### Using self-container JAR to run Batch Mode
@@ -129,7 +129,7 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --modelfilepath \"/files/models/db-r2rml-model.ttl\" \
 --outputfile db-rdf.n3 \
 --contextfile db-context.json \
---root \"http://schema.org/Person1\"
+--root \"http://schema.org/Person1\" \
 --sourcename wikipedia \
 --selection \"DEFAULT_TEST\" \
 --jsonoutputfile db.json" -Dexec.classpathScope=compile
