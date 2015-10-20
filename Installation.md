@@ -7,6 +7,7 @@ Topics:
 * [Compiling in Offline Mode](#compiling-and-installing-karma-in-offline-mode)
 * [Running Karma](#running-karma)
 * [Warnings](#are-the-warnings-normal)
+* [Running Karma in Vagrant(Currently available in development branch only)](#running-karma-in-vagrant)
 
 ## System Requirements
 
@@ -220,3 +221,15 @@ The following warning is also normal:
     2013-05-13 23:31:19.202:INFO:oejpw.PlusConfiguration:No Transaction manager found - if your webapp requires one, please configure one.
 
 If things go wrong, check the [Troubleshooting Page](https://github.com/InformationIntegrationGroup/Web-Karma/wiki/Troubleshooting)
+
+## Running Karma in Vagrant
+
+###Prerequisites:
+Install vagrant - http://www.vagrantup.com/downloads
+
+###Instructions to run karma:
+ 1. ```cd Web-Karma/vagrant```
+ 2. ```vagrant up```
+ 3. Open localhost:8080 in a browser
+
+The karma folder in Web-Karma/vagrant is set as KARMA_HOME. To use a custom karma home, copy your karma folder to Web-Karma/vagrant.
