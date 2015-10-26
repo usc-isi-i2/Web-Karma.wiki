@@ -1,6 +1,6 @@
-## Running Karma in Vagrant
+# Running Karma in Vagrant
 
-###Prerequisites:
+## Prerequisites:
 Install vagrant - http://www.vagrantup.com/downloads
 
 ###Instructions to run karma:
