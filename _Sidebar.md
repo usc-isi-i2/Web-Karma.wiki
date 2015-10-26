@@ -1,6 +1,8 @@
 [[Home]]
 
-[[Installation]]
+[[Installation: Source Code]]
+
+[[Installation: Virtual Box]]
 
 [[Configuration]]
 
