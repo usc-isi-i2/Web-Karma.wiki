@@ -7,17 +7,15 @@ For those users who do not want to build Karma from source code, we have vagrant
 
 ### Running vagrant and karma:
  1. If you are on a Mac or Linux machine, open a Terminal. For Windows, open Command Prompt.
- 2. Navigate to your home directory, lets call it $HOME.The following steps will create a directory called **Web-Karma** in your home directory. 
- 3. Type the commands until Step 6 in your Terminal or Command Prompt;  
+ 1. Navigate to your home directory, lets call it $HOME.The following steps will create a directory called **Web-Karma** in your home directory. 
+ 1. Type the commands until Step 6 in your Terminal or Command Prompt;  
 ```git clone https://github.com/usc-isi-i2/Web-Karma.git```  
 This will create a directory called **Web-Karma**
- 2. ```cd Web-Karma/vagrant```  
+ 1. ```cd Web-Karma/vagrant```  
 Navigate to the folder **vagrant**   
- 3. ```git checkout development```   
-As vagrant is currently available in development branch only, this will checkout the development branch of the Github repository.  
- 4. ```vagrant up```  
+ 1. ```vagrant up```  
 This will boot the Virtual Machine, compile Karma and bring up the web server for Karma. For the first this step takes about 5-10 minutes to set the virtual machine.  
- 5. After you see a message like   
+ 1. After you see a message like   
 ```...
    ==> default: Initialized empty Git repository in /home/vagrant/Web-Karma/.git/
    ==> default: Running provisioner: shell...
