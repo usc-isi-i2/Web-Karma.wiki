@@ -5,6 +5,15 @@ For those users who do not want to build Karma from source code, we have vagrant
    Select the download package according to your Operating System and install vagrant.
 2. Download and Install Virtual Box - **vagrant** can work with a variety of virtual machine providers, for example:                Virtual Box. Download and install the Virtual Box version according to your operating system from - https://www.virtualbox.org/wiki/Downloads  
 
+Notes:
+Since the Guest OS is behind a NAT, we set the SPARK_LOCAL_IP using the tun0 interface as the IP address.  This is done in the spark-env.sh file
+
+Please make sure that vbguest is installed (https://github.com/dotless-de/vagrant-vbguest/).  It helps keep the VirtuaalBoxGuestAdditions up to date, install on the cmd line:
+```
+vagrant plugin install vagrant-vbguest
+```
+When starting this on Linux, do not use your distribution's Vagrant package to install vagrant. Install from https://www.vagrantup.com to ensure you're using the latest version of Vagrant. Using old versions of Vagrant will result in errors.
+
 ### Running vagrant and karma:
  1. If you are on a Mac or Linux machine, open a Terminal. For Windows, open Command Prompt.
  1. Navigate to your home directory, lets call it $HOME.The following steps will create a directory called **Web-Karma** in your home directory. 
