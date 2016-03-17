@@ -1,7 +1,7 @@
 ## Running Karma in Vagrant
 For those users who do not want to build Karma from source code, we have vagrant - Running Karma in a virtual box.   
 ### Prerequisites:
-1. Download and Install vagrant - http://www.vagrantup.com/downloads  
+1. Download and Install vagrant - https://www.vagrantup.com/downloads.html
    Select the download package according to your Operating System and install vagrant.
 2. Download and Install Virtual Box - **vagrant** can work with a variety of virtual machine providers, for example:                Virtual Box. Download and install the Virtual Box version according to your operating system from - https://www.virtualbox.org/wiki/Downloads  
 
