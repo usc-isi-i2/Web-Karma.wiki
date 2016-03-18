@@ -39,7 +39,8 @@ The `{user.home}/karma` folder contains the following subfolders:
 - `models-json`: is for internal Karma use and can be ignored by user.
 - [`preloaded-ontologies`](#preloaded_ontologies): put here the `owl` and `rdf` files you want Karma to load each time you load the Karma Web page. 
 - `python`: for defining your own Python library that you can use in your Karma models
-- [`semantic-type-files`](#crf_models): stores the learned semantic types.
+- [`numeric-semantic-type-files`](#crf_models): stores the learned semantic types for numeric datatypes.
+- [`textual-semantic-type-files`](#crf_models): stores the learned semantic types for string datatypes.
 - [`user-preferences`](#user_preferences): file to store your user preferences.
 - `user-uploaded-files`: a copy of all the files you loaded in Karma from your local disk. You can delete them if you want.
 
@@ -49,7 +50,7 @@ All published data (models, rdf) is under karma-web/src/main/webapp/publish fold
 ## <a name="crf_models"></a>Semantic Information Karma Learns
 
 Karma includes a component that learns to assign semantic types to columns of data.
-Each time you assign a semantic type, Karma stores information about the semantic type in an index in the `semantic-type-files` subdirectory of your Karma home directory.
+Each time you assign a semantic type, Karma stores information about the semantic type in an index in the `numeric-semantic-type-files` or `textual-semantic-type-files` subdirectory of your Karma home directory.
 
 If your index grows extremely large, or if for any reason to wish to reset the learnings, you can delete the folder.
 If you do, Karma will stop offering you suggestions when you assign semantic types.
