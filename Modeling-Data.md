@@ -72,9 +72,6 @@ This will create a column `artist_copy` with the same value as `artist`. Now, cl
 [[images/artist-name-label-model.png|center|frame|Multiple Semantic Types For a Column]]
 
 ### <a id="class-copies"></a>Multiple Columns With the Same Semantic Type
-sitter-assigned.png
-
-
 
 Sometimes you have a situation where a source contains two columns with the same type of data, but the data in one column refers to different individuals than the data in the other column.
 For example, consider the following dataset containing data about artworks.
