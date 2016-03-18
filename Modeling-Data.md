@@ -21,6 +21,7 @@ Karma is ontology agnostic, so you can use whatever ontology you want to model y
 To specify a semantic type, mouse over the red dot on top of the column heading. A `Suggest` button appears. Click on the `Suggest` button. It shows all recommendations available for the column.
 [[images/specify-semantic-type-1.png|center|frame|A source with an empty model]]
 Click on the checkbox next to the correct semantic type. If none of the suggestions are correct, you can click on the link label of the `Empty` semantic type and change it first, followed by clicking on the `Empty` node and changing the node.
+
 [[images/empty-link.png|center|frame|Empty Link]]
 
 Semantic types can be specified in several different ways and can combine multiple pieces of information.
@@ -45,7 +46,11 @@ Karma updates the model to show your semantic type assignment:
 
 ### <a id="edit-semantic-type"></a>Editing Suggestions
 Sometimes, the suggested semantic types are not exactly what you want.
-In these cases, you can click on the `Empty` semantic type and change the class, followed by clicking on the `label` link and changing it. [[images/empty-link.png|center|frame|Empty Link]]. The modification can be done in any order.
+In these cases, you can click on the `Empty` semantic type and change the class, followed by clicking on the `label` link and changing it. 
+
+[[images/empty-link.png|center|frame|Empty Link]]. 
+The modification can be done in any order.
+
 [[images/change-class.png|left|frame|Change Class]] [[images/change-link.png|center|frame|Change Link]]
 
 
