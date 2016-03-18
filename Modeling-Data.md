@@ -18,9 +18,10 @@ We can do this by mapping the `artist` column to the `foaf:name` of a `foaf:Pers
 (`foaf` is a popular ontology for modeling data about people http://xmlns.com/foaf/spec/).
 Karma is ontology agnostic, so you can use whatever ontology you want to model your data.
 
-To specify a semantic type click on the column headings. A dropdown menu appears. Select `Set Semantic Type`.
-Clicking on `Set Semantic Type` for `artist` shows a panel such as the following.
+To specify a semantic type, mouse over the red dot on top of the column heading. A `Suggest` button appears. Click on the `Suggest` button. It shows all recommendations available for the column.
 [[images/specify-semantic-type-1.png|center|frame|A source with an empty model]]
+Click on the checkbox next to the correct semantic type. If none of the suggestions are correct, you can click on the link label of the `Empty` semantic type and change it first, followed by clicking on the `Empty` node and changing the node.
+[[images/empty-link.png|center|frame|Empty Link]]
 
 Semantic types can be specified in several different ways and can combine multiple pieces of information.
 We explain each of these in turn:
@@ -35,7 +36,7 @@ We explain each of these in turn:
 ### <a id="basic-semantic-types"></a>Basic Semantic Types
 The most common way of constructing a semantic type is to define it based on a property and a class in your ontology.
 When you use Karma on multiple data sources related to the same domain (e.g., several data sources with data about museums), Karma will learn the semantic types you assign to data, and offer them as suggestions.
-[[images/semantic-type-suggestions.png|center|frame|Semantic type suggestions]]
+[[images/specify-semantic-type-1.png|center|frame|Semantic type suggestions]]
 
 In this example, we had been using Karma to model several museum sources so Karma shows the top-ranked suggestions for the semantic type for the `artist` column.
 Click on the check box to select `foaf:name of foaf.Person1` and click submit to assign it.
@@ -44,14 +45,16 @@ Karma updates the model to show your semantic type assignment:
 
 ### <a id="edit-semantic-type"></a>Editing Suggestions
 Sometimes, the suggested semantic types are not exactly what you want.
-In these cases, you can can click on the small `Edit` buttons on the right to edit any of the semantic types.
-For example, you can click on the first `Edit` button to edit the first `foaf:name` suggestion:
-[[images/edit-semantic-type.png|center|frame|Editing a semantic type]]
+In these cases, you can click on the `Empty` semantic type and change the class, followed by clicking on the `label` link and changing it. [[images/empty-link.png|center|frame|Empty Link]]. The modification can be done in any order.
+[[images/change-class.png|left|frame|Change Class]] [[images/change-link.png|center|frame|Change Link]]
 
-You can type-in the name of a data property or a class name in the appropriate box. 
-Karma provides the list of all classes and properties in the listboxes and you can select them to select the required class and property.
-Karma also offers type-in completion to narrow the results in the listboxes. The `green` results are the narrowed down results. If no results are found, Karma rejects the input and shows the entire list, which will be in the default black color.
-[[images/semantic-type-completion.png|center|frame|Editing a semantic type]]
+
+The empty nodes can also be dragged and dropped into existing nodes to modify the links and then you can click on the link to change it.
+[[images/suggest-drag-drop.png|center|frame|Drag Drop a suggestion]]
+
+Karma provides the list of all classes and properties in the dialogs and you can select them to select the required class and property for the node and the link
+Karma also offers type-in completion to narrow the results.
+[[images/link-search-filter.png|center|frame|Search filter]]
 
 ### <a id="multiple-semantic-types"></a>Multiple Semantic Types For a Column
 Often you may want to assign multiple semantic types to a column.
@@ -59,10 +62,15 @@ For example, you may want to model the `artist` column as the `foaf:name` of a `
 
 To do this, you can create a duplicate of the column `artist_copy` and set the semantic type of `artist-copy` as `rdfs:label` of `foaf-Person`.
 Click on `artist` and select `PyTranform`. Enter the name of the column as `artist_copy` and then click `Save`. [[images/artist-py-copy.png|center|frame|Adding duplicate column]]
-This will create a column `artist_copy` with the same value as `artist`. Now, click on `artist_copy`, click `Set Semantic Type` and then select `rdfs:label` of `foaf-Person1`. This creates the following model
+This will create a column `artist_copy` with the same value as `artist`. Now, click on 'Suggest` button when you mouse over the red dot for `artist_copy`. It shows the following suggestions:
+[[images/artist-copy.png|center|frame|Multiple Semantic Types For a Column]]. Click on the `name` of the link from `Person1` to `artist_copy` and change it to `rdfs:label`. This is what the model looks like:
 [[images/artist-name-label-model.png|center|frame|Multiple Semantic Types For a Column]]
 
 ### <a id="class-copies"></a>Multiple Columns With the Same Semantic Type
+sitter-assigned.png
+
+
+
 Sometimes you have a situation where a source contains two columns with the same type of data, but the data in one column refers to different individuals than the data in the other column.
 For example, consider the following dataset containing data about artworks.
 The `Artist` column contains the name of the creator of the artwork so we modeled it as the `name` of a `foaf:Person` (Karma does not show the prefixes).
@@ -73,14 +81,16 @@ It is important for the model to specify that the artist and the sitter are diff
 This is what the indices after the class names are for (e.g., the `1` in `Person1`).
 If the artist is `Person1`, we want the sitter to be a different person, say `Person2`.
 
-Here is the semantic types dialogue that Karma shows when you click on `Set Semantic Type` for `Sitter`:
-[[images/semantic-type-for-person-2.png|center|frame|Semantic types for two People, Person1 and Person2]]
+To do this, click on `Person1` and from the options shows on the left, select `Duplicate Node`. This creates a floating `Person2` node. Now click on the `Suggest` button as you mouse over `Sitter` to see the semantic suggestions for sitter. 
+[[images/sitter-suggestions.png|center|frame|Semantic types for two People, Person1 and Person2]]
 
-`foaf:name of foaf:Person1` is a suggestion that the `Sitter` column contains a `foaf:name` for `Person1`, the same person that we used to represent the artist.
-This is not what we want.
+Drag the Empty Node and drop it to `Person2`. This creates sitter as a `label` of `Person2`.
+[[images/sitter-drag-drop.png|center|frame|Drag sitter link to Person2]]
+Now click on the `label` link and select `foaf:name`.
+[[images/sitter-change-link.png|center|frame|Sitter Change Link]]. 
+This is how the semantic type for sitter finally looks like:
+[[images/sitter-final.png|center|frame|Sitter final]]. 
 
-The next entry, `foaf:name of foaf:Person2 (add)` suggests that you can add a new person to your model, `Person2`, to represent the sitter.
-This is precisely what we want.
 The following screen shows the resulting model when you select `Person2` for the sitter:
 [[images/artist-sitter-model.png|center|frame|Semantic types for two People, Person1 and Person2]]
 
