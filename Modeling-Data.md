@@ -49,17 +49,24 @@ Sometimes, the suggested semantic types are not exactly what you want.
 In these cases, you can click on the `Empty` semantic type and change the class, followed by clicking on the `label` link and changing it. 
 
 [[images/empty-link.png|center|frame|Empty Link]]. 
-The modification can be done in any order.
 
-[[images/change-class.png|left|frame|Change Class]] [[images/change-link.png|center|frame|Change Link]]
+The modification can be done in any order. Clicking on the link brings up this UI:
 
+[[images/change-link.png|center|frame|Change Link]]
+
+The dialog lists all properties and you can click on them to select the required property. Karma also offers type-in completion to narrow the results.
+
+[[images/link-search-filter.png|center|frame|Search filter]]
+
+Clicking on the node with no name will open up the Class Dialog where you can choose the appropriate class for the type.
+
+[[images/change-class.png|center|frame|Change Class]] 
+
+Once a semantic type is chosen for a column, Karma will learn the new type and offer it as a suggestion for similar columns.
 
 The empty nodes can also be dragged and dropped into existing nodes to modify the links and then you can click on the link to change it.
 [[images/suggest-drag-drop.png|center|frame|Drag Drop a suggestion]]
 
-Karma provides the list of all classes and properties in the dialogs and you can select them to select the required class and property for the node and the link
-Karma also offers type-in completion to narrow the results.
-[[images/link-search-filter.png|center|frame|Search filter]]
 
 ### <a id="multiple-semantic-types"></a>Multiple Semantic Types For a Column
 Often you may want to assign multiple semantic types to a column.
@@ -67,7 +74,7 @@ For example, you may want to model the `artist` column as the `foaf:name` of a `
 
 To do this, you can create a duplicate of the column `artist_copy` and set the semantic type of `artist-copy` as `rdfs:label` of `foaf-Person`.
 Click on `artist` and select `PyTranform`. Enter the name of the column as `artist_copy` and then click `Save`. [[images/artist-py-copy.png|center|frame|Adding duplicate column]]
-This will create a column `artist_copy` with the same value as `artist`. Now, click on 'Suggest` button when you mouse over the red dot for `artist_copy`. It shows the following suggestions:
+This will create a column `artist_copy` with the same value as `artist`. Now, click on `Suggest` button when you mouse over the red dot for `artist_copy`. It shows the following suggestions:
 [[images/artist-copy.png|center|frame|Multiple Semantic Types For a Column]]. Click on the `name` of the link from `Person1` to `artist_copy` and change it to `rdfs:label`. This is what the model looks like:
 [[images/artist-name-label-model.png|center|frame|Multiple Semantic Types For a Column]]
 
