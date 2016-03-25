@@ -89,7 +89,7 @@ Click on the `name` of the link from `Person1` to `artist_copy` and change it to
 
 Sometimes you have a situation where a source contains two columns with the same type of data, but the data in one column refers to different individuals than the data in the other column.
 For example, consider the following dataset containing data about artworks.
-The `Artist` column contains the name of the creator of the artwork so we modeled it as the `name` of a `foaf:Person` (Karma does not show the prefixes).
+The `Artist` column contains the name of the creator of the artwork so we modeled it as the `name` of a `foaf:Person1`.
 The `Sitter` column also contains the names of people, but these are the names of the people depicted in the artwork.
 [[images/semantic-type-for-sitter.png|center|frame|Two people: the artist and the person depicted in the artwork]]
 
@@ -139,7 +139,7 @@ Now drag the empty node of this link by its red dot and drop it into `CulturalHe
 
 The model contains two person bubbles: `Person1` for the artist and `Person2` for the sitter. 
 Both columns contains the names, so we used the `foaf:name` property in both semantic types.
-The other bubble, `CulturalHeritageObject1` represents the artwork and the `creator` and `sitter` links represent the relationships between the artwork and the people (see section on [Specifying relationships among classes](#links) for an explanation about relationships among classes).
+The other bubble, `CulturalHeritageObject1` represents the artwork and the `creator` and `sitter` links represent the relationships between the artwork and the people.
 
 ### <a id="class-uris"></a>URIs for Classes
 Every bubble in your model represents a class of *entities* in the world.
