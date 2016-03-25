@@ -6,7 +6,7 @@ If you have not defined a model for this source yet, Karma will show an empty mo
 
 The modeling process consists of the following activities:
 
-* [Specifying semantic types](#semantic-types)
+* [Specifying semantic types](#specifying-semantic-types)
 * [Specifying relationships among classes](#specifying-relationships-among-classes)
 
 ## <a id="semantic-types"></a>Specifying Semantic Types
