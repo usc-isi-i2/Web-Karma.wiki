@@ -157,12 +157,18 @@ If you want absolute control over the URIs for entities, you can store them in a
 The following screenshot shows our "artworks" dataset transformed using `PyTransform` to add a column that explicitly provides the URI that we should use for each artist:
 [[images/artist-uri-example.png|center|frame|A source with explicit URIs for entities]]
 
-You can tell Karma to use the URIs in column `artist_uri` as the URIs for `Person1` by editing the `uri of Class` option in the semantic types dialogue box.
-Enter the class as `foaf:Person1`:
-[[images/specified-class-for-node-screen.png|center|frame|Explicitly assigning URIs]]
+To tell Karma to use the URIs in column `artist_uri` as the URIs for `Person1`, click on `Suggest` button for `artist_uri`:
 
-When you click `Save`, Karma will updates the model.
-The label `uri` shows that a column is being used to specify the URI for a class.
+[[images/artist-uri-1.png|center|frame|Explicitly assigning URIs 1]]
+
+Click on the link label from `artist_uri` to `Person1`. This bring up this dialog:
+
+[[images/artist-uri-2.png|center|frame|Explicitly assigning URIs 2]]
+
+Choose the first option - `uri of Person1`.
+
+Karma will update the model. The label `uri` shows that a column is being used to specify the URI for a class.
+
 [[images/model-with-class-for-node-link.png|center|frame|URI label to specify the URIs for a class.]]
 
 When you publish the data in RDF, Karma will use the URIs you specify to define the URIs for your entities.
