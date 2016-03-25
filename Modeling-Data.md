@@ -179,7 +179,7 @@ All the data within a single dataset will be self consistent, but there will be 
 It makes sense to use blank nodes for classes that you use to group information together, but which don't correspond to an entity in the world.
 
 ### <a id="literal-types"></a>Literal Types
-You can explicitly define the types of literals. To do so, click on a `name` link of `Person`. This brings up this dialog:
+You can explicitly define the types of literals. To do so, click on a `name` link of `Person1`. This brings up this dialog:
 
 [[images/link-screen.png|center|frame|Specifying literal types]]
 
