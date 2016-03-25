@@ -8,8 +8,6 @@ The modeling process consists of the following activities:
 
 * [Specifying semantic types](#semantic-types)
 * [Specifying relationships among classes](#links)
-* [Automatically defining ontologies to model sources](#automodel)
-* [Managing the models for a source](#managing-models)
 
 ## <a id="semantic-types"></a>Specifying Semantic Types
 A semantic type defines the relationship between a column of data and a property and a class in your ontology.
@@ -113,33 +111,12 @@ This is how the semantic type for sitter finally looks like:
 
 [[images/sitter-final.png|center|frame|Sitter final]]. 
 
-Now, to build on the model to show the relationship between `Person1` and `Person2`, mouse over the red dot of `Person1` and click on the Suggest button. 
+Now, to build on the model to show the relationship between `Person1` and `Person2`, we can build the final model where we define a `CulturalHeritageObject` node, whose `creator` is `Person1` and whose `sitter` is `Person2` as shown below:
 
-[[images/person-creator-suggestions.png|center|frame|Creator suggestions]]
+[[images/person-sitter-done.png|center|frame|Final Museum Model]]
 
-If there are no suggestions, the UI shows an empty incoming and outgoing link. Click on the link label of the empty incoming link, and change it to `creator` as shown below
+See [Specifying relationships among classes](#links) for details on how to specify the relationships between `Person1`, `CulturalHeritageObject1` and `Person2`
 
-[[images/person-creator-link.png|center|frame|Creator suggestions Link]]
-
-Now click on the empty node of this link and change the class to be `CulturalHeritageObject1`. Below is the resulting model:
-
-[[images/person-creator-done.png|center|frame|Creator suggestions Done]]
-
-Now, to connect `Person2` to `CulturalHeritageObject1`, click on the `Suggest` button for `Person2`.
-
-[[images/person-sitter-suggestions.png|center|frame|Sitter suggestions]]
-
-Change the empty incoming link to be `sitter`
-
-[[images/person-sitter-link.png|center|frame|Sitter suggestions Link]]
-
-Now drag the empty node of this link by its red dot and drop it into `CulturalHeritageObject1`. This produces the final model:
-
-[[images/person-sitter-done.png|center|frame|Sitter suggestions Done]]
-
-The model contains two person bubbles: `Person1` for the artist and `Person2` for the sitter. 
-Both columns contains the names, so we used the `foaf:name` property in both semantic types.
-The other bubble, `CulturalHeritageObject1` represents the artwork and the `creator` and `sitter` links represent the relationships between the artwork and the people.
 
 ### <a id="class-uris"></a>URIs for Classes
 Every bubble in your model represents a class of *entities* in the world.
@@ -189,7 +166,35 @@ Now, click on the `Advanced Options` menu button from the left panel. This bring
 
 
 ## <a id="links"></a>Specifying Relationships Among Classes
+We start with the following model for the artist and sitter of an artwork:
 
-## <a id="automodel"></a>Automatically Defining Ontologies To Model Sources
+[[images/sitter-final.png|center|frame|Sitter final]]. 
 
-## <a id="managing-models"></a>Managing the Models for a Source
+We need to specify the relationship between `Person1` and `Person2`, which we can  by defining a `CulturalHeritageObject` node, whose `creator` is `Person1` and whose `sitter` is `Person2`
+To generate that model, mouse over the red dot of `Person1` and click on the Suggest button. 
+
+[[images/person-creator-suggestions.png|center|frame|Creator suggestions]]
+
+If there are no suggestions, the UI shows an empty incoming and outgoing link. Click on the link label of the empty incoming link, and change it to `creator` as shown below
+
+[[images/person-creator-link.png|center|frame|Creator suggestions Link]]
+
+Now click on the empty node of this link and change the class to be `CulturalHeritageObject1`. Below is the resulting model:
+
+[[images/person-creator-done.png|center|frame|Creator suggestions Done]]
+
+Now, to connect `Person2` to `CulturalHeritageObject1`, click on the `Suggest` button for `Person2`.
+
+[[images/person-sitter-suggestions.png|center|frame|Sitter suggestions]]
+
+Change the empty incoming link to be `sitter`
+
+[[images/person-sitter-link.png|center|frame|Sitter suggestions Link]]
+
+Now drag the empty node of this link by its red dot and drop it into `CulturalHeritageObject1`. This produces the final model:
+
+[[images/person-sitter-done.png|center|frame|Sitter suggestions Done]]
+
+The model contains two person bubbles: `Person1` for the artist and `Person2` for the sitter. 
+Both columns contains the names, so we used the `foaf:name` property in both semantic types.
+The other bubble, `CulturalHeritageObject1` represents the artwork and the `creator` and `sitter` links represent the relationships between the artwork and the people.
