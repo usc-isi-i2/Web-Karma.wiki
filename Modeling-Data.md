@@ -7,7 +7,7 @@ If you have not defined a model for this source yet, Karma will show an empty mo
 The modeling process consists of the following activities:
 
 * [Specifying semantic types](#semantic-types)
-* [Specifying relationships among classes](#links)
+* [Specifying relationships among classes](#specifying-relationships-among-classes)
 
 ## <a id="semantic-types"></a>Specifying Semantic Types
 A semantic type defines the relationship between a column of data and a property and a class in your ontology.
@@ -115,7 +115,7 @@ Now, to build on the model to show the relationship between `Person1` and `Perso
 
 [[images/person-sitter-done.png|center|frame|Final Museum Model]]
 
-See [Specifying relationships among classes](#links) for details on how to specify the relationships between `Person1`, `CulturalHeritageObject1` and `Person2`
+See [Specifying relationships among classes](#specifying-relationships-among-classes) for details on how to specify the relationships between `Person1`, `CulturalHeritageObject1` and `Person2`
 
 
 ### <a id="class-uris"></a>URIs for Classes
