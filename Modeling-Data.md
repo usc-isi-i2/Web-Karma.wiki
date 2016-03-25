@@ -172,15 +172,19 @@ Karma will update the model. The label `uri` shows that a column is being used t
 [[images/model-with-class-for-node-link.png|center|frame|URI label to specify the URIs for a class.]]
 
 When you publish the data in RDF, Karma will use the URIs you specify to define the URIs for your entities.
-For example, the URI for Alexander Archipenko will be `http://ima.org/people/lexander_Archipenko`.
+For example, the URI for Alexander Archipenko will be `http://ima.org/people/Alexander_Archipenko`.
 
 *Note*: if your model has a class for which you don't specify a URI, then Karma will generate a blank node for it. 
 All the data within a single dataset will be self consistent, but there will be now way to cross-reference the entities in that class with entities in the same class in other datasets.
 It makes sense to use blank nodes for classes that you use to group information together, but which don't correspond to an entity in the world.
 
 ### <a id="literal-types"></a>Literal Types
-You can explicitly define the types of literals using the `Literal Type` option in the panel for specifying semantic types.
-Karma offers the standard XSD types in a menu and also allows you to enter your own URIs if that is appropriate for your application. 
+You can explicitly define the types of literals. To do so, click on a 'name` link of `Person`. This brings up this dialog:
+
+[[images/link-screen.png|center|frame|Specifying literal types]]
+
+Now, click on the `Advanced Options` menu button from the left panel. This brings up the UI to specify the Literal Type. Karma offers the standard XSD types in a menu and also allows you to enter your own URIs if that is appropriate for your application. 
+
 [[images/literal-types-screen.png|center|frame|Specifying literal types]]
 
 
