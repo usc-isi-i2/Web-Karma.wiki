@@ -73,9 +73,16 @@ Often you may want to assign multiple semantic types to a column.
 For example, you may want to model the `artist` column as the `foaf:name` of a `foaf:Person` and you also want to model it as the `rdfs:label` as the name is an appropriate label for people (it is good practice to define an `rdfs:label` for all classes in your models).
 
 To do this, you can create a duplicate of the column `artist_copy` and set the semantic type of `artist-copy` as `rdfs:label` of `foaf-Person`.
-Click on `artist` and select `PyTranform`. Enter the name of the column as `artist_copy` and then click `Save`. [[images/artist-py-copy.png|center|frame|Adding duplicate column]]
+Click on `artist` and select `PyTranform`. Enter the name of the column as `artist_copy` and then click `Save`. 
+
+[[images/artist-py-copy.png|center|frame|Adding duplicate column]]
+
 This will create a column `artist_copy` with the same value as `artist`. Now, click on `Suggest` button when you mouse over the red dot for `artist_copy`. It shows the following suggestions:
-[[images/artist-copy.png|center|frame|Multiple Semantic Types For a Column]]. Click on the `name` of the link from `Person1` to `artist_copy` and change it to `rdfs:label`. This is what the model looks like:
+
+[[images/artist-copy.png|center|frame|Multiple Semantic Types For a Column]]. 
+
+Click on the `name` of the link from `Person1` to `artist_copy` and change it to `rdfs:label`. This is what the model looks like:
+
 [[images/artist-name-label-model.png|center|frame|Multiple Semantic Types For a Column]]
 
 ### <a id="class-copies"></a>Multiple Columns With the Same Semantic Type
@@ -90,18 +97,45 @@ It is important for the model to specify that the artist and the sitter are diff
 This is what the indices after the class names are for (e.g., the `1` in `Person1`).
 If the artist is `Person1`, we want the sitter to be a different person, say `Person2`.
 
-To do this, click on `Person1` and from the options shows on the left, select `Duplicate Node`. This creates a floating `Person2` node. Now click on the `Suggest` button as you mouse over `Sitter` to see the semantic suggestions for sitter. 
+To do this, click on the `Suggest` button as you mouse over `Sitter` to see the semantic suggestions for sitter.
+ 
 [[images/sitter-suggestions.png|center|frame|Semantic types for two People, Person1 and Person2]]
 
-Drag the Empty Node and drop it to `Person2`. This creates sitter as a `label` of `Person2`.
-[[images/sitter-drag-drop.png|center|frame|Drag sitter link to Person2]]
-Now click on the `label` link and select `foaf:name`.
+Click on the link of the empty suggestion and change it to `foaf:name` as shown below:
+
 [[images/sitter-change-link.png|center|frame|Sitter Change Link]]. 
+
+Now click on the empty node/class and select `foaf:Person2 (add)`.
+
+[[images/sitter-change-class.png|center|frame|Sitter Change Class]].
+
 This is how the semantic type for sitter finally looks like:
+
 [[images/sitter-final.png|center|frame|Sitter final]]. 
 
-The following screen shows the resulting model when you select `Person2` for the sitter:
-[[images/artist-sitter-model.png|center|frame|Semantic types for two People, Person1 and Person2]]
+Now, to build on the model to show the relationship between `Person1` and `Person2`, mouse over the red dot of `Person1` and click on the Suggest button. 
+
+[[images/person-creator-suggestions.png|center|frame|Creator suggestions]]
+
+If there are no suggestions, the UI shows an empty incoming and outgoing link. Click on the link label of the empty incoming link, and change it to `creator` as shown below
+
+[[images/person-creator-link.png|center|frame|Creator suggestions Link]]
+
+Now click on the empty node of this link and change the class to be `CulturalHeritageObject1`. Below is the resulting model:
+
+[[images/person-creator-done.png|center|frame|Creator suggestions Done]]
+
+Now, to connect `Person2` to `CulturalHeritageObject1`, click on the `Suggest` button for `Person2`.
+
+[[images/person-sitter-suggestions.png|center|frame|Sitter suggestions]]
+
+Change the empty incoming link to be `sitter`
+
+[[images/person-sitter-link.png|center|frame|Sitter suggestions Link]]
+
+Now drag the empty node of this link by its red dot and drop it into `CulturalHeritageObject1`. This produces the final model:
+
+[[images/person-sitter-done.png|center|frame|Sitter suggestions Done]]
 
 The model contains two person bubbles: `Person1` for the artist and `Person2` for the sitter. 
 Both columns contains the names, so we used the `foaf:name` property in both semantic types.
