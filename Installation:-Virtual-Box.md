@@ -5,7 +5,7 @@ For those users who do not want to build Karma from source code, we have vagrant
    Select the download package according to your Operating System and install vagrant.
 2. Download and Install Virtual Box - **vagrant** can work with a variety of virtual machine providers, for example:                Virtual Box. Download and install the Virtual Box version according to your operating system from - https://www.virtualbox.org/wiki/Downloads  
 
-Please make sure that vbguest is installed (https://github.com/dotless-de/vagrant-vbguest/).  It helps keep the VirtuaalBoxGuestAdditions up to date, install on the cmd line:
+Please make sure that vbguest is installed (https://github.com/dotless-de/vagrant-vbguest/).  It helps keep the VirtualBoxGuestAdditions up to date, install on the cmd line:
 ```
 vagrant plugin install vagrant-vbguest
 ```
