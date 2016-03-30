@@ -1,11 +1,61 @@
-Karma offers to commands to transform the values in cells to create new columns. 
-* `PyTransform` allows you to type expressions in Python to define data transformations
-* `Transform` allows you to define the tranformations by providing examples.
+Karma offers various commands to transform the values in cells to create new columns. All options available for a column can be accessed by clicking on the column name as show below:
 
-You invoke both commands from the menu of commands available on all columns:
 [[images/column-menu.png|center|frame|Column menu]]
 
-##Transformations Using Python
+* [`Add Column`](add-column) allows to add a new column with a default value
+* [`Rename`](rename-column) allows to rename the column
+* [`Split Values`](split-values) allows to create a new column or update a column with values that are the result of splitting the data on a delimiter
+* [`Add Row`](add-row) adds a new empty row to the table
+* [`Extract Entities`](extract-entities) uses StanfordCoreNLP to extract entities from the column and create new columns using the extracted information
+* [`PyTransform`](transformations-using-python) allows you to type expressions in Python to define data transformations
+* [`Aggregation`](aggregation) allows to aggregate the data based on a pre-defined or user-defined function
+* [`Unfold`](unfold-column) allows you to transpose rows into columns
+* [`Fold`](fold-column) is the opposite of Unfold and allows to transpose columns into rows
+
+
+You invoke both commands from the menu of commands available on all columns:
+
+## Add Column
+
+Clicking on `Add Column` brings up the following screen:
+
+[[images/add-column-1.png|center|frame|Add Column Dialog]]
+
+You can enter the name of the column and a default value as shown above and then click `Add`. It adds a new column as shown below:
+
+[[images/add-column-2.png|center|frame|Add Column Done]]
+
+## Rename Column
+
+As the name suggests, this command renames the column. It brings up the screen shown below that lets you enter the new column name. 
+
+[[images/rename-column-1.png|center|frame|Rename Dialog]]
+
+Enter the name and click `Save`.
+
+[[images/rename-column-2.png|center|frame|Rename Column Done]]
+
+## Split Values
+
+Clicking on `Split Values` bring up the following dialog:
+
+[[images/split-values-1.png|center|frame|Split Values Done]]
+
+It allows to enter a new column name and select the delimiter. In this case, we want to split the values of `Option4` column by semicolon. Below is the output generated after pressing `Save`:
+
+[[images/split-values-2.png|center|frame|Split Values Done]]
+
+## Extract Entities
+
+This transformation allows to extract things like Places, Dates etc using Standford Extraction. Clicking `Extract Entities` bring up the following dialog that lets you select the capabilities offered by the Service:
+
+[[images/extract-entities-1.png|center|frame|Extract Entities Dialog]]
+
+In this example, we select Places and Date and click `OK`. It then extracts the entities and creates a new column for each type of extraction as shown below:
+
+[[images/extract-entities-2.png|center|frame|Extract Entities Done]]
+
+## Transformations Using Python
 
 The screenshot below illustrates the use of the `PyTransform` command.
 Suppose you want to transform the `Measurements` column to extract the measurements of artwork frames. These are the parts of the string following the letter `f` (e.g., `f 14 1/2 x 32 1/4`).
@@ -70,10 +120,43 @@ Here are some examples of `getValueFromNestedColumnByIndex` function:
   [[images/getValueFromNestedColumnByIndex-3-res.png|center|frame|Column menu]]
 
 
-
 If you are not familiar with Python, you can learn the basics in a few minutes at [http://www.learnpython.org](http://www.learnpython.org).
 
-##Transformations Using Examples
-Karma also provides an experimental feature where you can define transformations by providing examples of how you want to transform the data (use the `Transform` command in the column menu).
+## Aggregation
 
-This capability is useful for small data sets where you can verify that your data was transformed correctly. The feature is experimental and we do not recommend using it in production settings where you are using Karma to generate RDF for large datasets.
+## Unfold Column
+The input dataset could be structured in a way that the column names appear as Row Values as shown in the example below:
+
+[[images/unfold-column-1.png|center|frame|Unfold Example]]
+
+Here the column `name` contains data that should be the actual column names whose values are in the `value` column. So we need to transpose the rows into columns. Click on the column that contains the names of the column, in this case, click on `name` and select `Unfold` as shown below:
+
+[[images/unfold-column-2.png|center|frame|Unfold Example 2]]
+
+Now, we select the column that contains the values for the Unfolded column, which in this case is `value`. Select `value` as shown below and click `Submit`
+
+[[images/unfold-column-3.png|center|frame|Unfold Example 3]]
+
+This will transpose the rows and produce the following output:
+
+[[images/unfold-column-4.png|center|frame|Unfold Example 4]]
+
+Now we can model the data in Karma. The column `name->values` is the name of the artist, the column `death->values` is the death year of the artist and the column `birth->values` is the birth year of the artist.
+
+# Fold Columns
+
+`Fold Columns` command is the opposite of `Unfold` and transposes columns to rows. In the example shown below, there are publishing years for paintings of artists. However, the years exist as columns instead of rows.
+
+[[images/fold-column-1.png|center|frame|Fold Example 1]]
+
+To wrap back the years as rows, click on `paintings` and then select `Fold columns` as shown below:
+
+[[images/fold-column-1.png|center|frame|Fold Example 2]]
+
+Select all columns from the dialog as shown and click `Submit`:
+
+[[images/fold-column-1.png|center|frame|Fold Example 3]]
+
+Karma transposes the columns to rows and below is the resulting worksheet:
+
+[[images/fold-column-1.png|center|frame|Fold Example 4]]
