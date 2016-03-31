@@ -148,11 +148,11 @@ Now we can model the data in Karma. The column `name->values` is the name of the
 
 # Fold Columns
 
-`Fold Columns` command is the opposite of `Unfold` and transposes columns to rows. In the example shown below, there are publishing years for paintings of artists. However, the years exist as columns instead of rows.
+`Fold Columns` command is the opposite of `Unfold` and transposes columns to rows. In the example shown below, there different codes for countries. Each code is in a different column as shown below:
 
 [[images/fold-column-1.png|center|frame|Fold Example 1]]
 
-To wrap back the years as rows, click on `paintings` and then select `Fold columns` as shown below:
+If need need to model them all as `code` of a `Country`, we can Fold them into a single column. To do so, click on `codes` and then select `Fold columns` as shown below:
 
 [[images/fold-column-2.png|center|frame|Fold Example 2]]
 
