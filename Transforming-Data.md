@@ -1,4 +1,4 @@
-Karma offers various commands to transform the values in cells to create new columns. All options available for a column can be accessed by clicking on the column name as show below:
+Karma offers various commands to transform the values in cells to create new columns. All options available for a column can be accessed by clicking on the column name as show below. Different options are available for leaf and non-leaf nodes of the Karma worksheet.
 
 [[images/column-menu.png|center|frame|Column menu]]
 
