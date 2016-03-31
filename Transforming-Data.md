@@ -2,15 +2,16 @@ Karma offers various commands to transform the values in cells to create new col
 
 [[images/column-menu.png|center|frame|Column menu]]
 
-* [`Add Column`](add-column) allows to add a new column with a default value
-* [`Rename`](rename-column) allows to rename the column
-* [`Split Values`](split-values) allows to create a new column or update a column with values that are the result of splitting the data on a delimiter
-* [`Add Row`](add-row) adds a new empty row to the table
-* [`Extract Entities`](extract-entities) uses StanfordCoreNLP to extract entities from the column and create new columns using the extracted information
-* [`PyTransform`](transformations-using-python) allows you to type expressions in Python to define data transformations
-* [`Aggregation`](aggregation) allows to aggregate the data based on a pre-defined or user-defined function
-* [`Unfold`](unfold-column) allows you to transpose rows into columns
-* [`Fold`](fold-column) is the opposite of Unfold and allows to transpose columns into rows
+* [`Add Column`](#add-column) allows to add a new column with a default value
+* [`Rename`](#rename-column) allows to rename the column
+* [`Split Values`](#split-values) allows to create a new column or update a column with values that are the result of splitting the data on a delimiter
+* [`Add Row`](#add-row) adds a new empty row to the table
+* [`Extract Entities`](#extract-entities) uses StanfordCoreNLP to extract entities from the column and create new columns using the extracted information
+* [`PyTransform`](#transformations-using-python) allows you to type expressions in Python to define data transformations
+* [`Aggregation`](#aggregation) allows to aggregate the data based on a pre-defined or user-defined function
+* [`Unfold`](#unfold-column) allows you to transpose rows into columns
+* [`Fold`](#fold-columns) is the opposite of Unfold and allows to transpose columns into rows
+* [`Glue Columns`](#glue-columns) allows to combine multiple nested tables into a single one
 
 
 You invoke both commands from the menu of commands available on all columns:
