@@ -12,6 +12,8 @@ Karma offers various commands to transform the values in cells to create new col
 * [`Unfold`](#unfold-column) allows you to transpose rows into columns
 * [`Fold`](#fold-columns) is the opposite of Unfold and allows to transpose columns into rows
 * [`Glue Columns`](#glue-columns) allows to combine multiple nested tables into a single one
+* [`Group By`](#group-by-columns) allows to group the data by the selected columns
+* [`Selection`](#selection) allows to select only a subset of data by running a python function on it. 
 
 
 You invoke both commands from the menu of commands available on all columns:
@@ -161,3 +163,36 @@ Select all columns from the dialog as shown and click `Submit`:
 Karma transposes the columns to rows and below is the resulting worksheet:
 
 [[images/fold-column-4.png|center|frame|Fold Example 4]]
+
+# Glue columns
+`Glue columns` allows to combine multiple nested tables into a single one
+Consider the following worksheet where the addresses are nested into sub-tables:
+
+[[images/glue-column-1.png|center|frame|Glue Example 1]]
+
+Click on `individual_address` and from the menu, click on `Glue Columns` as shown below:
+
+[[images/glue-column-2.png|center|frame|Glue Example 2]]
+
+The menu then shows all the columns under `individual_address` that we can glue together. In this case, we want to glue the `city`, `state`, `country` and `zip-code`. Select all these fields as shown below. 
+
+[[images/glue-column-3.png|center|frame|Glue Example 3]]
+
+The command also allows to configure how the fields should be combined - largest, smallest or Cross Product. 
+Select `largest` produces the following result, which is what we need in this example:
+
+[[images/glue-column-4.png|center|frame|Glue Example 4]]
+
+Selecting Cross Product does as the name suggests, a cross-product of all values and the result will be as shown below:
+
+[[images/glue-column-cross.png|center|frame|Glue Example 5]]
+
+Selecting Shortest will generate only as many rows as in the smallest nested table and the result for this example will be as shown below:
+
+[[images/glue-column-short.png|center|frame|Glue Example 6]]
+
+# Group By
+`Group By` allows to group the data by the selected columns
+
+# Selection
+`Selection` allows to select only a subset of data by running a python function on it. 
