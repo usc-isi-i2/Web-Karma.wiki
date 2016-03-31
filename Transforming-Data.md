@@ -151,12 +151,12 @@ Now we can model the data in Karma. The column `name->values` is the name of the
 
 To wrap back the years as rows, click on `paintings` and then select `Fold columns` as shown below:
 
-[[images/fold-column-1.png|center|frame|Fold Example 2]]
+[[images/fold-column-2.png|center|frame|Fold Example 2]]
 
 Select all columns from the dialog as shown and click `Submit`:
 
-[[images/fold-column-1.png|center|frame|Fold Example 3]]
+[[images/fold-column-3.png|center|frame|Fold Example 3]]
 
 Karma transposes the columns to rows and below is the resulting worksheet:
 
-[[images/fold-column-1.png|center|frame|Fold Example 4]]
+[[images/fold-column-4.png|center|frame|Fold Example 4]]
