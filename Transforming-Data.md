@@ -126,6 +126,53 @@ Here are some examples of `getValueFromNestedColumnByIndex` function:
 If you are not familiar with Python, you can learn the basics in a few minutes at [http://www.learnpython.org](http://www.learnpython.org).
 
 ## Aggregation
+Aggregation allows to aggregate the data based on a pre-defined or user-defined function.
+In the following example, there is a nested table with column `arousal_salient` whose whose values we might want to aggregate, and compute the average of all the values.
+
+[[images/aggregate-1.png|center|frame|Aggregation Example]]
+
+Click on `arousal_salient` and then click on `Aggregation`.
+
+[[images/aggregate-2.png|center|frame|Aggregation Example]]
+
+This bring up the Aggregation dialog:
+
+[[images/aggregate-2.5.png|center|frame|Aggregation Example]]
+
+Give a new name to the column, and change the aggregation function to be `average` as shown below:
+
+[[images/aggregate-3.png|center|frame|Aggregation Example]]
+
+There are other default aggregation functions available (They are defined in `karma\python\aggregations.py`):
+* `concat` - concats all the values in the table using the passed delimiter
+* `average` - computes the average of all values in the table
+* `min` - gives the min value of all values in the table
+* `max` - gives the max value of all values in the table
+You can also define your own aggregation. They need to be implement a `transform`, `accumulate` and `getResult` function as shown in this example implementation for `concat`
+```
+class concat:
+    def __init__(self, column_name, separator):
+        self.result = ""
+        self.separator = separator
+        self.isFirst = True
+        self.columnName = column_name
+
+    def transform(self):
+        return getValue(self.columnName)
+
+    def accumulate(self, val):
+        if self.isFirst:
+            self.result += val
+            self.isFirst = False
+        else:
+            self.result += self.separator + val
+
+    def getResult(self):
+        return self.result
+```
+
+The output of the average aggregation will be as shown below:
+[[images/aggregate-4.png|center|frame|Aggregation Example]]
 
 ## Unfold Column
 The input dataset could be structured in a way that the column names appear as Row Values as shown in the example below:
