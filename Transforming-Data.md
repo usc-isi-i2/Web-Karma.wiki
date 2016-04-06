@@ -240,7 +240,23 @@ Selecting Shortest will generate only as many rows as in the smallest nested tab
 [[images/glue-column-short.png|center|frame|Glue Example 6]]
 
 # Group By
-`Group By` allows to group the data by the selected columns
+`Group By` allows to group the data by the selected columns. Consider a dataset contains math scores for all schools in all states as shown below
 
+[[images/groupby-1.png|center|frame|Group By Example 1]]
+
+We may want to compute the average math score per State. For that, we should first group the data by `state` and then we can use the [`Aggregation`](#aggregation) feature to compute the average score per state.
+To group the data by State, click on `data` and then click on the `Group By` command as shown below
+ 
+[[images/groupby-2.png|center|frame|Group By Example 2]]
+
+Select `stnam` column to group the data by only the state name
+
+[[images/groupby-3.png|center|frame|Group By Example 3]]
+
+Click on `Submit`. This produces the following worksheet:
+
+[[images/groupby-4.png|center|frame|Group By Example 4]]
+
+The data in now grouped by State and we can continue with our transformation for average scores, or anything else that we wish to.
 # Selection
 `Selection` allows to select only a subset of data by running a python function on it. 
