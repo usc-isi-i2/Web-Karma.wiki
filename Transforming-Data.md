@@ -148,6 +148,7 @@ There are other default aggregation functions available (They are defined in `ka
 * `average` - computes the average of all values in the table
 * `min` - gives the min value of all values in the table
 * `max` - gives the max value of all values in the table
+
 You can also define your own aggregation. They need to be implement a `transform`, `accumulate` and `getResult` function as shown in this example implementation for `concat`
 ```
 class concat:
