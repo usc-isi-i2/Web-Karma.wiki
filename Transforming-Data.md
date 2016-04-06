@@ -260,3 +260,22 @@ Click on `Submit`. This produces the following worksheet:
 The data in now grouped by State and we can continue with our transformation for average scores, or anything else that we wish to.
 # Selection
 `Selection` allows to select only a subset of data by running a python function on it. 
+Consider the following worksheet containing a list of features and their values. We need to model only the `phonenumber` feature for this dataset
+
+[[images/selection-1.png|center|frame|Selection Example]]
+
+You need to invoke `Selection` from the top node of a nested table. Since this is a flat worksheet, Selection can be invoked from the Worksheet Menu as shown below.
+
+[[images/selection-2.png|center|frame|Selection Example]]
+
+Click on `Selection -> Add Rows`. A dialog appears as shown below in which you can enter a statement returning `true` or `false`
+
+[[images/selection-3.png|center|frame|Selection Example]]
+
+As shown above, we Select all rows for which the `feature_value` is not equal to `phonenumber`. This is because selection works in inverse. As shown in the resulting worksheet, the rows that are enables are white, whereas the rows that are ignored/unselected are grayed out.
+
+[[images/selection-4.png|center|frame|Selection Example]]
+
+After modeling the data as shown above, when we export the JSON-LD, we get the following output:
+
+[[images/selection-5.png|center|frame|Selection Example]]
