@@ -12,7 +12,7 @@ Karma offers various commands to transform the values in cells to create new col
 * [`Unfold`](#unfold-column) allows you to transpose rows into columns
 * [`Fold`](#fold-columns) is the opposite of Unfold and allows to transpose columns into rows
 * [`Glue Columns`](#glue-columns) allows to combine multiple nested tables into a single one
-* [`Group By`](#group-by-columns) allows to group the data by the selected columns
+* [`Group By`](#group-by) allows to group the data by the selected columns
 * [`Selection`](#selection) allows to select only a subset of data by running a python function on it. 
 
 
