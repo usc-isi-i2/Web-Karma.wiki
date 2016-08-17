@@ -1,3 +1,20 @@
+Karma can publish the modeled data as RDF and as JSON-LD
+
+# Publishing data as RDF
+To publish the data as RDF, click on the worksheet title, and from the dropdown menu, select `Publish` -> `RDF` as shown below:
+
+[[images/publish-rdf-1.png|center|frame|]]
+
+This brings up the Publish RDF Dialog
+
+[[images/publish-rdf-2.png|center|frame|]]
+
+ and you can either create a "New Context" or Use an existing context from the dropdown. If Creating a new Context, you would need to provide the URI for the context.
+There is an option to either replace existing data in the context or to Append to it. You can also select to "Add Inverse Properties" to the RDF. Click "Publish" once done.
+This will publish the RDF to the OpenRDF Store (Link at the top right corner of the Karma page) and provide a link "RDF" next to the worksheet title to view the triples
+[[images/publish-rdf-3.png]][[images/publish-rdf-4.png]]
+
+
 # Generating Context From Model
 We want to support @context feature in JSON-LD, since the full URI will be too long. 
 ## Steps to generate @context from model
