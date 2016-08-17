@@ -1,48 +1,58 @@
+#Batch Mode for RDF Generation
+
 Karma can be used in a batch mode to generate RDF for large datasets. This can be done using a command line Utility [OfflineRDFGenerator](#offlinerdfgenerator) or using the [Karma RDF Generation API](#genericrdfgenerator)
 
 ## OfflineRDFGenerator 
 
 This is a command line utility to load a model and a source, and then generate RDF. The source can be JSON, XML, CSV or database. With database, the API loads 10,000 rows at a time.
 
-### Using maven to run batch mode
-To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
+### Building the karma-offline JAR
+To build the offline jar, goto the karma-offline subdirectory and execute the following:
 ```
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+cd karma-offline
+mvn install -P shaded
+```
+This builds a standalone jar `karma-offline-0.0.1-SNAPSHOT-shaded.jar` in the `target` sub-folder or karma-offline that can be used to generate RDF and JSON-LD in batch mode
+
+### Generating RDF using karma-offline
+To generate RDF when the source is a file, go the the `karma-offline/target` sub-directory of Karma and execute the following command:
+```
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype <sourcetype> \
 --filepath <filepath> \
 --modelfilepath <modelfilepath> \
 --sourcename <sourcename> \
---outputfile <outputfile>" -Dexec.classpathScope=compile
+--outputfile <outputfile>
 ```
 
 Example invocation for a JSON file:
 ```	
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype JSON \
---filepath \"/files/data/wikipedia.json\" \
---modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--filepath "/files/data/wikipedia.json" \
+--modelfilepath "/files/models/model-wikipedia.ttl" \
 --sourcename wikipedia \
---outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
+--outputfile wikipedia-rdf.n3
 ```
 
 For a CSV file, you can specify additional parameters, such as the delimiter, text qualifier, header start index and the data start index.
 Example invocation for a JSON file with tab as delimiter and quotes as qualifier:
 ```	
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype CSV \
---filepath \"/files/data/wikipedia.csv\" \
+--filepath "/files/data/wikipedia.csv" \
 --delimiter TAB \
 --textqualifier '\\\"' \
 --headerindex 1 \
 --dataindex 2 \
---modelfilepath \"/files/models/model-wikipedia.ttl\" \
+--modelfilepath "/files/models/model-wikipedia.ttl" \
 --sourcename wikipedia \
---outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
+--outputfile wikipedia-rdf.n3
 ```
 
 To generate RDF of a database table, go to the karma-offline subdirectory of Karma and run the following command from terminal:
 ```
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype DB \
 --modelfilepath <modelfilepath> \
 --outputfile <outputfile> \
@@ -52,74 +62,52 @@ mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.ar
 --password <password> \
 --portnumber <portnumber> \
 --dbname <dbname> \
---tablename <tablename>" -Dexec.classpathScope=compile
+--tablename <tablename>
 ```
-Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
+
+Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase.
+Apart from the karma-offline jar, you would also need to put the JDBC driver for the database in the classpath
 
 Example invocation:
 ```
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype DB --dbtype SQLServer \
---hostname example.com --username root --password secret \
---portnumber 1433 --dbname Employees --tablename Person \
---modelfilepath \"/files/models/db-r2rml-model.ttl\" \
---outputfile db-rdf.n3" -Dexec.classpathScope=compile
-```
-### Using self-container JAR to run Batch Mode
-If instead of maven, you wish to use a JAR file, generate the jar file using the following commands:
-```
-cd karma-offline
-mvn assembly:assembly -DdescriptorId=jar-with-dependencies
-cp target/karma-offline-0.0.1-SNAPSHOT-jar-with-dependencies.jar ./karma-offline.jar
-```
-Now, To generate RDF when the source is a file, go the the karma-offline sub-directory of Karma and execute the following command:
-```
-java -jar karma-offline.jar --sourcetype 
-<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile>
-```
-
-Example:
-```
-java -jar karma-offline.jar --sourcetype CSV --filepath "/files/datasets/person.csv" --modelfilepath "/files/models/person-model.ttl" --sourcename person --outputfile person-rdf.n3
-``` 
-
-To generate RDF of a database table, go to the karma-offline subdirectory of Karma. Copy the database connector to this directory and run the following command from terminal:
-```
-java -cp <db-connector>.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB
---modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
---username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename>
-```
-Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase
-
-Example invocation:
-```
-java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline.jar edu.isi.karma.rdf.OfflineRdfGenerator --sourcetype DB --dbtype MySQL --hostname localhost --username root --password mypassword --portnumber 3306 --dbname karma --tablename offlineUsers --modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" --outputfile offlineUsers-rdf.n3
+java -cp mysql-connector-java-5.0.8-bin.jar:karma-offline-0.0.1-SNAPSHOT-shaded.jar \
+edu.isi.karma.rdf.OfflineRdfGenerator \
+--sourcetype DB \
+--dbtype MySQL \
+--hostname localhost \
+--username root \
+--password mypassword \
+--portnumber 3306 \
+--dbname karma \
+--tablename offlineUsers \
+--modelfilepath "/Users/dipsy/karma-projects/offlineUsers-model.ttl" \
+--outputfile offlineUsers-rdf.n3
 ```
 
 ### Using Selection Feature in Offline Mode
 If the model requires a selection, the selection name 'DEFAULT_TEST 'needs to be passed as a command line argument ```--selection``` to the OfflineRDFGenerator. This makes it possible to execute the same model with or without selection in offline mode.
 Example invocation:
 ```	
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype JSON \
---filepath \"/files/data/wikipedia.json\" \
---modelfilepath \"/files/models/model-wikipedia.ttl\" \
---selection \"DEFAULT_TEST\" \
+--filepath "/files/data/wikipedia.json" \
+--modelfilepath "/files/models/model-wikipedia.ttl" \
+--selection "DEFAULT_TEST" \
 --sourcename wikipedia \
---outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
+--outputfile wikipedia-rdf.n3
 ```
 ### Using encoding feature in Offline Mode
 If Karma cannot accurately detect the encoding, the user must specify it using the ```--encoding``` option.
 Example invocation:
 ```	
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
 --sourcetype JSON \
---filepath \"/files/data/wikipedia.json\" \
---modelfilepath \"/files/models/model-wikipedia.ttl\" \
---selection \"DEFAULT_TEST\" \
+--filepath "/files/data/wikipedia.json" \
+--modelfilepath "/files/models/model-wikipedia.ttl" \
+--selection "DEFAULT_TEST" \
 --sourcename wikipedia \
---encoding \"UTF-8\" \
---outputfile wikipedia-rdf.n3" -Dexec.classpathScope=compile
+--encoding "UTF-8" \
+--outputfile wikipedia-rdf.n3
 ```
 
 
