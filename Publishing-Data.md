@@ -1,6 +1,6 @@
-Karma can publish the modeled data as RDF and as JSON-LD
+### Karma can publish the modeled data as **RDF** and as **JSON-LD**
 
-# Publishing data as RDF
+# Publishing Data as RDF
 To publish the data as RDF, click on the worksheet title, and from the dropdown menu, select `Publish` -> `RDF` as shown below:
 
 [[images/publish-rdf-1.png|center|frame|]]
@@ -14,150 +14,24 @@ There is an option to either replace existing data in the context or to Append t
 This will publish the RDF to the OpenRDF Store (Link at the top right corner of the Karma page) and provide a link "RDF" next to the worksheet title to view the triples
 [[images/publish-rdf-3.png]][[images/publish-rdf-4.png]]
 
+#Publishing Data as JSON-LD
+To publish the data as JSON-LD, click on the top/root class from the model.
+[[images/publish-json-1.png]]
 
-# Generating Context From Model
-We want to support @context feature in JSON-LD, since the full URI will be too long. 
-## Steps to generate @context from model
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args="
---modelpath <path-to-model-file>
---outputfile <optional, output-file-name>
-" -Dexec.classpathScope=compile
-```
-### Examples using language-context.json and language-model-1.txt from karma-step-by-step 
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.GenerateContextFromModel" -Dexec.args=" \
---modelpath language-model-1.txt \
---outputfile language-context.json \
-" -Dexec.classpathScope=compile
-```
-#### Sample output
-```
-{"@context": {
-    "a": "@type",
-    "prefLabel": {"@id": "http://www.w3.org/2008/05/skos#prefLabel"},
-    "Concept": {
-        "@type": "@id",
-        "@id": "http://www.w3.org/2008/05/skos#Concept"
-    },
-    "url": "@id"
-}}
+It opens up the dialog for the selected class as shown below
+[[images/publish-json-2.png]]
 
-```
+Click on the `Export JSON` button on the left. This brings up another dialog to select if you wish to use a 'Context' and how it should create or use it. The context links object properties in a JSON document to concepts in an ontology. It is useful for converting the full URIs into short JSON property names.
+[[images/publish-json-3.png]]
+
+You can select to Use a Context, and if already have a context, you can enter its URL or "Upload" it. If you do not have a context, you can select the option to "Use @context from model". This will create a default context from the model and publish both the context and the model. After making the selections, click on "Submit".
+Karma will then publish the Context and the JSON-LD and the links for both will appear in the worksheet title menu as shown below
+[[images/publish-json-4.png]]
+
+Below is the context that gets generated from the model:
+[[images/publish-json-5.png]]
+
+and the corresponding JSON-LD:
+[[images/publish-json-6.png]]
 
 
-# Offline RDF Generator
-## Generate RDF from File
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype 
-<sourcetype> --filepath <filepath> --modelfilepath <modelfilepath> --sourcename <sourcename> --outputfile <outputfile> --jsonoutputfile<outputJSON-LD>" -Dexec.classpathScope=compile
-```
-
-Valid argument values for sourcetype are: CSV, JSON, XML. Also, you need to escape the double quotes that go inside argument values. Example invocation for a JSON file:
-```
-cd karma-offline	
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype JSON 
---filepath \"/Users/shubhamgupta/Documents/wikipedia.json\" 
---modelfilepath \"/Users/shubhamgupta/Documents/model-wikipedia.n3\"
---sourcename wikipedia
---outputfile wikipedia-rdf.n3
---jsonoutputfile wikipedia-rdf.json" -Dexec.classpathScope=compile
-```
-## Generate RDF from Database
-To generate RDF of a database table, go to the top level Karma directory and run the following command from terminal:
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--sourcetype DB
---modelfilepath <modelfilepath> --outputfile <outputfile> --dbtype <dbtype> --hostname <hostname> 
---username <username> --password <password> --portnumber <portnumber> --dbname <dbname> --tablename <tablename> --jsonoutputfile<outputJSON-LD>" -Dexec.classpathScope=compile
-```
-Valid argument values for `dbtype` are Oracle, MySQL, SQLServer, PostGIS, Sybase. Example invocation:
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="
---sourcetype DB --dbtype SQLServer 
---hostname example.com --username root --password secret 
---portnumber 1433 --dbname Employees --tablename Person 
---modelfilepath \"/Users/shubhamgupta/Documents/db-r2rml-model.ttl\"
---outputfile db-rdf.n3
---jsonoutputfile db-rdf.json" -Dexec.classpathScope=compile
-```
-
-## Other arguments
-```
---outputbloomfilter <output-bloomfilter-file-name>: the output file name of generated bloomfilter
---baseuri <URI>: specifies the base URI
---contextfile <path-to-@context-file>: the template file @context for JSON-LD generation
-```
-You can do `mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args="--help"` to get information about required arguments.
-
-### Examples using @context to generate JSON-LD, using language-context.json and language-model-1.txt from karma-step-by-step
-```
-cd karma-offline
-mvn exec:java -Dexec.mainClass="edu.isi.karma.rdf.OfflineRdfGenerator" -Dexec.args=" \
---sourcetype json \
---sourcename language.json \
---filepath language.json \
---modelfilepath language-model-1.txt \
---outputfile language.ttl \
---jsonoutputfile language_output.json \
---contextfile language-context.json \
-" -Dexec.classpathScope=compile
-```
-#### Sample output
-```
-[
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Ojibwa language",
-    "url": "thesauri/language/ojibwalanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Undetermined",
-    "url": "thesauri/language/undetermined"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Russian language",
-    "url": "thesauri/language/russianlanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Siksika language",
-    "url": "thesauri/language/siksikalanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "English language",
-    "url": "thesauri/language/englishlanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "German language",
-    "url": "thesauri/language/germanlanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Kiowa language",
-    "url": "thesauri/language/kiowalanguage"
-},
-{
-    "@context": "file:/Users/Frank/Web-Karma/karma-offline/language-context.json",
-    "a": "Concept",
-    "prefLabel": "Dakota language",
-    "url": "thesauri/language/dakotalanguage"
-}
-]
-```
