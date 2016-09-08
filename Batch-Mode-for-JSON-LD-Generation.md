@@ -16,7 +16,7 @@ This builds a standalone jar `karma-offline-0.0.1-SNAPSHOT-shaded.jar` in the `t
 To generate JSON-LD when the source is a file, go the the `karma-offline/target` sub-directory of Karma and execute the following command:
 
 ```
-java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator \
 --sourcetype <sourcetype> \
 --filepath <filepath> \
 --modelfilepath <modelfilepath> \
@@ -32,7 +32,7 @@ java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGen
 
 Example invocation for a JSON file:
 ```	
-java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator \
 --sourcetype JSON \
 --filepath "/files/data/wikipedia.json" \
 --modelfilepath "/files/models/model-wikipedia.ttl" \
@@ -47,7 +47,7 @@ For a CSV file, you can specify additional parameters, such as the delimiter, te
 
 Example invocation for a CSV file:
 ```	
-java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator \
 --sourcetype CSV \
 --filepath "/files/data/wikipedia.csv" \
 --delimiter TAB \
@@ -63,7 +63,7 @@ java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGen
 ```
 To generate JSON-LD of a database table, go to the karma-offline subdirectory of Karma and run the following command from terminal:
 ```
-java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator \
 --sourcetype DB \
 --modelfilepath <modelfilepath> \
 --outputfile <outputfile> \
@@ -106,7 +106,7 @@ edu.isi.karma.rdf.OfflineRdfGenerator \
 If the model requires a selection, the selection name 'DEFAULT_TEST 'needs to be passed as a command line argument ```--selection``` to the OfflineRDFGenerator. This makes it possible to execute the same model with or without selection in offline mode.
 Example invocation:
 ```
-java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator
+java -cp karma-offline-0.0.1-SNAPSHOT-shaded.jar edu.isi.karma.rdf.OfflineRdfGenerator \
 --sourcetype DB --dbtype SQLServer \
 --hostname example.com --username root --password secret \
 --portnumber 1433 --dbname Employees --tablename Person \
