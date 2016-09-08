@@ -107,7 +107,7 @@ These are called nested tables.
 This parameter controls the number of rows from nested that will be shown in the browser.
 
 Karma keeps track of different users by defining a workspace for each one: this is why the preference files are called `WSP1.json`, `WSP2.json`, etc.
-When you install Karma in your local machine you will most likely only have one preferences file so simple edit the one you have. 
+When you install Karma in your local machine you will most likely only have one preferences file so simply edit the one you have. 
 Most likely it is called `WSP1.json`.
 Note: a future version of Karma will enable users to login and workspaces will be tied to login names.
 
