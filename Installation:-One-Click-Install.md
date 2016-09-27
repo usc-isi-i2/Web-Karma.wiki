@@ -1,7 +1,7 @@
 ##Installation
 *  Install [java](https://www.java.com/en/download/help/download_options.xml) if not already installed: Java version 1.7 or higher. Installation of the right version of java is important. For instance, if you are running a 64bit windows, you have to download 64bit java for windows.
 
-* Download [karma app](https://github.com/alseambusher/Web-Karma/releases) for your operating system. Unzip into a local folder
+* Download [karma app](https://github.com/usc-isi-i2/Web-Karma/releases) for your operating system. Unzip into a local folder
 
 * Depending on the OS, do the following:
   ###Linux
