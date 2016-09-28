@@ -8,7 +8,7 @@
   Navigate to the folder and run `./Karma` on terminal.
   
   ###Mac
-  Navigate to the folder and open `Karma.app`
+  Navigate to the folder, copy `Karma.app` to your Applications Folder and then open `Karma.app` from your Applications folder
 
   ###Windows
   * [Set JRE_HOME](https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html) environmment variable. 
