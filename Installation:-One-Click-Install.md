@@ -4,15 +4,21 @@
 * Download [karma app](https://github.com/usc-isi-i2/Web-Karma/releases) for your operating system. Unzip into a local folder
 
 * Depending on the OS, do the following:
-  ###Linux
+  * ###Linux
   Navigate to the folder and run `./Karma` on terminal.
   
-  ###Mac
-  Navigate to the folder, copy `Karma.app` to your Applications Folder and then open `Karma.app` from your Applications folder
+  * ###Mac
+  Navigate to the folder, copy `Karma.app` to your Applications Folder and then open `Karma.app` from your Applications   folder. Because of security preferences on your machine, it might show you this error:
+   [[images/karma-app-warning-mac.png|center|frame|Karma App Mac Warning]]
 
-  ###Windows
-  * [Set JRE_HOME](https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html) environmment variable. 
-  * Navigate to the folder and open `Karma.exe`
+     Click OK, and then open `System Preferences` -> `Security & Privacy` as shown below:
+     [[images/karma-app-security-prefs-mac.png|center|frame|Karma App Mac Security Preferences]]
+
+     and click on `Open Anyway` for `Karma.app` Application
+
+  * ###Windows
+     * [Set JRE_HOME](https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html) environmment variable. 
+     * Navigate to the folder and open `Karma.exe`
 
 ##Usage
 Once Karma app is opened, it automatically starts the server and launches on a web browser (It can take sometime the first time). In order to open a new instance on the browser, you can either click on "Open New Window" on the app or open `localhost:8080` on a new window in the browser.
