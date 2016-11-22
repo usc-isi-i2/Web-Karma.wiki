@@ -4,8 +4,6 @@
 
 [[Installation: Source Code]]
 
-[[Installation: Virtual Box]]
-
 [[Configuration]]
 
 [[Importing Data]]
