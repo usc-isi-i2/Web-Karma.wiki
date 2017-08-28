@@ -12,6 +12,8 @@
 
 [[Modeling Data]]
 
+[[Publishing Model]]
+
 [[Working with Geospatial Data]]
 
 [[Publishing Data]]
