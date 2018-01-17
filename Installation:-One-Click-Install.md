@@ -18,7 +18,7 @@
 
   * ### Windows
      * [Set JRE_HOME](https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html) environmment variable. 
-     * Navigate to the folder and open `Karma.exe`
+     * Navigate to the folder and open `Karma.exe`. Run Karma as Administrator. 
      * Install Karma in a file path with no spaces.
 
 ## Usage
