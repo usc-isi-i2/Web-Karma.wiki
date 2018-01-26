@@ -18,8 +18,8 @@
 
   * ### Windows
      * [Set JRE_HOME](https://confluence.atlassian.com/doc/setting-the-java_home-variable-in-windows-8895.html) environmment variable. 
+     * **Copy `Karma.exe` in a folder with NO SPACES.**
      * Navigate to the folder and open `Karma.exe`. Run Karma as Administrator. 
-     * Install Karma in a file path with no spaces.
 
 ## Usage
 Once Karma app is opened, it automatically starts the server and launches on a web browser (It can take sometime the first time). In order to open a new instance on the browser, you can either click on "Open New Window" on the app or open `localhost:8080` on a new window in the browser.
