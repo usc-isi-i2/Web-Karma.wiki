@@ -67,6 +67,7 @@ You select `PyTransform` in the menu of the `Measurements` column, and Karma sho
 
 The main part of the dialogue is the area where you enter your Python code.
 Here you enter code that specifies how to compute the value of a cell in the new column as a function of the values of the cells in the same row.
+If you need to add strings with Unicode characters, please append 'u' before the string. 'u' should be outside quotes. For example if you want to replace with "äöABC" then your string should be u"äöABC".  
 
 ### `getValue` Function
 Using the `getValue` function you can access the value of any cell in a row.
