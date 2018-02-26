@@ -1,13 +1,13 @@
 # GitHub Development Guide for Directed Research Developers
 
 ## Section 1. Project Setup
-You are assigned to work on a project that requires you to submit your code to a GitHub repository. In this document, we use the InformationIntegrationGroup/Strabo repository as an example to show you how you should setup your source control environment using GitHub.
+You are assigned to work on a project that requires you to submit your code to a GitHub repository. In this document, we use the `InformationIntegrationGroup/Strabo` repository as an example to show you how you should setup your source control environment using GitHub.
 
-1. Fork the repository InformationIntegrationGroup/Strabo
+1. Fork the repository `InformationIntegrationGroup/Strabo`
 ![image](images/1.png) 
 
 
-2. Now you have your own copy of InformationIntegrationGroup/Strabo (called a fork). You should work on this fork. 
+2. Now you have your own copy of `InformationIntegrationGroup/Strabo` (called a fork). You should work on this fork. 
 ![image](images/2.png) 
 
 3. You will commit and push your code to your own fork regularly.
@@ -16,8 +16,8 @@ You are assigned to work on a project that requires you to submit your code to a
 Sometimes you will need to update your own fork with the original repository. Here are some examples:
 
 
-1.	After you start developing on your fork for one month (during which you regularly push your code to your own fork), you want to push your code to the original repository (**InformationIntegrationGroup/Strabo**). Before you can push your code, you should update your fork and resolve any merge conflict.
-2.	Someone who also works on **InformationIntegrationGroup/Strabo** has wrote a class that you want to use or test, you want to have that class in your own fork.
+1.	After you start developing on your fork for one month (during which you regularly push your code to your own fork), you want to push your code to the original repository (`InformationIntegrationGroup/Strabo`). Before you can push your code, you should update your fork and resolve any merge conflict.
+2.	Someone who also works on `InformationIntegrationGroup/Strabo` has wrote a class that you want to use or test, you want to have that class in your own fork.
 
 Here’s what you should do to update your own fork (Credit: <http://www.youtube.com/watch?v=bTaFAqJ6bjE>)
 
