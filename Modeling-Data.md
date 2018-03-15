@@ -9,6 +9,13 @@ The modeling process consists of the following activities:
 * [Specifying semantic types](#specifying-semantic-types)
 * [Specifying relationships among classes](#specifying-relationships-among-classes)
 
+As you continue modeling, Karma provides suggestions for semantic types and an automatic alignment feature that suggests relations between classes. If you want to disable this automatic alignment feature, you should change:
+`{KARMA_USER_HOME}\config\modeling.properties` and set:
+```
+ontology.alignment=false
+knownmodels.alignment=false
+```
+
 ## <a id="semantic-types"></a>Specifying Semantic Types
 A semantic type defines the relationship between a column of data and a property and a class in your ontology.
 For example, in the `artworks-list.xml` data shown above, we want specify that the `artist` column contains the names of people. 
