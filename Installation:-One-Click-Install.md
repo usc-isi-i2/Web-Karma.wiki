@@ -24,6 +24,9 @@
 ## Usage
 Once Karma app is opened, it automatically starts the server and launches on a web browser (It can take sometime the first time). In order to open a new instance on the browser, you can either click on "Open New Window" on the app or open `localhost:8080` on a new window in the browser.
 
+If your `localhost:8080` does not load up, try decreasing the maximum heap size for karma from the main window and then click the __restart karma__button
+[[images/karma-app-heap.png|center|frame|Karma App]]
+
 ## Configuration
 You can set maximum heap size for karma on the main window. Once you change it, you need to __restart karma__.
 
