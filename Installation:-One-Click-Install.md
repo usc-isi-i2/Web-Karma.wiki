@@ -8,7 +8,7 @@
   Navigate to the folder and run `./Karma` on terminal.
   
   * ### Mac
-  Navigate to the folder, copy `Karma.app` to your Applications Folder and then open `Karma.app` from your Applications   folder. Because of security preferences on your machine, it might show you this error:
+  Navigate to the folder, <u>**copy `Karma.app` to your Applications Folder**</u> and then open `Karma.app` from your Applications   folder. Because of security preferences on your machine, it might show you this error:
    [[images/karma-app-warning-mac.png|center|frame|Karma App Mac Warning]]
 
      Click OK, and then open `System Preferences` -> `Security & Privacy` as shown below:
