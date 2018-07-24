@@ -131,8 +131,7 @@ You can load ontologies in Karma using the `Import File ...` command, selecting 
 If Karma can process the ontology correctly, it will give a confirmation notice:
 [[images/import-ontology-confirmation.png|center|frame|Confirmation that an ontology was loaded correctly]]
 
-Karma can load ontologies stored in XML format, but does not currently support any of the other formats such as N3 or Manchester syntax.
-You can store the ontology in a file with an `RDF` extension (so Karma can load RDF Schema files). 
+Karma can load ontologies stored in XML format (`.xml` extension), OWL files (`.owl` extension), RDF Schema files (`.rdf` extension) and in turtle format (`.ttl` extension).
 Make sure to select `OWL Ontology` in the `Confirm File Format` menu.
 
 *See also*: [Automatically Loading Commonly-Used Ontologies](Configuration#preloaded_ontologies) for a way to tell Karma to automatically load ontologies when it starts so that you don't have to load them one by one using the `Import File ...` command.
